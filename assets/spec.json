@@ -1,0 +1,318 @@
+{
+ "id": "renovationledger",
+ "package": "com.roidnet.renovationledger",
+ "nameEn": "Renovation Ledger: Budget & Payments",
+ "nameAr": "دفتر الترميم: الميزانية والدفعات",
+ "taglineEn": "Every quote, payment and change order in one place",
+ "taglineAr": "كل عرض ودفعة وأمر تغيير في مكان واحد",
+ "descriptionEn": "Track a home renovation: the budget, each stage payment, change orders, materials and what is still owed to each contractor. Offline, Arabic and English.",
+ "readmeEn": "Renovations go wrong in the money, not the tiles. This keeps the budget, every payment by stage, every change order and every invoice in one ledger, so you always know what you have spent, what is left, and what you still owe before the next trade arrives.",
+ "motif": "hammer",
+ "homeVariant": "hero",
+ "defaultCurrency": "USD",
+ "freeLimit": 15,
+ "private": true,
+ "palette": {
+  "paper": "#F5F3EF",
+  "ink": "#1A1A18",
+  "primary": "#2F4858",
+  "accent": "#C97B2E"
+ },
+ "record": {
+  "oneEn": "Entry",
+  "oneAr": "قيد",
+  "manyEn": "Entries",
+  "manyAr": "قيود",
+  "titleField": "stage",
+  "amountField": "amount",
+  "dateField": "due",
+  "groupField": "contractor",
+  "doneField": "paid"
+ },
+ "fields": [
+  {
+   "id": "stage",
+   "type": "text",
+   "labelEn": "Stage",
+   "labelAr": "المرحلة",
+   "required": true,
+   "hintEn": "Kitchen demolition",
+   "hintAr": "هدم المطبخ"
+  },
+  {
+   "id": "contractor",
+   "type": "text",
+   "labelEn": "Contractor",
+   "labelAr": "المقاول",
+   "hintEn": "Who is paid",
+   "hintAr": "من يُدفع له"
+  },
+  {
+   "id": "kind",
+   "type": "choice",
+   "labelEn": "Type",
+   "labelAr": "النوع",
+   "options": [
+    {
+     "id": "payment",
+     "en": "Stage payment",
+     "labelAr": "دفعة مرحلة",
+     "ar": "دفعة مرحلة"
+    },
+    {
+     "id": "quote",
+     "en": "Quote",
+     "ar": "عرض سعر"
+    },
+    {
+     "id": "change",
+     "en": "Change order",
+     "ar": "أمر تغيير"
+    },
+    {
+     "id": "material",
+     "en": "Materials",
+     "ar": "مواد"
+    },
+    {
+     "id": "labor",
+     "en": "Labour",
+     "ar": "أجرة عمل"
+    }
+   ]
+  },
+  {
+   "id": "amount",
+   "type": "money",
+   "labelEn": "Amount",
+   "labelAr": "المبلغ",
+   "required": true
+  },
+  {
+   "id": "due",
+   "type": "date",
+   "labelEn": "Due or paid on",
+   "labelAr": "تاريخ الاستحقاق أو الدفع",
+   "required": true
+  },
+  {
+   "id": "paid",
+   "type": "bool",
+   "labelEn": "Paid",
+   "labelAr": "مدفوع"
+  },
+  {
+   "id": "approved",
+   "type": "bool",
+   "labelEn": "Approved change",
+   "labelAr": "تغيير معتمد"
+  },
+  {
+   "id": "note",
+   "type": "note",
+   "labelEn": "Notes",
+   "labelAr": "ملاحظات"
+  },
+  {
+   "id": "invoice",
+   "type": "photo",
+   "labelEn": "Invoice photo",
+   "labelAr": "صورة الفاتورة"
+  }
+ ],
+ "tools": [
+  {
+   "id": "remaining",
+   "titleEn": "What is left of the budget",
+   "titleAr": "ما تبقى من الميزانية",
+   "bodyEn": "The budget minus what you have paid. A negative number is the overrun you are already in.",
+   "bodyAr": "الميزانية ناقص ما دفعته. الرقم السالب هو التجاوز الذي أنت فيه بالفعل.",
+   "inputs": [
+    {
+     "id": "budget",
+     "labelEn": "Budget",
+     "labelAr": "الميزانية",
+     "type": "number"
+    },
+    {
+     "id": "spent",
+     "labelEn": "Paid so far",
+     "labelAr": "المدفوع حتى الآن",
+     "type": "number"
+    }
+   ],
+   "formula": "subtract",
+   "resultLabelEn": "Left",
+   "resultLabelAr": "المتبقي",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  },
+  {
+   "id": "overrun",
+   "titleEn": "Overrun percentage",
+   "titleAr": "نسبة التجاوز",
+   "bodyEn": "What you have paid as a percentage of the budget. Over 100 means the money is gone.",
+   "bodyAr": "ما دفعته كنسبة من الميزانية. أكثر من 100 يعني أن المال انتهى.",
+   "inputs": [
+    {
+     "id": "spent",
+     "labelEn": "Paid",
+     "labelAr": "المدفوع",
+     "type": "number"
+    },
+    {
+     "id": "budget",
+     "labelEn": "Budget",
+     "labelAr": "الميزانية",
+     "type": "number"
+    }
+   ],
+   "formula": "yield",
+   "resultLabelEn": "Percent of budget",
+   "resultLabelAr": "نسبة الميزانية %",
+   "unit": "number",
+   "noteEn": "",
+   "noteAr": ""
+  },
+  {
+   "id": "stage",
+   "titleEn": "A stage payment",
+   "titleAr": "دفعة مرحلة",
+   "bodyEn": "A percentage of the contract total, which is how most stage payments are written.",
+   "bodyAr": "نسبة من إجمالي العقد، وهكذا تُكتب معظم دفعات المراحل.",
+   "inputs": [
+    {
+     "id": "total",
+     "labelEn": "Contract total",
+     "labelAr": "إجمالي العقد",
+     "type": "number"
+    },
+    {
+     "id": "pct",
+     "labelEn": "Stage percent",
+     "labelAr": "نسبة المرحلة %",
+     "type": "number"
+    }
+   ],
+   "formula": "percent",
+   "resultLabelEn": "Payment",
+   "resultLabelAr": "الدفعة",
+   "unit": "money",
+   "noteEn": "Agree the percentage in writing before the work starts.",
+   "noteAr": "اتفق على النسبة كتابةً قبل بدء العمل."
+  }
+ ],
+ "strings": {
+  "en": {
+   "intro1Title": "The budget is the project",
+   "intro1Body": "Every stage payment, change order and invoice in one ledger, with the balance always visible.",
+   "intro2Title": "Know what you still owe",
+   "intro2Body": "Per contractor and per stage, so nobody is paid twice and nobody is forgotten.",
+   "intro3Title": "A file for the handover",
+   "intro3Body": "Export the whole ledger when the work ends, for warranty claims or for the tax file.",
+   "tabSignature": "Stages",
+   "stageLine": "The stage line",
+   "stageLineBody": "Every payment in date order, with what is committed and what is still owed.",
+   "committed": "Committed",
+   "stillOwed": "Still owed",
+   "paidOf": "Paid {paid} of {total}",
+   "stageLineHint": "A stage you have not paid is a stage to inspect before you do.",
+   "tabRecords": "Spend",
+   "tabTools": "Budget",
+   "tabLibrary": "Clauses",
+   "tabSettings": "Settings",
+   "changes": "Changes",
+   "changesTitle": "Change orders",
+   "changesBody": "What the job was sold at, what has been approved since, and what is still hanging. Approved changes move the running total; pending ones do not.",
+   "originalScope": "Original scope",
+   "approvedChanges": "Approved changes",
+   "pendingChanges": "Pending changes",
+   "runningTotal": "Running total",
+   "approved": "Approved",
+   "pending": "Pending",
+   "noChangesTitle": "No change orders yet",
+   "noChangesBody": "Add an entry with the kind set to change, and it lands here."
+  },
+  "ar": {
+   "intro1Title": "الميزانية هي المشروع",
+   "intro1Body": "كل دفعة مرحلة وأمر تغيير وفاتورة في دفتر واحد، والرصيد ظاهر دائماً.",
+   "intro2Title": "اعرف ما عليك",
+   "intro2Body": "لكل مقاول ولكل مرحلة، فلا يُدفع لأحد مرتين ولا يُنسى أحد.",
+   "intro3Title": "ملف للتسليم",
+   "intro3Body": "صدّر الدفتر كاملاً عند انتهاء العمل، لمطالبات الضمان أو للملف الضريبي.",
+   "tabSignature": "المراحل",
+   "stageLine": "خط المراحل",
+   "stageLineBody": "كل دفعة بترتيب التاريخ، مع الملتزم به وما لم يُدفع.",
+   "committed": "الملتزم به",
+   "stillOwed": "المتبقي",
+   "paidOf": "مدفوع {paid} من {total}",
+   "stageLineHint": "المرحلة غير المدفوعة مرحلة تفحصها قبل الدفع.",
+   "tabRecords": "المصروف",
+   "tabTools": "الميزانية",
+   "tabLibrary": "البنود",
+   "tabSettings": "الإعدادات",
+   "changes": "التغييرات",
+   "changesTitle": "أوامر التغيير",
+   "changesBody": "ما اتُّفق عليه في الأصل، وما اعتُمد بعده، وما زال معلّقًا. التغييرات المعتمدة ترفع الإجمالي الجاري، والمعلّقة لا ترفعه.",
+   "originalScope": "النطاق الأصلي",
+   "approvedChanges": "تغييرات معتمدة",
+   "pendingChanges": "تغييرات معلّقة",
+   "runningTotal": "الإجمالي الجاري",
+   "approved": "معتمد",
+   "pending": "معلّق",
+   "noChangesTitle": "لا تغييرات بعد",
+   "noChangesBody": "أضف قيدًا نوعه تغيير وسيظهر هنا."
+  }
+ },
+ "nav": [
+  "signature",
+  "tools",
+  "records",
+  "library",
+  "settings"
+ ],
+ "signatureIcon": "pipeline",
+ "example": [
+  {
+   "stage": "Strip out",
+   "contractor": "Demir Yapı",
+   "kind": "payment",
+   "amount": 45000,
+   "due": "2026-11-10",
+   "paid": true,
+   "approved": true,
+   "note": "First stage, paid on completion."
+  },
+  {
+   "stage": "Kitchen fit",
+   "contractor": "Demir Yapı",
+   "kind": "payment",
+   "amount": 120000,
+   "due": "2026-12-15",
+   "paid": false,
+   "approved": true,
+   "note": "Second stage, due on handover of the kitchen."
+  },
+  {
+   "stage": "Extra socket run",
+   "contractor": "Demir Yapı",
+   "kind": "change",
+   "amount": 6500,
+   "due": "2026-12-02",
+   "paid": false,
+   "approved": true,
+   "note": "Two sockets moved after the tiling plan changed."
+  },
+  {
+   "stage": "Bathroom regrout",
+   "contractor": "Kaya Tesisat",
+   "kind": "change",
+   "amount": 3800,
+   "due": "2026-12-18",
+   "paid": false,
+   "approved": false,
+   "note": "Waiting on the contractor's price."
+  }
+ ]
+}

@@ -1,0 +1,737 @@
+{
+ "chapters": [
+  {
+   "id": "budget",
+   "titleEn": "Budget before you demolish",
+   "titleAr": "الميزانية قبل الهدم",
+   "subtitleEn": "The number you set first is the one that decides every later argument.",
+   "subtitleAr": "الرقم الذي تحدده أولاً هو ما يحسم كل جدال لاحق.",
+   "items": [
+    {
+     "id": "a1",
+     "titleEn": "Set a budget with a contingency line",
+     "titleAr": "حدد ميزانية ببند احتياطي",
+     "bodyEn": "Every renovation finds something behind a wall. A contingency of ten to twenty percent is not pessimism; it is the difference between finishing and stopping halfway.",
+     "bodyAr": "كل ترميم يكتشف شيئاً خلف جدار. احتياطي بين عشرة وعشرين بالمئة ليس تشاؤماً، بل الفرق بين الإنجاز والتوقف في المنتصف.",
+     "tasks": [
+      {
+       "id": "a1t1",
+       "en": "Write the total budget",
+       "ar": "اكتب الميزانية الإجمالية"
+      },
+      {
+       "id": "a1t2",
+       "en": "Set the contingency aside",
+       "ar": "افصل مبلغ الاحتياطي"
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "titleEn": "Split the budget by room, not by trade",
+     "titleAr": "قسّم الميزانية بالغرف لا بالمهن",
+     "bodyEn": "Rooms are what you can decide about. A kitchen budget you can cut; a plumbing budget you cannot, because the pipes are already open.",
+     "bodyAr": "الغرف هي ما تستطيع القرار فيه. ميزانية مطبخ يمكن تقليصها؛ ميزانية سباكة لا، لأن الأنابيب مفتوحة بالفعل.",
+     "tasks": [
+      {
+       "id": "a2t1",
+       "en": "List the rooms in scope",
+       "ar": "اكتب الغرف المشمولة"
+      },
+      {
+       "id": "a2t2",
+       "en": "Give each one a number",
+       "ar": "أعطِ كل غرفة رقماً"
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "titleEn": "Price the three big unknowns first",
+     "titleAr": "سعّر أكبر ثلاثة مجاهيل أولاً",
+     "bodyEn": "Electrical, plumbing and the state of the walls. Getting these quoted before anything is ordered stops the budget from being rewritten in week two.",
+     "bodyAr": "الكهرباء والسباكة وحالة الجدران. تسعيرها قبل طلب أي شيء يمنع إعادة كتابة الميزانية في الأسبوع الثاني.",
+     "tasks": [
+      {
+       "id": "a3t1",
+       "en": "Get an electrical quote",
+       "ar": "احصل على عرض كهرباء"
+      },
+      {
+       "id": "a3t2",
+       "en": "Get a plumbing quote",
+       "ar": "احصل على عرض سباكة"
+      },
+      {
+       "id": "a3t3",
+       "en": "Add both to the ledger",
+       "ar": "أضف الاثنين للدفتر"
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "titleEn": "Decide what you are not doing",
+     "titleAr": "قرر ما لن تفعله",
+     "bodyEn": "A renovation that tries to fix everything fixes nothing on time. Write the list you are deferring, with its cost, so it does not creep back in.",
+     "bodyAr": "الترميم الذي يحاول إصلاح كل شيء لا ينجز شيئاً في وقته. اكتب قائمة المؤجل بتكلفتها حتى لا تعود خلسة.",
+     "tasks": [
+      {
+       "id": "a4t1",
+       "en": "Write the deferred list",
+       "ar": "اكتب قائمة المؤجل"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contractor",
+   "titleEn": "Choosing the contractor",
+   "titleAr": "اختيار المقاول",
+   "subtitleEn": "The cheapest quote is a price, not a cost.",
+   "subtitleAr": "أرخص عرض سعر ليس تكلفة.",
+   "items": [
+    {
+     "id": "b1",
+     "titleEn": "Compare quotes line by line",
+     "titleAr": "قارن العروض بنداً بنداً",
+     "bodyEn": "One quote excludes the tiles and another includes them. Comparing totals without the lines is how the cheaper quote becomes the expensive job.",
+     "bodyAr": "عرض يستثني البلاط وآخر يشمله. مقارنة الإجماليات بلا البنود هي ما يجعل العرض الأرخص هو العمل الأغلى.",
+     "tasks": [
+      {
+       "id": "b1t1",
+       "en": "Get three written quotes",
+       "ar": "احصل على ثلاثة عروض مكتوبة"
+      },
+      {
+       "id": "b1t2",
+       "en": "Check what each one excludes",
+       "ar": "تحقق مما يستثنيه كل عرض"
+      },
+      {
+       "id": "b1t3",
+       "en": "Record each quote in the ledger",
+       "ar": "سجّل كل عرض في الدفتر"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "titleEn": "Ask for two references you can call",
+     "titleAr": "اطلب مرجعين يمكن الاتصال بهما",
+     "bodyEn": "Not a photo album. Two phone numbers of people whose kitchen or bathroom was finished in the last year, and actually call them.",
+     "bodyAr": "لا ألبوم صور. رقمان لأشخاص انتهى مطبخهم أو حمامهم خلال السنة الماضية، واتصل بهم فعلاً.",
+     "tasks": [
+      {
+       "id": "b2t1",
+       "en": "Get two references",
+       "ar": "احصل على مرجعين"
+      },
+      {
+       "id": "b2t2",
+       "en": "Call both",
+       "ar": "اتصل بهما"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "titleEn": "Put the payment schedule in the contract",
+     "titleAr": "ضع جدول الدفعات في العقد",
+     "bodyEn": "Stage payments tied to finished work, not to dates. A payment schedule that runs ahead of the work is the contractor's insurance, not yours.",
+     "bodyAr": "دفعات مراحل مرتبطة بعمل منجز لا بتواريخ. جدول دفعات يسبق العمل هو تأمين المقاول لا تأمينك.",
+     "tasks": [
+      {
+       "id": "b3t1",
+       "en": "Agree the stages",
+       "ar": "اتفق على المراحل"
+      },
+      {
+       "id": "b3t2",
+       "en": "Write the percentages",
+       "ar": "اكتب النسب"
+      },
+      {
+       "id": "b3t3",
+       "en": "Sign the contract",
+       "ar": "وقّع العقد"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "titleEn": "Keep a retention",
+     "titleAr": "احتفظ بمبلغ ضمان",
+     "bodyEn": "Holding a small final percentage until the snag list is done is normal in most markets. Agree it at signing, not at the end.",
+     "bodyAr": "حجز نسبة أخيرة صغيرة حتى إنجاز قائمة الملاحظات عرف في معظم الأسواق. اتفق عليها عند التوقيع لا في النهاية.",
+     "tasks": [
+      {
+       "id": "b4t1",
+       "en": "Agree the retention percent",
+       "ar": "اتفق على نسبة الضمان"
+      }
+     ]
+    },
+    {
+     "id": "b5",
+     "titleEn": "Check the insurance and the licence",
+     "titleAr": "تحقق من التأمين والترخيص",
+     "bodyEn": "A contractor without insurance turns an accident in your home into your cost. Ask for the certificate and photograph it.",
+     "bodyAr": "المقاول بلا تأمين يحوّل حادثاً في بيتك إلى تكلفتك. اطلب الشهادة وصوّرها.",
+     "tasks": [
+      {
+       "id": "b5t1",
+       "en": "Ask for the insurance certificate",
+       "ar": "اطلب شهادة التأمين"
+      },
+      {
+       "id": "b5t2",
+       "en": "Photograph it into the entry",
+       "ar": "صوّرها في القيد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "payments",
+   "titleEn": "Payments and stages",
+   "titleAr": "الدفعات والمراحل",
+   "subtitleEn": "Pay for work you can see, on the day you see it.",
+   "subtitleAr": "ادفع مقابل عمل تراه، في يوم تراه.",
+   "items": [
+    {
+     "id": "c1",
+     "titleEn": "Record every payment the same day",
+     "titleAr": "سجّل كل دفعة في يومها",
+     "bodyEn": "Amount, stage, contractor and the invoice photo. Cash paid without a record is money you cannot prove you spent.",
+     "bodyAr": "المبلغ والمرحلة والمقاول وصورة الفاتورة. النقد المدفوع بلا سجل مال لا تستطيع إثبات إنفاقه.",
+     "tasks": [
+      {
+       "id": "c1t1",
+       "en": "Add the payment",
+       "ar": "أضف الدفعة"
+      },
+      {
+       "id": "c1t2",
+       "en": "Photograph the invoice",
+       "ar": "صوّر الفاتورة"
+      },
+      {
+       "id": "c1t3",
+       "en": "Mark it paid",
+       "ar": "علّمها مدفوعة"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "titleEn": "Inspect before you pay the stage",
+     "titleAr": "افحص قبل دفع المرحلة",
+     "bodyEn": "Walk the work with the contractor, agree what is finished and what is not, and only then release the payment. Disagreements are cheap before the money moves.",
+     "bodyAr": "امشِ العمل مع المقاول، اتفقا على ما انتهى وما لم ينتهِ، ثم أفرج عن الدفعة. الخلاف رخيص قبل تحرك المال.",
+     "tasks": [
+      {
+       "id": "c2t1",
+       "en": "Walk the stage",
+       "ar": "افحص المرحلة"
+      },
+      {
+       "id": "c2t2",
+       "en": "Photograph what is finished",
+       "ar": "صوّر ما انتهى"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "titleEn": "Keep the quotes and the invoices apart",
+     "titleAr": "افصل العروض عن الفواتير",
+     "bodyEn": "A quote is what you were told; an invoice is what you owe. Recording both, with their type, stops a quote being paid as if it were a bill.",
+     "bodyAr": "العرض ما قيل لك، والفاتورة ما عليك. تسجيل الاثنين بنوعهما يمنع دفع عرض كأنه فاتورة.",
+     "tasks": [
+      {
+       "id": "c3t1",
+       "en": "Mark each entry by type",
+       "ar": "علّم كل قيد بنوعه"
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "titleEn": "Pay materials separately when you can",
+     "titleAr": "ادفع المواد منفصلة إن أمكن",
+     "bodyEn": "Buying the tiles and the sanitaryware yourself keeps the receipts in your name and removes a common source of dispute about what was actually bought.",
+     "bodyAr": "شراء البلاط والأدوات الصحية بنفسك يبقي الإيصالات باسمك ويزيل مصدر خلاف شائع عمّا اشتُري فعلاً.",
+     "tasks": [
+      {
+       "id": "c4t1",
+       "en": "Decide what you buy directly",
+       "ar": "قرر ما تشتريه مباشرة"
+      },
+      {
+       "id": "c4t2",
+       "en": "Record those purchases",
+       "ar": "سجّل تلك المشتريات"
+      }
+     ]
+    },
+    {
+     "id": "c5",
+     "titleEn": "Watch the running total weekly",
+     "titleAr": "راقب الإجمالي أسبوعياً",
+     "bodyEn": "One look a week at paid versus budget catches a drift while it is still a conversation rather than a crisis.",
+     "bodyAr": "نظرة أسبوعية على المدفوع مقابل الميزانية تكتشف الانحراف وهو ما يزال حديثاً لا أزمة.",
+     "tasks": [
+      {
+       "id": "c5t1",
+       "en": "Check the budget weekly",
+       "ar": "راجع الميزانية أسبوعياً"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "changes",
+   "titleEn": "Change orders",
+   "titleAr": "أوامر التغيير",
+   "subtitleEn": "Every small change has a price and a date.",
+   "subtitleAr": "كل تغيير صغير له سعر وتاريخ.",
+   "items": [
+    {
+     "id": "d1",
+     "titleEn": "Write the change before it is done",
+     "titleAr": "اكتب التغيير قبل تنفيذه",
+     "bodyEn": "What changes, what it costs and how many days it adds. A change agreed verbally is a change priced by the person doing it.",
+     "bodyAr": "ما يتغير وكم يكلف وكم يوماً يضيف. التغيير المتفق عليه شفهياً تسعّره الجهة المنفذة.",
+     "tasks": [
+      {
+       "id": "d1t1",
+       "en": "Add the change order entry",
+       "ar": "أضف قيد أمر التغيير"
+      },
+      {
+       "id": "d1t2",
+       "en": "Get the price in writing",
+       "ar": "احصل على السعر كتابةً"
+      },
+      {
+       "id": "d1t3",
+       "en": "Mark it approved",
+       "ar": "علّمه معتمداً"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "titleEn": "Keep a running change total",
+     "titleAr": "احتفظ بإجمالي التغييرات",
+     "bodyEn": "Five small changes of two hundred add up to a new bathroom. The app totals them by type, which is how you notice before the fifth one.",
+     "bodyAr": "خمسة تغييرات صغيرة بمئتين تساوي حماماً جديداً. التطبيق يجمعها بالنوع، وهكذا تلاحظ قبل الخامس.",
+     "tasks": [
+      {
+       "id": "d2t1",
+       "en": "Total the change orders",
+       "ar": "اجمع أوامر التغيير"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "titleEn": "Say no to a change that moves the budget",
+     "titleAr": "ارفض تغييراً يحرّك الميزانية",
+     "bodyEn": "The right answer to an expensive change mid-job is often no, or later. Having the number in front of you makes that easy to say.",
+     "bodyAr": "الجواب الصحيح لتغيير مكلف في منتصف العمل غالباً لا، أو لاحقاً. وجود الرقم أمامك يجعل قوله سهلاً.",
+     "tasks": [
+      {
+       "id": "d3t1",
+       "en": "Check the change against the budget",
+       "ar": "قارن التغيير بالميزانية"
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "titleEn": "Photograph what was actually installed",
+     "titleAr": "صوّر ما رُكّب فعلاً",
+     "bodyEn": "Pipes and wiring disappear behind tiles. Photos taken before the closing up are the only record of what is in the wall.",
+     "bodyAr": "الأنابيب والأسلاك تختفي خلف البلاط. الصور قبل الإغلاق هي السجل الوحيد لما في الجدار.",
+     "tasks": [
+      {
+       "id": "d4t1",
+       "en": "Photograph the services before closing",
+       "ar": "صوّر التمديدات قبل الإغلاق"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handover",
+   "titleEn": "Handover and the snag list",
+   "titleAr": "التسليم وقائمة الملاحظات",
+   "subtitleEn": "The last payment is your only leverage, so use it once.",
+   "subtitleAr": "الدفعة الأخيرة هي ورقتك الوحيدة، فاستخدمها مرة.",
+   "items": [
+    {
+     "id": "e1",
+     "titleEn": "Walk the job with a written list",
+     "titleAr": "امشِ العمل بقائمة مكتوبة",
+     "bodyEn": "Every door that sticks, every tile that sounds hollow, every socket that does not work. A written list with photos is what turns a promise into a date.",
+     "bodyAr": "كل باب يحتك، وكل بلاطة تُصدر صوتاً أجوف، وكل مقبس لا يعمل. قائمة مكتوبة بالصور هي ما يحول الوعد إلى تاريخ.",
+     "tasks": [
+      {
+       "id": "e1t1",
+       "en": "Walk every room",
+       "ar": "امشِ كل غرفة"
+      },
+      {
+       "id": "e1t2",
+       "en": "Write each snag with a photo",
+       "ar": "اكتب كل ملاحظة بصورة"
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "titleEn": "Keep the retention until the list is done",
+     "titleAr": "احتفظ بالضمان حتى إنجاز القائمة",
+     "bodyEn": "This is the one moment the money still talks. Release it when the list is finished, not when the contractor says it will be.",
+     "bodyAr": "هذه اللحظة الوحيدة التي يتكلم فيها المال. أفرج عنه عند إنجاز القائمة لا عند وعد المقاول.",
+     "tasks": [
+      {
+       "id": "e2t1",
+       "en": "Hold the retention",
+       "ar": "احتفظ بمبلغ الضمان"
+      },
+      {
+       "id": "e2t2",
+       "en": "Release it after the list",
+       "ar": "أفرج عنه بعد القائمة"
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "titleEn": "Collect the warranty documents",
+     "titleAr": "اجمع وثائق الضمان",
+     "bodyEn": "Boiler, windows, waterproofing and appliances each carry their own warranty and their own phone number. Put them in the ledger while the contractor is still answering.",
+     "bodyAr": "الغلاية والنوافذ والعزل والأجهزة لكل منها ضمان ورقم هاتف. ضعها في الدفتر والمقاول ما يزال يجيب.",
+     "tasks": [
+      {
+       "id": "e3t1",
+       "en": "Collect the warranty papers",
+       "ar": "اجمع أوراق الضمان"
+      },
+      {
+       "id": "e3t2",
+       "en": "Record each end date",
+       "ar": "سجّل تاريخ نهاية كل ضمان"
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "titleEn": "Export the final ledger",
+     "titleAr": "صدّر الدفتر النهائي",
+     "bodyEn": "The full file, every payment and invoice, is what you need if a warranty claim is refused or a cost is questioned at tax time.",
+     "bodyAr": "الملف الكامل بكل دفعة وفاتورة هو ما تحتاجه إن رُفض طلب ضمان أو سُئلت عن تكلفة عند الضريبة.",
+     "tasks": [
+      {
+       "id": "e4t1",
+       "en": "Export the ledger as PDF",
+       "ar": "صدّر الدفتر PDF"
+      },
+      {
+       "id": "e4t2",
+       "en": "Save a backup",
+       "ar": "احفظ نسخة احتياطية"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stages",
+   "titleEn": "The payment stage library",
+   "titleAr": "مكتبة مراحل الدفع",
+   "subtitleEn": "Ranges, not rules: every market differs, so agree the numbers in the contract and record them here.",
+   "subtitleAr": "نطاقات لا قواعد: كل سوق يختلف، فاتفق على الأرقام في العقد وسجّلها هنا.",
+   "items": [
+    {
+     "id": "st1",
+     "titleEn": "Deposit at signing",
+     "titleAr": "عربون عند التوقيع",
+     "bodyEn": "Usually a small share of the contract, and it should buy you something: materials ordered or a date held. Anything large before work starts is a risk you are carrying.",
+     "bodyAr": "عادةً حصة صغيرة من العقد، ويجب أن تشتري شيئاً: مواد مطلوبة أو تاريخ محجوز. أي مبلغ كبير قبل بدء العمل خطر تحمله أنت.",
+     "tasks": [
+      {
+       "id": "st1-1",
+       "en": "Write the deposit percentage",
+       "ar": "اكتب نسبة العربون"
+      },
+      {
+       "id": "st1-2",
+       "en": "Record what it covers",
+       "ar": "سجّل ما يغطيه"
+      }
+     ]
+    },
+    {
+     "id": "st2",
+     "titleEn": "First fix: the work you will never see",
+     "titleAr": "التمديدات: العمل الذي لن تراه",
+     "bodyEn": "Electrical, plumbing and structural work before walls close. Pay after inspection, not on a date, and photograph everything open.",
+     "bodyAr": "الكهرباء والسباكة والأعمال الإنشائية قبل إغلاق الجدران. ادفع بعد الفحص لا في تاريخ، وصوّر كل شيء مفتوحاً.",
+     "tasks": [
+      {
+       "id": "st2-1",
+       "en": "Set the inspection date",
+       "ar": "حدد تاريخ الفحص"
+      },
+      {
+       "id": "st2-2",
+       "en": "Photograph the open walls",
+       "ar": "صوّر الجدران المفتوحة"
+      }
+     ]
+    },
+    {
+     "id": "st3",
+     "titleEn": "Second fix: the visible part",
+     "titleAr": "التركيب: الجزء الظاهر",
+     "bodyEn": "Tiling, fixtures, kitchen and bathroom fitting. This is where a change of mind costs the most, so it is the stage to freeze decisions.",
+     "bodyAr": "البلاط والتجهيزات وتركيب المطبخ والحمام. هنا يكلف تغيير الرأي أكثر، فهي المرحلة التي تُثبّت فيها القرارات.",
+     "tasks": [
+      {
+       "id": "st3-1",
+       "en": "Freeze the finishes list",
+       "ar": "ثبّت قائمة التشطيبات"
+      }
+     ]
+    },
+    {
+     "id": "st4",
+     "titleEn": "Completion and handover",
+     "titleAr": "الإنجاز والتسليم",
+     "bodyEn": "The last payment, tied to the snag list being closed rather than the contractor's word. Small retention, short list, one date.",
+     "bodyAr": "الدفعة الأخيرة مرتبطة بإغلاق قائمة الملاحظات لا بكلمة المقاول. ضمان صغير وقائمة قصيرة وتاريخ واحد.",
+     "tasks": [
+      {
+       "id": "st4-1",
+       "en": "Write the handover date",
+       "ar": "اكتب تاريخ التسليم"
+      }
+     ]
+    },
+    {
+     "id": "st5",
+     "titleEn": "Retention",
+     "titleAr": "مبلغ الضمان",
+     "bodyEn": "A final percentage held for a fixed period after handover, released when the defects period ends. It is the only money that still answers the phone.",
+     "bodyAr": "نسبة أخيرة تُحجز لمدة محددة بعد التسليم وتُفرج عند نهاية فترة العيوب. هي المال الوحيد الذي ما يزال يجيب الهاتف.",
+     "tasks": [
+      {
+       "id": "st5-1",
+       "en": "Agree the retention and its period",
+       "ar": "اتفق على الضمان ومدته"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clauses",
+   "titleEn": "The clause library",
+   "titleAr": "مكتبة البنود",
+   "subtitleEn": "Six clauses that decide who pays when the job changes, slips or stops.",
+   "subtitleAr": "ستة بنود تحدد من يدفع حين يتغير العمل أو يتأخر أو يتوقف.",
+   "items": [
+    {
+     "id": "cl1",
+     "titleEn": "Scope and drawings",
+     "titleAr": "النطاق والمخططات",
+     "bodyEn": "What is included, with drawings and a finish schedule attached. Everything not written is a future change order.",
+     "bodyAr": "ما هو مشمول، بالمخططات وجدول التشطيبات مرفقاً. كل ما لم يُكتب أمر تغيير مستقبلي.",
+     "tasks": [
+      {
+       "id": "cl1-1",
+       "en": "Attach the drawings",
+       "ar": "أرفق المخططات"
+      }
+     ]
+    },
+    {
+     "id": "cl2",
+     "titleEn": "Variations",
+     "titleAr": "التغييرات",
+     "bodyEn": "How a change is priced, who approves it and in what form. A clause that requires a written price before the work is the one that saves the budget.",
+     "bodyAr": "كيف يُسعّر التغيير ومن يعتمده وبأي شكل. البند الذي يشترط سعراً مكتوباً قبل العمل هو ما ينقذ الميزانية.",
+     "tasks": [
+      {
+       "id": "cl2-1",
+       "en": "Write the variation process",
+       "ar": "اكتب إجراء التغيير"
+      }
+     ]
+    },
+    {
+     "id": "cl3",
+     "titleEn": "Delay and extension of time",
+     "titleAr": "التأخير وتمديد المدة",
+     "bodyEn": "What counts as a delay, who gets notified, and within how many days. Silence for a month usually means the delay is accepted.",
+     "bodyAr": "ما يُعد تأخيراً، ومن يُبلَّغ، وخلال كم يوم. الصمت شهراً يعني عادةً قبول التأخير.",
+     "tasks": [
+      {
+       "id": "cl3-1",
+       "en": "Note the notice period",
+       "ar": "دوّن مدة الإشعار"
+      }
+     ]
+    },
+    {
+     "id": "cl4",
+     "titleEn": "Defects period",
+     "titleAr": "فترة العيوب",
+     "bodyEn": "How long the contractor must fix defects after handover, and how you notify them. Put the end date in the ledger as a dated entry.",
+     "bodyAr": "كم يجب على المقاول إصلاح العيوب بعد التسليم، وكيف تبلغه. ضع تاريخ النهاية في الدفتر كقيد مؤرخ.",
+     "tasks": [
+      {
+       "id": "cl4-1",
+       "en": "Write the defects period",
+       "ar": "اكتب فترة العيوب"
+      }
+     ]
+    },
+    {
+     "id": "cl5",
+     "titleEn": "Insurance and liability",
+     "titleAr": "التأمين والمسؤولية",
+     "bodyEn": "Who is insured for damage to the property, to neighbours and to workers. Ask for the certificate and photograph it into the entry.",
+     "bodyAr": "من المؤمّن على أضرار العقار والجيران والعمال. اطلب الشهادة وصوّرها في القيد.",
+     "tasks": [
+      {
+       "id": "cl5-1",
+       "en": "Photograph the certificate",
+       "ar": "صوّر الشهادة"
+      }
+     ]
+    },
+    {
+     "id": "cl6",
+     "titleEn": "Termination",
+     "titleAr": "الإنهاء",
+     "bodyEn": "What happens if either side walks away: what is paid for work done, what is returned, who keeps the materials.",
+     "bodyAr": "ما يحدث إن انسحب أي طرف: ما يُدفع عن العمل المنجز، وما يُعاد، ومن يحتفظ بالمواد.",
+     "tasks": [
+      {
+       "id": "cl6-1",
+       "en": "Read the termination clause",
+       "ar": "اقرأ بند الإنهاء"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snags",
+   "titleEn": "Snag list by trade",
+   "titleAr": "قائمة الملاحظات حسب المهنة",
+   "subtitleEn": "What to look at in each trade, in the order it was built.",
+   "subtitleAr": "ما تنظر إليه في كل مهنة، بترتيب التنفيذ.",
+   "items": [
+    {
+     "id": "sn1",
+     "titleEn": "Plumbing",
+     "titleAr": "السباكة",
+     "bodyEn": "Run every tap, fill every basin, watch under every sink for a day. A slow leak shows up as a stain, not a puddle.",
+     "bodyAr": "افتح كل صنبور واملأ كل حوض وراقب تحت كل مغسلة يوماً. التسريب البطيء يظهر كبقعة لا كبركة.",
+     "tasks": [
+      {
+       "id": "sn1-1",
+       "en": "Test every outlet",
+       "ar": "اختبر كل مصرف"
+      },
+      {
+       "id": "sn1-2",
+       "en": "Check under the sinks after a day",
+       "ar": "تحقق تحت المغاسل بعد يوم"
+      }
+     ]
+    },
+    {
+     "id": "sn2",
+     "titleEn": "Electrical",
+     "titleAr": "الكهرباء",
+     "bodyEn": "Every socket, every switch, every breaker. A socket that works on one side only is a wiring fault, not a faulty plug.",
+     "bodyAr": "كل مقبس وكل مفتاح وكل قاطع. المقبس الذي يعمل من جهة واحدة عيب تمديد لا قابس معطل.",
+     "tasks": [
+      {
+       "id": "sn2-1",
+       "en": "Test each socket with a lamp",
+       "ar": "اختبر كل مقبس بمصباح"
+      }
+     ]
+    },
+    {
+     "id": "sn3",
+     "titleEn": "Tiling",
+     "titleAr": "البلاط",
+     "bodyEn": "Tap each tile: a hollow sound means a void under it. Check the grout lines line up and the silicone is neat, not smeared.",
+     "bodyAr": "اطرق كل بلاطة: الصوت الأجوف يعني فراغاً تحتها. تحقق من استقامة الخطوط ونظافة السيليكون.",
+     "tasks": [
+      {
+       "id": "sn3-1",
+       "en": "Tap the tiles",
+       "ar": "اطرق البلاط"
+      }
+     ]
+    },
+    {
+     "id": "sn4",
+     "titleEn": "Carpentry and doors",
+     "titleAr": "النجارة والأبواب",
+     "bodyEn": "Open and close every door and drawer. A door that rubs will rub worse in summer, when the wood swells.",
+     "bodyAr": "افتح وأغلق كل باب ودرج. الباب الذي يحتك سيحتك أكثر في الصيف حين يتضخم الخشب.",
+     "tasks": [
+      {
+       "id": "sn4-1",
+       "en": "Open and close everything",
+       "ar": "افتح وأغلق كل شيء"
+      }
+     ]
+    },
+    {
+     "id": "sn5",
+     "titleEn": "Painting",
+     "titleAr": "الدهان",
+     "bodyEn": "Look along the wall with a light at a low angle: that is how the roller marks, the missed edges and the drips show.",
+     "bodyAr": "انظر بمحاذاة الجدار بضوء منخفض الزاوية: هكذا تظهر آثار الرولة والحواف المتروكة والقطرات.",
+     "tasks": [
+      {
+       "id": "sn5-1",
+       "en": "Check each wall with a raking light",
+       "ar": "افحص كل جدار بضوء مائل"
+      }
+     ]
+    },
+    {
+     "id": "sn6",
+     "titleEn": "Windows and external doors",
+     "titleAr": "النوافذ والأبواب الخارجية",
+     "bodyEn": "Open, close, lock and check for draughts on a windy day. Water ingress shows after rain, so plan one visit after it rains.",
+     "bodyAr": "افتح وأغلق وأقفل وتحقق من التسرب الهوائي في يوم عاصف. دخول الماء يظهر بعد المطر، فخطط زيارة بعده.",
+     "tasks": [
+      {
+       "id": "sn6-1",
+       "en": "Check after the next rain",
+       "ar": "افحص بعد المطر القادم"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
