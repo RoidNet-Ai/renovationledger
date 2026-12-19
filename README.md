@@ -1,6 +1,6 @@
 # Renovation Budget Ledger
 
-Track a home renovation: the budget, each stage payment, change orders, materials and what is still owed to each contractor. Offline, Arabic and English.
+The money side of a renovation, kept where you can check it: the original scope, every approved change order, each stage payment, what is committed, what is still pending, and what is still owed to each contractor. Works offline, in Arabic and English. The change order is the point: an unapproved price never enters the total.
 
 دفتر ميزانية الترميم
 

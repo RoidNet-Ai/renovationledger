@@ -17,8 +17,8 @@ Every quote, payment and change order in one place
 
 ## Full description, English
 
-Track a home renovation: the budget, each stage payment, change orders, materials and what is still owed to each contractor. Offline, Arabic and English.
+The money side of a renovation, kept where you can check it: the original scope, every approved change order, each stage payment, what is committed, what is still pending, and what is still owed to each contractor. Works offline, in Arabic and English. The change order is the point: an unapproved price never enters the total.
 
 ## Full description, Arabic
 
-Arabic description not written yet.
+الجانب المالي من الترميم، محفوظ حيث تستطيع التحقق منه: النطاق الأصلي، وكل أمر تغيير معتمد، ودفعة كل مرحلة، وما التزمت به، وما لا يزال معلقاً، وما بقي لكل مقاول. يعمل دون إنترنت، بالعربية والإنجليزية. أمر التغيير هو المقصد: السعر غير المعتمد لا يدخل في الإجمالي أبداً.

@@ -5,7 +5,7 @@
  "nameAr": "دفتر ميزانية الترميم",
  "taglineEn": "Every quote, payment and change order in one place",
  "taglineAr": "كل عرض ودفعة وأمر تغيير في مكان واحد",
- "descriptionEn": "Track a home renovation: the budget, each stage payment, change orders, materials and what is still owed to each contractor. Offline, Arabic and English.",
+ "descriptionEn": "The money side of a renovation, kept where you can check it: the original scope, every approved change order, each stage payment, what is committed, what is still pending, and what is still owed to each contractor. Works offline, in Arabic and English. The change order is the point: an unapproved price never enters the total.",
  "readmeEn": "Renovations go wrong in the money, not the tiles. This keeps the budget, every payment by stage, every change order and every invoice in one ledger, so you always know what you have spent, what is left, and what you still owe before the next trade arrives.",
  "motif": "hammer",
  "homeVariant": "hero",
@@ -324,5 +324,6 @@
    "approved": false,
    "note": "Waiting on the contractor's price."
   }
- ]
+ ],
+ "descriptionAr": "الجانب المالي من الترميم، محفوظ حيث تستطيع التحقق منه: النطاق الأصلي، وكل أمر تغيير معتمد، ودفعة كل مرحلة، وما التزمت به، وما لا يزال معلقاً، وما بقي لكل مقاول. يعمل دون إنترنت، بالعربية والإنجليزية. أمر التغيير هو المقصد: السعر غير المعتمد لا يدخل في الإجمالي أبداً."
 }
