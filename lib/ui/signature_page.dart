@@ -43,6 +43,10 @@ class SignaturePage extends StatelessWidget {
         sumOf(entries.where((r) => isChange(r) && r['approved'] == true));
     final pendingChanges = sumOf(entries.where(isPendingChange));
     final pendingCount = entries.where(isPendingChange).length;
+    final pendingParts = entries
+        .where(isPendingChange)
+        .map((r) => c.amountOf(r))
+        .toList();
     final committed = originalScope + approvedChanges;
     final paid = sumOf(entries.where(
         (r) => c.isDone(r) && !isPendingChange(r),
@@ -133,9 +137,24 @@ class SignaturePage extends StatelessWidget {
                 if (pendingCount > 0) ...[
                   const SizedBox(height: 4),
                   Text(
-                    s.t('pendingNote', {
-                      'pending': formatAmount(pendingChanges, c.currency),
-                    }),
+                    pendingCount == 1
+                        ? s.t('pendingNote', {
+                            'pending':
+                                formatAmount(pendingChanges, c.currency),
+                          })
+                        : pendingCount <= 4
+                            ? s.t('pendingNoteMany', {
+                                'parts': pendingParts
+                                    .map((v) => formatAmount(v, c.currency))
+                                    .join(' + '),
+                                'pending':
+                                    formatAmount(pendingChanges, c.currency),
+                              })
+                            : s.t('pendingNoteCount', {
+                                'count': '$pendingCount',
+                                'pending':
+                                    formatAmount(pendingChanges, c.currency),
+                              }),
                     style: theme.textTheme.bodySmall?.copyWith(color: p.accent),
                   ),
                 ],

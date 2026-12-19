@@ -583,6 +583,25 @@
        "ar": "صوّر المخططات كما نُفّذت"
       }
      ]
+    },
+    {
+     "id": "h10",
+     "titleEn": "The keys are not the handover",
+     "titleAr": "المفاتيح ليست التسليم",
+     "bodyEn": "Handover is the snag list signed, the certificates for gas and electric, the warranties and the final invoice agreed. Taking the keys and paying the last stage on the same afternoon is how a job ends with three open items and no lever left.",
+     "bodyAr": "التسليم هو قائمة الملاحظات موقعة، وشهادات الغاز والكهرباء، والضمانات، والفاتورة الأخيرة متفقاً عليها. أخذ المفاتيح ودفع المرحلة الأخيرة في العصر نفسه هو كيف ينتهي العمل بثلاثة بنود مفتوحة وبلا رافعة.",
+     "tasks": [
+      {
+       "id": "h10t1",
+       "en": "Collect the certificates",
+       "ar": "اجمع الشهادات"
+      },
+      {
+       "id": "h10t2",
+       "en": "Sign the snag list first",
+       "ar": "وقّع قائمة الملاحظات أولاً"
+      }
+     ]
     }
    ]
   },
@@ -670,6 +689,20 @@
        "id": "st5-1",
        "en": "Agree the retention and its period",
        "ar": "اتفق على الضمان ومدته"
+      }
+     ]
+    },
+    {
+     "id": "st2",
+     "titleEn": "A stage paid in advance is a loan",
+     "titleAr": "المرحلة المدفوعة مقدماً قرض",
+     "bodyEn": "Money paid before the work exists is money you have lent, with no interest and no security. If a supplier needs a deposit for materials, pay the supplier directly and keep the receipt in the entry, rather than handing the contractor cash against a stage that has not started.",
+     "bodyAr": "المال المدفوع قبل وجود العمل مال أقرضته بلا فائدة ولا ضمان. إن احتاج المورّد دفعة للمواد فادفع للمورّد مباشرة واحفظ الإيصال في القيد، بدل تسليم المقاول نقداً مقابل مرحلة لم تبدأ.",
+     "tasks": [
+      {
+       "id": "st2t1",
+       "en": "Pay suppliers directly for materials",
+       "ar": "ادفع للموردين مباشرة عن المواد"
       }
      ]
     }
@@ -763,6 +796,25 @@
        "id": "cl6-1",
        "en": "Read the termination clause",
        "ar": "اقرأ بند الإنهاء"
+      }
+     ]
+    },
+    {
+     "id": "cl1",
+     "titleEn": "Three clauses worth reading twice",
+     "titleAr": "ثلاثة بنود تستحق قراءة ثانية",
+     "bodyEn": "How a variation is priced and approved, how many days of delay are allowed and what happens after, and how long the contractor must return to fix a defect. Those three decide most of the arguments, and all three are usually one line each in a six-page contract.",
+     "bodyAr": "كيف يُسعّر التغيير ويُعتمد، وكم يوماً من التأخير مسموح وما يحدث بعده، وكم يجب أن يعود المقاول لإصلاح عيب. هذه الثلاثة تحسم معظم الجدال، وكل منها عادةً سطر واحد في عقد من ست صفحات.",
+     "tasks": [
+      {
+       "id": "cl1t1",
+       "en": "Read the variation clause",
+       "ar": "اقرأ بند التغييرات"
+      },
+      {
+       "id": "cl1t2",
+       "en": "Read the defects clause",
+       "ar": "اقرأ بند العيوب"
       }
      ]
     }
@@ -863,6 +915,44 @@
        "ar": "افحص بعد المطر القادم"
       }
      ]
+    },
+    {
+     "id": "s9",
+     "titleEn": "The snag list is a document, not a conversation",
+     "titleAr": "قائمة الملاحظات وثيقة لا حديث",
+     "bodyEn": "Written on the day, with a photo and a room for each line, it is a list someone can work through. Said in the hallway over three weeks it is a memory, and the last three items are always the ones nobody remembers agreeing to.",
+     "bodyAr": "مكتوبة في اليوم نفسه، مع صورة وغرفة لكل سطر، تصبح قائمة يمكن العمل عليها. أما قولها في الممر على مدى ثلاثة أسابيع فيجعلها ذكرى، والبنود الثلاثة الأخيرة هي دائماً التي لا يتذكر أحد الموافقة عليها.",
+     "tasks": [
+      {
+       "id": "s9t1",
+       "en": "Write the snag list on the day",
+       "ar": "اكتب القائمة في اليوم نفسه"
+      },
+      {
+       "id": "s9t2",
+       "en": "Photograph each item",
+       "ar": "صوّر كل بند"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "titleEn": "Who fixes what, and by when",
+     "titleAr": "من يصلح ماذا ومتى",
+     "bodyEn": "Each line needs an owner and a date, even a rough one. A list of faults with no owner is a complaint; the same list with names and dates is a schedule, and it is what you point at when the final payment is discussed.",
+     "bodyAr": "كل سطر يحتاج مسؤولاً وتاريخاً، ولو تقريبياً. قائمة عيوب بلا مسؤول شكوى؛ والقائمة نفسها بأسماء وتواريخ جدول، وهي ما تشير إليه عند الحديث عن الدفعة الأخيرة.",
+     "tasks": [
+      {
+       "id": "s10t1",
+       "en": "Add an owner to each line",
+       "ar": "أضف مسؤولاً لكل سطر"
+      },
+      {
+       "id": "s10t2",
+       "en": "Add a date to each line",
+       "ar": "أضف تاريخاً لكل سطر"
+      }
+     ]
     }
    ]
   },
@@ -903,6 +993,25 @@
        "id": "l2t1",
        "en": "Add up the cost of one month of delay",
        "ar": "اجمع تكلفة شهر تأخير"
+      }
+     ]
+    },
+    {
+     "id": "l3",
+     "titleEn": "The week the contractor stops answering",
+     "titleAr": "الأسبوع الذي يتوقف فيه المقاول عن الرد",
+     "bodyEn": "Two days of silence during a stage is normal; five with no date is a warning. Put the next message in writing, name the stage and the date you expect, and say what you will do if the date passes. A message with a date is a record; a phone call is a hope.",
+     "bodyAr": "يومان من الصمت خلال مرحلة أمر عادي؛ وخمسة بلا موعد إنذار. ضع الرسالة التالية كتابةً، وسمِّ المرحلة والتاريخ الذي تتوقعه، وقل ما ستفعله إن مرّ التاريخ. الرسالة بتاريخ تصبح سجلاً؛ والمكالمة أمل.",
+     "tasks": [
+      {
+       "id": "l3t1",
+       "en": "Write the next message",
+       "ar": "اكتب الرسالة التالية"
+      },
+      {
+       "id": "l3t2",
+       "en": "Name the date you expect",
+       "ar": "حدد التاريخ المتوقع"
       }
      ]
     }
