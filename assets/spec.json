@@ -1,8 +1,8 @@
 {
  "id": "renovationledger",
  "package": "com.roidnet.renovationledger",
- "nameEn": "Renovation Ledger: Budget & Payments",
- "nameAr": "دفتر الترميم: الميزانية والدفعات",
+ "nameEn": "Renovation Budget Ledger",
+ "nameAr": "دفتر ميزانية الترميم",
  "taglineEn": "Every quote, payment and change order in one place",
  "taglineAr": "كل عرض ودفعة وأمر تغيير في مكان واحد",
  "descriptionEn": "Track a home renovation: the budget, each stage payment, change orders, materials and what is still owed to each contractor. Offline, Arabic and English.",

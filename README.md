@@ -1,8 +1,8 @@
-# Renovation Ledger: Budget & Payments
+# Renovation Budget Ledger
 
 Track a home renovation: the budget, each stage payment, change orders, materials and what is still owed to each contractor. Offline, Arabic and English.
 
-دفتر الترميم: الميزانية والدفعات
+دفتر ميزانية الترميم
 
 ## What it is
 
