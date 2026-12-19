@@ -1016,6 +1016,141 @@
      ]
     }
    ]
+  },
+  {
+   "id": "papertrail",
+   "titleEn": "The paper trail a dispute needs",
+   "titleAr": "الأوراق التي يحتاجها أي خلاف",
+   "subtitleEn": "Four things, kept as they happen, decide who is believed.",
+   "subtitleAr": "أربعة أشياء، تُحفظ حين تحدث، تحدد من يُصدَّق.",
+   "items": [
+    {
+     "id": "ptr1",
+     "titleEn": "Photograph each stage the day it is finished",
+     "titleAr": "صوّر كل مرحلة يوم تنتهي",
+     "bodyEn": "Dated photos of the wall before the tiles, the pipes before the plaster, the floor before the kitchen. A photo taken at the right moment settles what a description cannot.",
+     "bodyAr": "صور مؤرخة للجدار قبل البلاط، والأنابيب قبل الطلاء، والأرضية قبل المطبخ. صورة في اللحظة الصحيحة تحسم ما لا تحسمه أي كلمات.",
+     "tasks": [
+      {
+       "id": "ptr1s1",
+       "en": "Photograph the current stage today",
+       "ar": "صوّر المرحلة الحالية اليوم"
+      }
+     ]
+    },
+    {
+     "id": "ptr2",
+     "titleEn": "One invoice per payment, matched to a stage",
+     "titleAr": "فاتورة واحدة لكل دفعة، مرتبطة بمرحلة",
+     "bodyEn": "The invoice names the stage, the amount and the date. A payment without an invoice is a payment you will have to reconstruct from your bank later.",
+     "bodyAr": "الفاتورة تحدد المرحلة والمبلغ والتاريخ. الدفعة بلا فاتورة دفعة ستعيد تركيبها من كشف البنك لاحقاً.",
+     "tasks": [
+      {
+       "id": "ptr2s1",
+       "en": "File this month's invoices against their stages",
+       "ar": "صنّف فواتير هذا الشهر على مراحلها"
+      }
+     ]
+    },
+    {
+     "id": "ptr3",
+     "titleEn": "A change order before the work, priced",
+     "titleAr": "أمر تغيير قبل العمل، بسعر",
+     "bodyEn": "One page: what changes, what it costs, what it does to the finish date, signed before anyone starts. A change agreed on site by voice is the most common dispute in a renovation.",
+     "bodyAr": "صفحة واحدة: ما يتغير، وكم يكلف، وماذا يفعل بتاريخ الإنجاز، موقعة قبل أن يبدأ أحد. التغيير المتفق عليه شفهياً في الموقع هو أكثر خلاف متكرر في الترميم.",
+     "tasks": [
+      {
+       "id": "ptr3s1",
+       "en": "Write the change order for anything agreed this week",
+       "ar": "اكتب أمر تغيير لكل ما اتُّفق عليه هذا الأسبوع"
+      }
+     ]
+    },
+    {
+     "id": "ptr4",
+     "titleEn": "Keep the messages that agreed something",
+     "titleAr": "احفظ الرسائل التي اتفقت على شيء",
+     "bodyEn": "The thread is the record of who said what and when. Export it monthly; a summary written later is worth less than the message itself.",
+     "bodyAr": "المحادثة سجل من قال ماذا ومتى. صدّرها شهرياً؛ الملخص المكتوب لاحقاً أقل قيمة من الرسالة نفسها.",
+     "tasks": [
+      {
+       "id": "ptr4s1",
+       "en": "Export this month's thread",
+       "ar": "صدّر محادثة هذا الشهر"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lastfive",
+   "titleEn": "The last five per cent",
+   "titleAr": "الخمسة في المئة الأخيرة",
+   "subtitleEn": "Where the job is nearly done and the money is nearly gone.",
+   "subtitleAr": "حيث يكاد العمل ينتهي ويكاد المال ينتهي.",
+   "items": [
+    {
+     "id": "lf1",
+     "titleEn": "Walk the snag list together, once",
+     "titleAr": "امشِ قائمة الملاحظات معاً، مرة واحدة",
+     "bodyEn": "Room by room, with a notebook, before anyone packs up. A snag found after the tools have gone is a return visit you may wait weeks for.",
+     "bodyAr": "غرفة غرفة، بدفتر، قبل أن يجمع أحد عدته. الملاحظة بعد رحيل الأدوات زيارة أخرى قد تنتظر أسابيع.",
+     "tasks": [
+      {
+       "id": "lf1s1",
+       "en": "Book the walk-through date",
+       "ar": "احجز موعد الجولة"
+      },
+      {
+       "id": "lf1s2",
+       "en": "Write the list in the room, not later",
+       "ar": "اكتب القائمة في الغرفة لا لاحقاً"
+      }
+     ]
+    },
+    {
+     "id": "lf2",
+     "titleEn": "Every snag in writing, with a photo and a date",
+     "titleAr": "كل ملاحظة كتابةً، بصورة وتاريخ",
+     "bodyEn": "One line per item: the room, what is wrong, the photo, the date seen. A list of forty lines is normal; a phone call saying 'the bathroom' is not a list.",
+     "bodyAr": "سطر لكل بند: الغرفة، والخطأ، والصورة، وتاريخ الرؤية. قائمة بأربعين سطراً أمر عادي؛ مكالمة تقول \"الحمام\" ليست قائمة.",
+     "tasks": [
+      {
+       "id": "lf2s1",
+       "en": "Send the list the same day",
+       "ar": "أرسل القائمة في اليوم نفسه"
+      }
+     ]
+    },
+    {
+     "id": "lf3",
+     "titleEn": "Hold the retention until the list is closed",
+     "titleAr": "احبس المحتجز حتى تُغلق القائمة",
+     "bodyEn": "The retention exists for exactly this week. Releasing it before the snags are fixed leaves you with a list and no leverage.",
+     "bodyAr": "المحتجز موجود لهذا الأسبوع تحديداً. الإفراج عنه قبل إصلاح الملاحظات يتركك بقائمة بلا ورقة ضغط.",
+     "tasks": [
+      {
+       "id": "lf3s1",
+       "en": "Check the retention figure in the contract",
+       "ar": "تحقق من نسبة المحتجز في العقد"
+      }
+     ]
+    },
+    {
+     "id": "lf4",
+     "titleEn": "Get the certificates before the final payment",
+     "titleAr": "خذ الشهادات قبل الدفعة الأخيرة",
+     "bodyEn": "Electrical, gas, building control, the warranty on the boiler. Paper you cannot obtain later is paper you should not pay without.",
+     "bodyAr": "الكهرباء، الغاز، رقابة البناء، ضمان الغلاية. ورقة لا تستطيع الحصول عليها لاحقاً ورقة لا تدفع بدونها.",
+     "tasks": [
+      {
+       "id": "lf4s1",
+       "en": "List the certificates this job needs",
+       "ar": "اكتب الشهادات التي يحتاجها هذا العمل"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

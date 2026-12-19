@@ -45,6 +45,16 @@ class _RecordsPageState extends State<RecordsPage> {
     }).toList();
 
     final total = filtered.fold<num>(0, (sum, r) => sum + c.amountOf(r));
+    // Committed money is what counts; pending money is real but not yet part of
+    // the total, which is the promise a ledger makes. With no commit field the
+    // two are the same and nothing changes.
+    final commitField = c.spec.record.commitField;
+    final committed = commitField.isEmpty
+        ? total
+        : filtered
+            .where((r) => r[commitField] == true)
+            .fold<num>(0, (sum, r) => sum + c.amountOf(r));
+    final pending = total - committed;
     final hasMoney = c.spec.record.amountField.isNotEmpty;
 
     Future<void> export({required bool pdf}) async {
@@ -88,7 +98,7 @@ class _RecordsPageState extends State<RecordsPage> {
               children: [
                 PageHeader(
                   kicker: s.t('yourRecords'),
-                  title: c.spec.record.many(c.arabic),
+                  title: s.t('tabRecords'),
                   trailing: Pill(
                     text: s.tn('recordsCount', all.length),
                     tone: PillTone.quiet,
@@ -104,42 +114,64 @@ class _RecordsPageState extends State<RecordsPage> {
                 ),
                 const SizedBox(height: 12),
                 if (choiceField != null)
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      _FilterChip(
+                        label: s.t('filterAll'),
+                        selected: _filter == 'all',
+                        onTap: () => setState(() => _filter = 'all'),
+                      ),
+                      for (final option in choiceField.options)
                         _FilterChip(
-                          label: s.t('filterAll'),
-                          selected: _filter == 'all',
-                          onTap: () => setState(() => _filter = 'all'),
+                          label: option.label(c.arabic),
+                          selected: _filter == option.id,
+                          onTap: () => setState(() => _filter = option.id),
                         ),
-                        for (final option in choiceField.options)
-                          _FilterChip(
-                            label: option.label(c.arabic),
-                            selected: _filter == option.id,
-                            onTap: () => setState(() => _filter = option.id),
-                          ),
-                      ],
-                    ),
+                    ],
                   ),
                 const SizedBox(height: 14),
                 if (hasMoney)
                   SectionCard(
-                    child: Row(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: Figure(
-                            value: formatAmount(total, c.currency),
-                            label: s.t('total'),
-                          ),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Expanded(
+                              child: Figure(
+                                value: formatAmount(committed, c.currency,
+                                    arabic: c.arabic),
+                                label: s.t('total'),
+                              ),
+                            ),
+                            Pill(
+                              text: s.tn('recordsCount', filtered.length),
+                              tone: PillTone.quiet,
+                            ),
+                          ],
                         ),
-                        Expanded(
-                          child: Figure(
-                            value: '${filtered.length}',
-                            label: s.t('count'),
+                        if (pending != 0) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            s.t('pendingMoney', {
+                              'amount': formatAmount(pending, c.currency,
+                                  arabic: c.arabic),
+                            }),
+                            style: theme.textTheme.bodySmall
+                                ?.copyWith(color: p.accent),
                           ),
-                        ),
+                        ],
                       ],
+                    ),
+                  )
+                else
+                  SectionCard(
+                    child: Figure(
+                      value: '${filtered.length}',
+                      label: s.t('yourRecords'),
                     ),
                   ),
                 const SizedBox(height: 14),
@@ -147,8 +179,10 @@ class _RecordsPageState extends State<RecordsPage> {
                   SectionCard(
                     child: EmptyState(
                       title: all.isEmpty ? s.t('noRecordsTitle') : s.t('searchEmpty'),
-                      body: s.t('noRecordsBody'),
-                      icon: Icons.inbox_outlined,
+                      body: all.isEmpty
+                          ? s.t('noRecordsBody')
+                          : s.t('searchEmptyBody'),
+                      icon: all.isEmpty ? Icons.inbox_outlined : Icons.search_off,
                     ),
                   )
                 else
@@ -206,7 +240,7 @@ class _RecordsPageState extends State<RecordsPage> {
                                   ),
                                 ),
                                 Text(
-                                  formatAmount(entry.value, c.currency),
+                                  formatAmount(entry.value, c.currency, arabic: c.arabic),
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     color: p.primary,
                                   ),

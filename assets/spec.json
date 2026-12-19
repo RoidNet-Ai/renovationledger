@@ -27,7 +27,161 @@
   "amountField": "amount",
   "dateField": "due",
   "groupField": "contractor",
-  "doneField": "paid"
+  "doneField": "paid",
+  "commitField": "approved"
+ },
+ "profile": {
+  "titleEn": "The project, on one page",
+  "titleAr": "المشروع في صفحة واحدة",
+  "introEn": "The facts you will be asked for on the phone: who the contractor is, what the contract says, which permit covers the work, and where the drawings are. Copy it as a message before the first argument.",
+  "introAr": "الحقائق التي ستُسأل عنها في الهاتف: من المقاول، وماذا يقول العقد، وأي ترخيص يغطي العمل، وأين المخططات. انسخها رسالةً قبل أول خلاف.",
+  "groups": [
+   {
+    "id": "project",
+    "titleEn": "The job",
+    "titleAr": "العمل",
+    "fields": [
+     {
+      "id": "address",
+      "labelEn": "The property",
+      "labelAr": "العقار",
+      "hintEn": "Address, and which flat or unit",
+      "hintAr": "العنوان، وأي شقة أو وحدة",
+      "type": "long"
+     },
+     {
+      "id": "scope",
+      "labelEn": "What is being done",
+      "labelAr": "ما يُنفَّذ",
+      "hintEn": "Kitchen and bathroom, or the whole flat",
+      "hintAr": "المطبخ والحمام، أو الشقة كلها",
+      "type": "long"
+     },
+     {
+      "id": "contractSum",
+      "labelEn": "Contract sum",
+      "labelAr": "قيمة العقد",
+      "hintEn": "The signed figure, not the estimate",
+      "hintAr": "المبلغ الموقّع، لا التقدير"
+     },
+     {
+      "id": "start",
+      "labelEn": "Start date",
+      "labelAr": "تاريخ البدء",
+      "hintEn": "As written in the contract",
+      "hintAr": "كما هو مكتوب في العقد",
+      "type": "date"
+     },
+     {
+      "id": "finish",
+      "labelEn": "Completion date",
+      "labelAr": "تاريخ الإنجاز",
+      "hintEn": "And what the contract says if it slips",
+      "hintAr": "وما يقوله العقد إن تأخر",
+      "type": "date"
+     },
+     {
+      "id": "permit",
+      "labelEn": "Permit",
+      "labelAr": "الترخيص",
+      "hintEn": "Number and who issued it",
+      "hintAr": "الرقم ومن أصدره"
+     },
+     {
+      "id": "drawings",
+      "labelEn": "Where the drawings are",
+      "labelAr": "أين المخططات",
+      "hintEn": "The folder, the architect, the cloud link",
+      "hintAr": "الملف، المعماري، الرابط"
+     }
+    ]
+   },
+   {
+    "id": "people",
+    "titleEn": "Who is doing what",
+    "titleAr": "من يفعل ماذا",
+    "fields": [
+     {
+      "id": "contractor",
+      "labelEn": "Contractor",
+      "labelAr": "المقاول",
+      "hintEn": "Company, the person, and the mobile that answers",
+      "hintAr": "الشركة، والشخص، والجوال الذي يُجيب"
+     },
+     {
+      "id": "contractorReg",
+      "labelEn": "Registration or licence",
+      "labelAr": "التسجيل أو الترخيص",
+      "hintEn": "The number on the contract",
+      "hintAr": "الرقم على العقد"
+     },
+     {
+      "id": "architect",
+      "labelEn": "Architect or designer",
+      "labelAr": "المعماري أو المصمم",
+      "hintEn": "Name and number",
+      "hintAr": "الاسم والرقم"
+     },
+     {
+      "id": "inspector",
+      "labelEn": "Building inspector",
+      "labelAr": "مفتش البناء",
+      "hintEn": "Who signs off each stage",
+      "hintAr": "من يعتمد كل مرحلة"
+     },
+     {
+      "id": "quantity",
+      "labelEn": "Quantity surveyor or cost consultant",
+      "labelAr": "مساح الكميات أو مستشار التكلفة",
+      "hintEn": "Only if the job has one",
+      "hintAr": "إن وُجد في العمل"
+     }
+    ]
+   },
+   {
+    "id": "terms",
+    "titleEn": "The terms that matter",
+    "titleAr": "الشروط المهمة",
+    "fields": [
+     {
+      "id": "retention",
+      "labelEn": "Retention held back",
+      "labelAr": "المحتجز من الدفعات",
+      "hintEn": "The percentage kept until the snag list is closed",
+      "hintAr": "النسبة المحتجزة حتى إغلاق قائمة الملاحظات"
+     },
+     {
+      "id": "stages",
+      "labelEn": "Payment stages",
+      "labelAr": "مراحل الدفع",
+      "hintEn": "The percentages, and what triggers each one",
+      "hintAr": "النسب، وما يفعّل كل مرحلة",
+      "type": "long"
+     },
+     {
+      "id": "changes",
+      "labelEn": "How changes are agreed",
+      "labelAr": "كيف تُعتمد التغييرات",
+      "hintEn": "In writing, priced, before the work starts",
+      "hintAr": "كتابةً، بسعر، قبل بدء العمل"
+     },
+     {
+      "id": "defects",
+      "labelEn": "Defects period",
+      "labelAr": "مدة الضمان",
+      "hintEn": "How long they must come back for",
+      "hintAr": "إلى متى يجب أن يعودوا"
+     },
+     {
+      "id": "insurance",
+      "labelEn": "Insurance on the works",
+      "labelAr": "تأمين الأعمال",
+      "hintEn": "Who holds it, and the policy number",
+      "hintAr": "من يحمله، ورقم البوليصة"
+     }
+    ]
+   }
+  ]
  },
  "fields": [
   {
@@ -227,6 +381,9 @@
    "tabTools": "Budget",
    "tabLibrary": "Clauses",
    "tabSettings": "Settings",
+   "childCardTitle": "The project, on one page",
+   "childCardBody": "The contract, the contractor, the permit and the payment stages, in one place.",
+   "childCardAction": "Open the page",
    "changes": "Changes",
    "changesTitle": "Change orders",
    "changesBody": "What the job was sold at, what has been approved since, and what is still hanging. Approved changes move the running total; pending ones do not.",
@@ -262,6 +419,9 @@
    "tabTools": "الميزانية",
    "tabLibrary": "البنود",
    "tabSettings": "الإعدادات",
+   "childCardTitle": "المشروع في صفحة واحدة",
+   "childCardBody": "العقد والمقاول والترخيص ومراحل الدفع، في مكان واحد.",
+   "childCardAction": "افتح الصفحة",
    "changes": "التغييرات",
    "changesTitle": "أوامر التغيير",
    "changesBody": "ما اتُّفق عليه في الأصل، وما اعتُمد بعده، وما زال معلّقًا. التغييرات المعتمدة ترفع الإجمالي الجاري، والمعلّقة لا ترفعه.",

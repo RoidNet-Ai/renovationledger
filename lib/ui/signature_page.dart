@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
+import '../ui/profile_page.dart';
 import '../ui/record_editor.dart';
 import '../ui/widgets.dart';
 
@@ -81,6 +82,7 @@ class SignaturePage extends StatelessWidget {
           const SizedBox(height: 6),
           Text(s.t('stageLineBody'), style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
+
           SectionCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,13 +194,22 @@ class SignaturePage extends StatelessWidget {
                         style: theme.textTheme.bodySmall,
                       ),
                     ),
-                    Text(
-                      s.t('stillOwedLine', {
-                        'owed': formatAmount(owed, c.currency),
-                      }),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: owed > 0 ? p.accent : p.primary,
-                        fontWeight: FontWeight.w700,
+                    // The owed figure is the number the person is looking for,
+                    // but it shares the row with a sentence: at 320 dp the two
+                    // together are wider than the card, so the sentence gives
+                    // way and the figure keeps its space.
+                    Flexible(
+                      child: Text(
+                        s.t('stillOwedLine', {
+                          'owed': formatAmount(owed, c.currency),
+                        }),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.end,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: owed > 0 ? p.accent : p.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ],
@@ -458,6 +469,44 @@ class ChangeOrdersPage extends StatelessWidget {
               ),
               const SizedBox(height: 10),
             ],
+          const SizedBox(height: 16),
+          if (c.spec.profile != null) ...[
+            SectionCard(
+              child: InkWell(
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const ProfilePage()),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: p.primarySoft,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(Icons.engineering_outlined, color: p.primary),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(s.t('childCardTitle'),
+                              style: theme.textTheme.titleMedium),
+                          const SizedBox(height: 2),
+                          Text(s.t('childCardBody'),
+                              style: theme.textTheme.bodySmall),
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.chevron_right, color: p.inkSoft),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
         ],
       ),
     );
