@@ -325,5 +325,95 @@
    "note": "Waiting on the contractor's price."
   }
  ],
- "descriptionAr": "الجانب المالي من الترميم، محفوظ حيث تستطيع التحقق منه: النطاق الأصلي، وكل أمر تغيير معتمد، ودفعة كل مرحلة، وما التزمت به، وما لا يزال معلقاً، وما بقي لكل مقاول. يعمل دون إنترنت، بالعربية والإنجليزية. أمر التغيير هو المقصد: السعر غير المعتمد لا يدخل في الإجمالي أبداً."
+ "descriptionAr": "الجانب المالي من الترميم، محفوظ حيث تستطيع التحقق منه: النطاق الأصلي، وكل أمر تغيير معتمد، ودفعة كل مرحلة، وما التزمت به، وما لا يزال معلقاً، وما بقي لكل مقاول. يعمل دون إنترنت، بالعربية والإنجليزية. أمر التغيير هو المقصد: السعر غير المعتمد لا يدخل في الإجمالي أبداً.",
+ "exampleI18n": {
+  "en": [
+   {
+    "stage": "Strip out",
+    "contractor": "Demir Yapı",
+    "kind": "payment",
+    "amount": 45000,
+    "due": "2026-11-10",
+    "paid": true,
+    "approved": true,
+    "note": "First stage, paid on completion."
+   },
+   {
+    "stage": "Kitchen fit",
+    "contractor": "Demir Yapı",
+    "kind": "payment",
+    "amount": 120000,
+    "due": "2026-12-15",
+    "paid": false,
+    "approved": true,
+    "note": "Second stage, due on handover of the kitchen."
+   },
+   {
+    "stage": "Extra socket run",
+    "contractor": "Demir Yapı",
+    "kind": "change",
+    "amount": 6500,
+    "due": "2026-12-02",
+    "paid": false,
+    "approved": true,
+    "note": "Two sockets moved after the tiling plan changed."
+   },
+   {
+    "stage": "Bathroom regrout",
+    "contractor": "Kaya Tesisat",
+    "kind": "change",
+    "amount": 3800,
+    "due": "2026-12-18",
+    "paid": false,
+    "approved": false,
+    "note": "Waiting on the contractor's price."
+   }
+  ],
+  "ar": [
+   {
+    "stage": "الإزالة والتجهيز",
+    "contractor": "Demir Yapı",
+    "kind": "payment",
+    "amount": 45000,
+    "due": "2026-11-10",
+    "paid": true,
+    "approved": true,
+    "note": "المرحلة الأولى، دُفعت عند الإنجاز."
+   },
+   {
+    "stage": "تركيب المطبخ",
+    "contractor": "Demir Yapı",
+    "kind": "payment",
+    "amount": 120000,
+    "due": "2026-12-15",
+    "paid": false,
+    "approved": true,
+    "note": "المرحلة الثانية، تُدفع عند تسليم المطبخ."
+   },
+   {
+    "stage": "تمديد مقبس إضافي",
+    "contractor": "Demir Yapı",
+    "kind": "change",
+    "amount": 6500,
+    "due": "2026-12-02",
+    "paid": false,
+    "approved": true,
+    "note": "نُقل مقبسان بعد تغيير مخطط البلاط."
+   },
+   {
+    "stage": "إعادة ترويب الحمام",
+    "contractor": "Kaya Tesisat",
+    "kind": "change",
+    "amount": 3800,
+    "due": "2026-12-18",
+    "paid": false,
+    "approved": false,
+    "note": "بانتظار سعر المقاول."
+   }
+  ]
+ },
+ "seedLatinOk": [
+  "Demir Yapı",
+  "Kaya Tesisat"
+ ]
 }
