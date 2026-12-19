@@ -19,11 +19,34 @@ class SignaturePage extends StatelessWidget {
     final p = Palette.of(c.spec, theme.brightness);
     final arabic = c.arabic;
 
-    final entries = c.sortedRecords;
-    final committed = entries.fold<num>(0, (sum, r) => sum + c.amountOf(r));
-    final paid = entries
-        .where((r) => c.isDone(r))
-        .fold<num>(0, (sum, r) => sum + c.amountOf(r));
+    // Oldest first: the line reads as the job happened, so the money paid
+    // accumulates downward and the last row is the next thing due.
+    final entries = [...c.sortedRecords]..sort((a, b) {
+        final da = parseDate(a[c.spec.record.dateField]) ?? DateTime(1970);
+        final db = parseDate(b[c.spec.record.dateField]) ?? DateTime(1970);
+        return da.compareTo(db);
+      });
+
+    // One pass, one set. Every figure on this screen comes from these lines and
+    // nothing else, so the four numbers can never describe different moments:
+    // a change that has not been approved is not committed, and money paid
+    // against it is not paid against the job.
+    bool isChange(Map<String, dynamic> r) => '${r['kind'] ?? ''}' == 'change';
+    bool isPendingChange(Map<String, dynamic> r) =>
+        isChange(r) && r['approved'] != true;
+    num sumOf(Iterable<Map<String, dynamic>> rows) =>
+        rows.fold<num>(0, (sum, r) => sum + c.amountOf(r));
+
+    final originalScope =
+        sumOf(entries.where((r) => !isChange(r)));
+    final approvedChanges =
+        sumOf(entries.where((r) => isChange(r) && r['approved'] == true));
+    final pendingChanges = sumOf(entries.where(isPendingChange));
+    final pendingCount = entries.where(isPendingChange).length;
+    final committed = originalScope + approvedChanges;
+    final paid = sumOf(entries.where(
+        (r) => c.isDone(r) && !isPendingChange(r),
+    ));
     final owed = committed - paid;
     final ratio = committed == 0 ? 0.0 : paid / committed;
 
@@ -62,22 +85,61 @@ class SignaturePage extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Figure(
-                        value: formatAmount(committed, c.currency),
-                        label: s.t('committed'),
-                        size: 24,
+                        value: formatAmount(originalScope, c.currency),
+                        label: s.t('originalScope'),
+                        size: 22,
                       ),
                     ),
                     Expanded(
                       child: Figure(
-                        value: formatAmount(owed, c.currency),
-                        label: s.t('stillOwed'),
-                        color: owed > 0 ? p.accent : p.primary,
-                        size: 24,
+                        value: formatAmount(approvedChanges, c.currency),
+                        label: s.t('approvedChanges'),
+                        size: 22,
+                        color: p.inkSoft,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Figure(
+                        value: formatAmount(committed, c.currency),
+                        label: s.t('committed'),
+                        size: 24,
+                        color: p.primary,
+                      ),
+                    ),
+                    Expanded(
+                      child: Figure(
+                        value: formatAmount(pendingChanges, c.currency),
+                        label: s.t('pendingChanges'),
+                        size: 24,
+                        color: p.accent,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  s.t('reconcile', {
+                    'original': formatAmount(originalScope, c.currency),
+                    'approved': formatAmount(approvedChanges, c.currency),
+                    'committed': formatAmount(committed, c.currency),
+                  }),
+                  style: theme.textTheme.bodySmall,
+                ),
+                if (pendingCount > 0) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    s.t('pendingNote', {
+                      'pending': formatAmount(pendingChanges, c.currency),
+                    }),
+                    style: theme.textTheme.bodySmall?.copyWith(color: p.accent),
+                  ),
+                ],
+                const SizedBox(height: 14),
                 LayoutBuilder(
                   builder: (context, constraints) => Stack(
                     children: [
@@ -100,12 +162,27 @@ class SignaturePage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 6),
-                Text(
-                  s.t('paidOf', {
-                    'paid': formatAmount(paid, c.currency),
-                    'total': formatAmount(committed, c.currency),
-                  }),
-                  style: theme.textTheme.bodySmall,
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        s.t('paidOf', {
+                          'paid': formatAmount(paid, c.currency),
+                          'total': formatAmount(committed, c.currency),
+                        }),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                    Text(
+                      s.t('stillOwedLine', {
+                        'owed': formatAmount(owed, c.currency),
+                      }),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: owed > 0 ? p.accent : p.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -174,14 +251,29 @@ class SignaturePage extends StatelessWidget {
                                   ),
                                   Text(
                                     formatAmount(c.amountOf(entries[i]), c.currency),
-                                    style: theme.textTheme.titleMedium,
+                                    style: theme.textTheme.titleMedium?.copyWith(
+                                      color: isPendingChange(entries[i])
+                                          ? p.inkSoft
+                                          : null,
+                                    ),
                                   ),
                                 ],
                               ),
                               const SizedBox(height: 2),
-                              Text(
-                                '${entries[i]['contractor'] ?? ''}',
-                                style: theme.textTheme.bodySmall,
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      '${entries[i]['contractor'] ?? ''}',
+                                      style: theme.textTheme.bodySmall,
+                                    ),
+                                  ),
+                                  if (isPendingChange(entries[i]))
+                                    Pill(
+                                      text: s.t('pending'),
+                                      tone: PillTone.accent,
+                                    ),
+                                ],
                               ),
                             ],
                           ),
