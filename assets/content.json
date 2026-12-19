@@ -82,6 +82,25 @@
        "ar": "اكتب قائمة المؤجل"
       }
      ]
+    },
+    {
+     "id": "b9",
+     "titleEn": "A contingency is not padding",
+     "titleAr": "الاحتياطي ليس هامشاً",
+     "bodyEn": "Ten percent of the total, decided before you start, spent only on what you could not see: what is behind the wall, what the survey missed. A contingency spent on a nicer worktop was never a contingency.",
+     "bodyAr": "عشرة بالمئة من الإجمالي، تُحدد قبل البدء، ولا تُصرف إلا على ما لم يكن ممكناً رؤيته: ما خلف الجدار، وما فوّته المسح. احتياطي صُرف على سطح عمل أجمل لم يكن احتياطياً قط.",
+     "tasks": [
+      {
+       "id": "b9t1",
+       "en": "Set the contingency at ten percent",
+       "ar": "اضبط الاحتياطي على عشرة بالمئة"
+      },
+      {
+       "id": "b9t2",
+       "en": "Write down what it is for",
+       "ar": "اكتب الغرض منه"
+      }
+     ]
     }
    ]
   },
@@ -191,6 +210,25 @@
        "ar": "صوّرها في القيد"
       }
      ]
+    },
+    {
+     "id": "k9",
+     "titleEn": "Two addresses from jobs like yours",
+     "titleAr": "عنوانان من أعمال مثل عملك",
+     "bodyEn": "Ask for two addresses where the same kind of work was finished in the last year, and visit one. Not a photo gallery: a room you can stand in and a person who will tell you how the last month of that job went.",
+     "bodyAr": "اطلب عنوانين لأعمال من النوع نفسه انتهت خلال السنة الماضية، وزار أحدهما. لا معرض صور: غرفة تقف فيها وشخص يخبرك كيف مضى الشهر الأخير من ذلك العمل.",
+     "tasks": [
+      {
+       "id": "k9t1",
+       "en": "Ask for two addresses",
+       "ar": "اطلب عنوانين"
+      },
+      {
+       "id": "k9t2",
+       "en": "Visit one of them",
+       "ar": "زر أحدهما"
+      }
+     ]
     }
    ]
   },
@@ -290,6 +328,44 @@
        "ar": "راجع الميزانية أسبوعياً"
       }
      ]
+    },
+    {
+     "id": "p9",
+     "titleEn": "Retention: the last payment that fixes the snags",
+     "titleAr": "المحتجز: الدفعة الأخيرة التي تصلح الملاحظات",
+     "bodyEn": "Keep five to ten percent until the snag list is closed. It is the only money you still control after the work is done, and the only reason a contractor comes back in week three for a hairline crack. Write the release condition into the contract, not into the conversation.",
+     "bodyAr": "احتفظ بخمسة إلى عشرة بالمئة حتى إغلاق قائمة الملاحظات. فهو المال الوحيد الذي يبقى بيدك بعد انتهاء العمل، والسبب الوحيد في عودة المقاول بعد ثلاثة أسابيع لشقّ شعري. اكتب شرط الإفراج في العقد، لا في الحديث.",
+     "tasks": [
+      {
+       "id": "p9t1",
+       "en": "Agree the retention percentage",
+       "ar": "اتفق على نسبة المحتجز"
+      },
+      {
+       "id": "p9t2",
+       "en": "Write the release condition",
+       "ar": "اكتب شرط الإفراج"
+      }
+     ]
+    },
+    {
+     "id": "p10",
+     "titleEn": "Never pay a stage you have not walked",
+     "titleAr": "لا تدفع مرحلة لم تزرها",
+     "bodyEn": "A stage is paid when it is finished, not when it starts and not when the invoice arrives. Walk the room, photograph what is done, then pay that day. Paying early buys goodwill and spends the only lever you had.",
+     "bodyAr": "تُدفع المرحلة عند انتهائها، لا عند بدئها ولا عند وصول الفاتورة. امشِ في الغرفة، وصوّر ما أُنجز، ثم ادفع في اليوم نفسه. الدفع المبكر يشتري حسن النية ويصرف الرافعة الوحيدة التي كانت بيدك.",
+     "tasks": [
+      {
+       "id": "p10t1",
+       "en": "Walk the stage before paying",
+       "ar": "امشِ المرحلة قبل الدفع"
+      },
+      {
+       "id": "p10t2",
+       "en": "Photograph what is finished",
+       "ar": "صوّر ما أُنجز"
+      }
+     ]
     }
    ]
   },
@@ -363,6 +439,44 @@
        "id": "d4t1",
        "en": "Photograph the services before closing",
        "ar": "صوّر التمديدات قبل الإغلاق"
+      }
+     ]
+    },
+    {
+     "id": "c9",
+     "titleEn": "A change that removes work",
+     "titleAr": "تغيير يزيل عملاً",
+     "bodyEn": "Most change orders add. The ones that bite are the deductions: a wall you dropped, a floor you no longer want. Ask for the credit in the same document as the addition, and check it against the original quote rather than the contractor's own number. A credit priced by the person who quoted the work is usually smaller than the work is worth.",
+     "bodyAr": "أكثر أوامر التغيير تضيف. أما التي تؤلم فهي الخصومات: جدار ألغيته، أو أرضية لم تعد تريدها. اطلب الخصم في الوثيقة نفسها التي فيها الإضافة، وقارنه بعرض السعر الأصلي لا برقم المقاول. الخصم الذي يسعّره من قدّر العمل يكون عادةً أصغر مما يستحق.",
+     "tasks": [
+      {
+       "id": "c9t1",
+       "en": "Ask for the credit in writing",
+       "ar": "اطلب الخصم كتابةً"
+      },
+      {
+       "id": "c9t2",
+       "en": "Compare it with the original quote",
+       "ar": "قارنه بعرض السعر الأصلي"
+      }
+     ]
+    },
+    {
+     "id": "c10",
+     "titleEn": "The five changes nobody writes down",
+     "titleAr": "التغييرات الخمسة التي لا يكتبها أحد",
+     "bodyEn": "Sockets, tiles, the position of a drain, the swing of a door, the height of a worktop. Each is small enough to agree in the hallway and expensive enough to argue about at handover. If it changes what is fixed to the wall or buried under the floor, it is a change order.",
+     "bodyAr": "المقابس، والبلاط، وموضع التصريف، واتجاه فتح الباب، وارتفاع سطح العمل. كل واحد منها صغير بما يكفي للاتفاق عليه في الممر، ومكلف بما يكفي للجدال عليه عند التسليم. إن كان يغيّر ما يُثبّت في الجدار أو يُدفن تحت الأرض، فهو أمر تغيير.",
+     "tasks": [
+      {
+       "id": "c10t1",
+       "en": "List what changed this week",
+       "ar": "اكتب ما تغيّر هذا الأسبوع"
+      },
+      {
+       "id": "c10t2",
+       "en": "Write the ones with no price",
+       "ar": "اكتب التي بلا سعر"
       }
      ]
     }
@@ -448,6 +562,25 @@
        "id": "e4t2",
        "en": "Save a backup",
        "ar": "احفظ نسخة احتياطية"
+      }
+     ]
+    },
+    {
+     "id": "h9",
+     "titleEn": "The folder you will need in two years",
+     "titleAr": "الملف الذي ستحتاجه بعد سنتين",
+     "bodyEn": "Boiler manual, warranty cards, the tile name and batch, the paint colour, the plumber's number, the electrical plan as built. Ask for it at handover, while the people who know are still standing in the room.",
+     "bodyAr": "دليل السخان، وبطاقات الضمان، واسم البلاط ورقم دفعته، ولون الدهان، ورقم السباك، ومخطط الكهرباء كما نُفّذ. اطلبه عند التسليم، ما دام من يعرف ما زال واقفاً في الغرفة.",
+     "tasks": [
+      {
+       "id": "h9t1",
+       "en": "Ask for the warranty folder",
+       "ar": "اطلب ملف الضمان"
+      },
+      {
+       "id": "h9t2",
+       "en": "Photograph the as-built plans",
+       "ar": "صوّر المخططات كما نُفّذت"
       }
      ]
     }
@@ -728,6 +861,48 @@
        "id": "sn6-1",
        "en": "Check after the next rain",
        "ar": "افحص بعد المطر القادم"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "late",
+   "titleEn": "When the job runs late",
+   "titleAr": "حين يتأخر العمل",
+   "subtitleEn": "The calendar is part of the contract.",
+   "subtitleAr": "الجدول جزء من العقد.",
+   "items": [
+    {
+     "id": "l1",
+     "titleEn": "The end date is the only date that counts",
+     "titleAr": "تاريخ الانتهاء هو التاريخ الوحيد المهم",
+     "bodyEn": "A start date slips quietly; an end date is the one you can point at. Put the end date in the contract with the stage dates under it, and keep a one-line log of every week it moves and why. At handover that log is worth more than the argument.",
+     "bodyAr": "تاريخ البدء يتأخر بهدوء؛ أما تاريخ الانتهاء فهو الذي يمكنك الإشارة إليه. ضع تاريخ الانتهاء في العقد مع تواريخ المراحل تحته، واحتفظ بسطر واحد لكل أسبوع يتأخر ولماذا. عند التسليم يساوي ذلك السجل أكثر من الجدال.",
+     "tasks": [
+      {
+       "id": "l1t1",
+       "en": "Write the end date into the contract",
+       "ar": "اكتب تاريخ الانتهاء في العقد"
+      },
+      {
+       "id": "l1t2",
+       "en": "Log each slip with a reason",
+       "ar": "سجّل كل تأخير بسببه"
+      }
+     ]
+    },
+    {
+     "id": "l2",
+     "titleEn": "Late costs money you can name",
+     "titleAr": "التأخير يكلف مالاً يمكنك تسميته",
+     "bodyEn": "Rent you pay while waiting, storage, another month in the old flat. Name those costs before the work starts. A contractor who knows the number prices the risk; one who does not will not hurry.",
+     "bodyAr": "إيجار تدفعه أثناء الانتظار، أو تخزين، أو شهر آخر في الشقة القديمة. سمِّ هذه التكاليف قبل بدء العمل. المقاول الذي يعرف الرقم يسعّر المخاطرة؛ والذي لا يعرفه لن يستعجل.",
+     "tasks": [
+      {
+       "id": "l2t1",
+       "en": "Add up the cost of one month of delay",
+       "ar": "اجمع تكلفة شهر تأخير"
       }
      ]
     }
