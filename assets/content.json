@@ -31,7 +31,7 @@
      "titleEn": "Split the budget by room, not by trade",
      "titleAr": "قسّم الميزانية بالغرف لا بالمهن",
      "bodyEn": "Rooms are what you can decide about. A kitchen budget you can cut; a plumbing budget you cannot, because the pipes are already open.",
-     "bodyAr": "الغرف هي ما تستطيع القرار فيه. ميزانية مطبخ يمكن تقليصها؛ ميزانية سباكة لا، لأن الأنابيب مفتوحة بالفعل.",
+     "bodyAr": "الغرف هي ما تستطيع اتخاذ القرار بشأنه. ميزانية مطبخ يمكن تقليصها؛ ميزانية سباكة لا، لأن الأنابيب مفتوحة بالفعل.",
      "tasks": [
       {
        "id": "a2t1",
@@ -109,7 +109,7 @@
    "titleEn": "Choosing the contractor",
    "titleAr": "اختيار المقاول",
    "subtitleEn": "The cheapest quote is a price, not a cost.",
-   "subtitleAr": "أرخص عرض سعر ليس تكلفة.",
+   "subtitleAr": "أرخص عرض سعر سعرٌ لا تكلفة.",
    "items": [
     {
      "id": "b1",
@@ -183,7 +183,7 @@
      "titleEn": "Keep a retention",
      "titleAr": "احتفظ بمبلغ ضمان",
      "bodyEn": "Holding a small final percentage until the snag list is done is normal in most markets. Agree it at signing, not at the end.",
-     "bodyAr": "حجز نسبة أخيرة صغيرة حتى إنجاز قائمة الملاحظات عرف في معظم الأسواق. اتفق عليها عند التوقيع لا في النهاية.",
+     "bodyAr": "حجز نسبة أخيرة صغيرة حتى إنجاز قائمة الملاحظات مألوف في معظم الأسواق. اتفق عليها عند التوقيع لا في النهاية.",
      "tasks": [
       {
        "id": "b4t1",
@@ -216,7 +216,7 @@
      "titleEn": "Two addresses from jobs like yours",
      "titleAr": "عنوانان من أعمال مثل عملك",
      "bodyEn": "Ask for two addresses where the same kind of work was finished in the last year, and visit one. Not a photo gallery: a room you can stand in and a person who will tell you how the last month of that job went.",
-     "bodyAr": "اطلب عنوانين لأعمال من النوع نفسه انتهت خلال السنة الماضية، وزار أحدهما. لا معرض صور: غرفة تقف فيها وشخص يخبرك كيف مضى الشهر الأخير من ذلك العمل.",
+     "bodyAr": "اطلب عنوانين لأعمال من النوع نفسه انتهت خلال السنة الماضية، وزُر أحدهما. لا معرض صور: غرفة تقف فيها وشخص يخبرك كيف مضى الشهر الأخير من ذلك العمل.",
      "tasks": [
       {
        "id": "k9t1",
@@ -268,7 +268,7 @@
      "titleEn": "Inspect before you pay the stage",
      "titleAr": "افحص قبل دفع المرحلة",
      "bodyEn": "Walk the work with the contractor, agree what is finished and what is not, and only then release the payment. Disagreements are cheap before the money moves.",
-     "bodyAr": "امشِ العمل مع المقاول، اتفقا على ما انتهى وما لم ينتهِ، ثم أفرج عن الدفعة. الخلاف رخيص قبل تحرك المال.",
+     "bodyAr": "امشِ العمل مع المقاول، واتفق معه على ما انتهى وما لم ينته، ثم أفرج عن الدفعة. الخلاف رخيص قبل تحرك المال.",
      "tasks": [
       {
        "id": "c2t1",
@@ -299,7 +299,7 @@
     {
      "id": "c4",
      "titleEn": "Pay materials separately when you can",
-     "titleAr": "ادفع المواد منفصلة إن أمكن",
+     "titleAr": "ادفع المواد بشكل منفصل إن أمكن",
      "bodyEn": "Buying the tiles and the sanitaryware yourself keeps the receipts in your name and removes a common source of dispute about what was actually bought.",
      "bodyAr": "شراء البلاط والأدوات الصحية بنفسك يبقي الإيصالات باسمك ويزيل مصدر خلاف شائع عمّا اشتُري فعلاً.",
      "tasks": [
@@ -532,7 +532,7 @@
      "titleEn": "Collect the warranty documents",
      "titleAr": "اجمع وثائق الضمان",
      "bodyEn": "Boiler, windows, waterproofing and appliances each carry their own warranty and their own phone number. Put them in the ledger while the contractor is still answering.",
-     "bodyAr": "الغلاية والنوافذ والعزل والأجهزة لكل منها ضمان ورقم هاتف. ضعها في الدفتر والمقاول ما يزال يجيب.",
+     "bodyAr": "الغلاية والنوافذ والعزل والأجهزة: لكل منها ضمان ورقم هاتف. ضعها في الدفتر والمقاول ما يزال يجيب.",
      "tasks": [
       {
        "id": "e3t1",
@@ -589,7 +589,7 @@
      "titleEn": "The keys are not the handover",
      "titleAr": "المفاتيح ليست التسليم",
      "bodyEn": "Handover is the snag list signed, the certificates for gas and electric, the warranties and the final invoice agreed. Taking the keys and paying the last stage on the same afternoon is how a job ends with three open items and no lever left.",
-     "bodyAr": "التسليم هو قائمة الملاحظات موقعة، وشهادات الغاز والكهرباء، والضمانات، والفاتورة الأخيرة متفقاً عليها. أخذ المفاتيح ودفع المرحلة الأخيرة في العصر نفسه هو كيف ينتهي العمل بثلاثة بنود مفتوحة وبلا رافعة.",
+     "bodyAr": "التسليم هو قائمة الملاحظات موقعة، وشهادات الغاز والكهرباء، والضمانات، والفاتورة الأخيرة متفق عليها. أخذ المفاتيح ودفع المرحلة الأخيرة في العصر نفسه هو كيف ينتهي العمل بثلاثة بنود مفتوحة وبلا رافعة.",
      "tasks": [
       {
        "id": "h10t1",
@@ -683,7 +683,7 @@
      "titleEn": "Retention",
      "titleAr": "مبلغ الضمان",
      "bodyEn": "A final percentage held for a fixed period after handover, released when the defects period ends. It is the only money that still answers the phone.",
-     "bodyAr": "نسبة أخيرة تُحجز لمدة محددة بعد التسليم وتُفرج عند نهاية فترة العيوب. هي المال الوحيد الذي ما يزال يجيب الهاتف.",
+     "bodyAr": "نسبة أخيرة تُحجز لمدة محددة بعد التسليم وتُفرج عند نهاية فترة العيوب. هو المال الوحيد الذي ما يزال يجيب الهاتف.",
      "tasks": [
       {
        "id": "st5-1",
@@ -832,7 +832,7 @@
      "titleEn": "Plumbing",
      "titleAr": "السباكة",
      "bodyEn": "Run every tap, fill every basin, watch under every sink for a day. A slow leak shows up as a stain, not a puddle.",
-     "bodyAr": "افتح كل صنبور واملأ كل حوض وراقب تحت كل مغسلة يوماً. التسريب البطيء يظهر كبقعة لا كبركة.",
+     "bodyAr": "افتح كل صنبور واملأ كل حوض وراقب تحت كل مغسلة مدة يوم. التسريب البطيء يظهر كبقعة لا كبركة.",
      "tasks": [
       {
        "id": "sn1-1",
@@ -865,7 +865,7 @@
      "titleEn": "Tiling",
      "titleAr": "البلاط",
      "bodyEn": "Tap each tile: a hollow sound means a void under it. Check the grout lines line up and the silicone is neat, not smeared.",
-     "bodyAr": "اطرق كل بلاطة: الصوت الأجوف يعني فراغاً تحتها. تحقق من استقامة الخطوط ونظافة السيليكون.",
+     "bodyAr": "اطرق كل بلاطة: الصوت الأجوف يعني فراغاً تحتها. تحقق من استقامة الخطوط، وأن السيليكون نظيف غير ملطخ.",
      "tasks": [
       {
        "id": "sn3-1",
