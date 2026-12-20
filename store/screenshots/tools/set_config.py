@@ -16,7 +16,7 @@ APP = {
     "palette": dict(primary="#2F4858", paper="#F5F3EF", accent="#C97B2E", ink="#1A1A18"),
     "motif": "wallet",
     "captures_dir": "store/captures",
-    "captures_commit": "PENDING",
+    "captures_commit": "1e0e1e949b7cf705ab27e5021fe282a978fca71c",
     "phone_bottom": True,
 }
 
