@@ -95,3 +95,23 @@ instead of 2399 so the visible window keeps the same capture rows it was measure
 (660 + (2177 - 500) * 0.98974 = 2320). Only app-store/en/02.png changed in the re-render; the other
 eleven files are byte-identical. The Arabic frame never showed the fragment: its paragraph is
 shorter, so the whole paragraph sat above the crop.
+
+## Two rules for the crop, learned the hard way
+
+**A crop boundary must not fall inside a paragraph.** The frame must not open on the tail of a
+sentence, and it must not end mid-sentence either. Apple frame 2 shipped one round opening on the
+orphan line "pending ones do not." - the app's own scroll had clipped that paragraph's first line,
+so the crop boundary landed inside the paragraph and the frame read as a broken app. No checker
+would say a word: every pixel it measures is fine, the card starts in a gap, and nothing is sliced
+through its middle. Check it by eye, on the first and last visible line of every card in every
+frame: the first line must be the start of a sentence and the last line must be the end of one.
+This has now bitten twice, both times in English only, because a longer English paragraph overflows
+a card that Arabic's shorter copy leaves room in. A set whose Arabic frames are all clean proves
+nothing about the English ones.
+
+**A capture size that is not the documented one silently changes the set.** Each store has one
+documented capture pass - Apple at 1170x2900, Play at 1170x1640 through CAPTURE_SUBDIR and
+SHOT_SIZE. Shooting Play at 1080x1920 instead moved four of five frames while the harness, the
+captions and the checks all stayed green: the geometry changed, nothing else did, and nothing
+failed. Shoot the documented size, and treat a re-shoot that changes frames you did not mean to
+touch as a signal that the capture pass, not the app, is what moved.
