@@ -34,10 +34,16 @@ APPLE = [
      "المشروع كله على خط واحد: ثلاثة أشهر من الدفعات بالترتيب",
      None, (2590, 2698)),
     # The change order, which moves the total only once it is approved.
-    ("changes", (420, 420),
+    # en starts at 500, not 420: at 420 the app's own scroll had already clipped
+    # the card's intro paragraph, and one orphan line ("pending ones do not.")
+    # sat at the card's top edge reading as a cut sentence. Rows 473-521 are a
+    # blank band between that paragraph and the figures, so the crop starts
+    # there. The bottom keeps the same capture row it had (2177), which is the
+    # gap the set was measured to end in: 660 + (2177 - 500) * 0.98974 = 2320.
+    ("changes", (500, 420),
      "A change moves the total only once you approve it",
      "التغيير لا يحرّك الإجمالي قبل اعتمادك",
-     None, (2399, 2331)),
+     None, (2320, 2331)),
     # The clauses and the snag list, before the last payment.
     ("tab_library", (400, 400),
      "The clauses and the snag list, before the last payment",

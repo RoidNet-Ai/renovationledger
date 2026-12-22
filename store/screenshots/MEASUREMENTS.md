@@ -83,3 +83,15 @@ set_config so a campaign can still produce it.
 render.py also used to announce any failed frame check as "a frame carries the framework's debug
 banner". It now names the check and points at the lines above, because a misfiled graphic read as a
 banner defect sends you looking in the wrong place.
+
+## Apple frame 2 starts at 500, not 420
+
+At 420 the crop opened on the change-order card's intro paragraph, and the app's own scroll had
+already clipped that paragraph's first line, so the frame opened on a single orphan line ("pending
+ones do not.") sitting at the card's top edge. It read as a sentence cut in half. Rows 473-521 of
+store/captures/changes.png are a blank band between that paragraph and the four figures; the crop
+starts at 500, inside that band, and the card's rounded top edge still shows. The bottom is 2320
+instead of 2399 so the visible window keeps the same capture rows it was measured to end in
+(660 + (2177 - 500) * 0.98974 = 2320). Only app-store/en/02.png changed in the re-render; the other
+eleven files are byte-identical. The Arabic frame never showed the fragment: its paragraph is
+shorter, so the whole paragraph sat above the crop.
