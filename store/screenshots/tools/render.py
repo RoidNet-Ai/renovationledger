@@ -140,6 +140,11 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
         icon(MOTIFS.get(cfg.APP["motif"], "list"), 26, "#fff"), name, promise, src)
     shot(html, os.path.join(out_dir, lang, "feature.png"), (1024, 500))
 
+    # No search creative. It is a 1290x2796 ad, not a store asset, and
+    # graphics/<locale>/ is the feature-graphic slot: a phone-sized file parked
+    # there is a misfile the frame check now fails on. set_config keeps the
+    # SEARCH block so the creative can be built again for a campaign.
+    return 1
     claim = cfg.SEARCH["claim_en"] if lang == "en" else cfg.SEARCH["claim_ar"]
     inner = "<div style='line-height:0'><img src='file://%s' style='display:block;width:396px'></div>" % src
     html = canvas2.canvas_html(p, lang, name, claim, "", inner, motif=cfg.APP["motif"],
@@ -175,8 +180,7 @@ def main():
                       profile="play")
                 made += 1
         if not args.skip_graphics and args.profile in ("apple", "play", "both"):
-            graphics(lang, os.path.join(args.out, "graphics"))
-            made += 2
+            made += graphics(lang, os.path.join(args.out, "graphics"))
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
 
     # A render is not done until the frames are known to be free of the
@@ -185,7 +189,11 @@ def main():
     import subprocess as _sp, sys as _sys
     _check = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_frames.py")
     if _sp.call([_sys.executable, _check, args.out]) != 0:
-        raise SystemExit("render refused: a frame carries the framework's debug banner")
+        # Name the check, not one of its rules: this said "a frame carries the
+        # framework's debug banner" whatever had failed, so a misfiled graphic
+        # read as a banner defect and sent you looking at the wrong thing.
+        raise SystemExit("render refused: the built set failed check_frames.py; "
+                         "the lines above name what failed")
 
 
 if __name__ == "__main__":

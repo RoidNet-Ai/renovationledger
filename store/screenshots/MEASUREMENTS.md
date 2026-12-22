@@ -65,3 +65,21 @@ sockets") mid-glyph at the card's bottom edge. Both bands below it (1184-1231 an
 1425-1447) were tried and both shipped a sliced word, so the screen is named
 missing. The same clip is worth a look in the app: a list card that cuts a row
 reads as breakage on a real phone.
+
+## Re-shot at a3a1e1f, and the search creative is gone from the set
+
+The set was stamped 1e0e1e9, which is not an ancestor of main: the app code moved on (l10n.dart
+gained arUnit and countedNoun), so main was merged into the set branch, both capture dirs were
+deleted and re-shot, and the stamp moved to the merge commit. Apple captures at the default
+1170x2900, Play at 1170x1640 through CAPTURE_SUBDIR=captures_play and SHOT_SIZE=1170x1640 - the pass
+this set documents, and the reason a Play frame shows a whole screen instead of a crop. All ten
+frames came back byte-identical in both languages.
+
+`graphics/<locale>/search.png` is deleted from the set. It is a 1290x2796 ad creative, not a store
+asset, and that folder is the feature-graphic slot: the frame check fails a file there that is not
+1024x500, which is how it was found. render.py no longer builds it; the SEARCH block stays in
+set_config so a campaign can still produce it.
+
+render.py also used to announce any failed frame check as "a frame carries the framework's debug
+banner". It now names the check and points at the lines above, because a misfiled graphic read as a
+banner defect sends you looking in the wrong place.
