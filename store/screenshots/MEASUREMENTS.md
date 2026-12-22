@@ -38,3 +38,30 @@ Play is empty for a different reason: this repo's harness shoots one size, the
 Apple one, and has no 9:16 pass, so there is no Play capture at this head to
 build a frame from. An older Play frame would be a picture of a build nobody can
 name. Adding the pass is the next step for this app.
+
+## The Play set: its own capture pass
+
+Play frames do not come from the Apple captures. The Apple captures are
+1170x2900 and a Play frame can show only the top (1920-540)/0.84103 = 1640 rows,
+so almost every crop would end inside a card. Play instead gets a second capture
+pass at 1170x1640, the viewport that fits the Play page whole: 1640 rows render
+to 1379px of card, inside the 1405px the page has under the card top, so nothing
+is cropped by the page edge. The pass runs through the same widget test with
+--dart-define=SHOT_SIZE=1170x1640 --dart-define=CAPTURE_SUBDIR=captures_play, and
+set_config points Play at store/captures_play through captures_dir_play.
+
+Both frames start at row 0, the app's own top bar, and end in a band with no
+card. The card's bottom is the frame's own bottom (phone_bottom is set per frame,
+not shared), because the two languages reach different bands:
+
+| frame | en rows / card | ar rows / card | caption |
+| --- | --- | --- | --- |
+| changes | 0-1344 / 1130px | 0-1275 / 1072px | a change moves the total only once you approve it |
+| tab_library | 0-1317 / 1108px | 0-1179 / 991px | the clauses and the snag list, before the last payment |
+
+tab_records is not in the Play set, and the reason is the app, not the crop: its
+list card runs from 1049 to 1183 and clips its own last row ("Second fix and
+sockets") mid-glyph at the card's bottom edge. Both bands below it (1184-1231 and
+1425-1447) were tried and both shipped a sliced word, so the screen is named
+missing. The same clip is worth a look in the app: a list card that cuts a row
+reads as breakage on a real phone.

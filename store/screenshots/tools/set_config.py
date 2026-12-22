@@ -16,6 +16,10 @@ APP = {
     "palette": dict(primary="#2F4858", paper="#F5F3EF", accent="#C97B2E", ink="#1A1A18"),
     "motif": "wallet",
     "captures_dir": "store/captures",
+    # Play is its own capture pass: the same screens and seeds shot at 1170x1640,
+    # which renders to 1379px of card inside the 1405px the Play page has under
+    # the card top. A whole screen fits, so no Play frame needs a crop.
+    "captures_dir_play": "store/captures_play",
     "captures_commit": "1e0e1e949b7cf705ab27e5021fe282a978fca71c",
     "phone_bottom": True,
 }
@@ -41,11 +45,27 @@ APPLE = [
      None, (2532, 2327)),
 ]
 
-# Play is empty here on purpose. This repo's capture harness shoots one size,
-# the Apple one; it has no 9:16 pass, so there is no Play capture to build a
-# frame from at b53a1b6, and an older Play frame would be a picture of a build
-# nobody can name. Adding the pass is the next step for this app, not a crop.
-PLAY = []
+# Play frames come from their own capture pass at 1170x1640, not from the Apple
+# captures: the same screens and seeds at a viewport that fits the Play page, so
+# the card is 1379px at most and the page edge never decides a cut. Each frame
+# starts at row 0, the app's own top bar, and ends in a band with no card: the
+# numbers are (rows kept) x 0.84103, in canvas pixels.
+PLAY = [
+    # en keeps rows 0-1344 (card 1130px), ar 0-1275 (1072px).
+    ("changes", (0, 0),
+     "A change moves the total only once you approve it",
+     "التغيير لا يحرّك الإجمالي قبل اعتمادك",
+     None, (1670, 1612)),
+    # tab_records is not in this set. Its list card runs from 1049 to 1183 and
+    # clips its own last row ("Second fix and sockets") mid-glyph at the card's
+    # bottom edge, the same way renewalguard's records card does: any frame of it
+    # ships a sliced word, whichever band the crop ends in.
+    # en keeps rows 0-1317 (1108px), ar 0-1179 (991px).
+    ("tab_library", (0, 0),
+     "The clauses and the snag list, before the last payment",
+     "البنود وقائمة الملاحظات قبل الدفعة الأخيرة",
+     None, (1648, 1531)),
+]
 
 SEARCH = {
     "capture": "tab_signature",
