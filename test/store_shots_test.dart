@@ -107,7 +107,6 @@ Future<AppController> _boot({required bool arabic}) async {
   SharedPreferences.setMockInitialValues({
     'records': jsonEncode(arabic ? _entriesAr : _entriesEn),
     'tasks': jsonEncode(_tasks),
-    'examples_seeded': true,
     'intro_seen': true,
     'language': arabic ? 'ar' : 'en',
     'currency': 'USD',
