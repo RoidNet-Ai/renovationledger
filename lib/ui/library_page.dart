@@ -1,113 +1,143 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import '../core/ads/banner_ad_bar.dart';
-import '../core/theme.dart';
+import '../core/ads/native_ad_card.dart';
 import '../data/spec.dart';
+import 'artwork.dart';
 import 'widgets.dart';
 
-class LibraryPage extends StatelessWidget {
+/// The renovation library: 11 chapters of checklists and clauses,
+/// searchable, each chapter in its own colour.
+class LibraryPage extends StatefulWidget {
   const LibraryPage({super.key});
+
+  @override
+  State<LibraryPage> createState() => _LibraryPageState();
+}
+
+class _LibraryPageState extends State<LibraryPage> {
+  String _query = '';
 
   @override
   Widget build(BuildContext context) {
     final c = AppScope.of(context);
     final s = c.strings;
     final theme = Theme.of(context);
-    final p = Palette.of(c.spec, theme.brightness);
     final arabic = c.arabic;
+    final query = _query.trim().toLowerCase();
+    bool matches(ChapterSpec chapter) {
+      if (query.isEmpty) return true;
+      final haystack = [
+        chapter.title(arabic),
+        chapter.subtitle(arabic),
+        chapter.title(!arabic),
+        for (final item in chapter.items) item.title(arabic),
+        for (final item in chapter.items) item.body(arabic),
+      ].join(' ').toLowerCase();
+      return haystack.contains(query);
+    }
 
-    return Scaffold(
-      body: Column(
+    final chapters = c.content.chapters.where(matches).toList();
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
-              children: [
-                PageHeader(
-                  kicker: s.t('reference'),
-                  title: s.t('tabLibrary'),
-                  subtitle: s.t('libraryIntro'),
-                  trailing: Pill(
-                    text: s.tn('itemsCount', c.content.itemCount),
-                    tone: PillTone.quiet,
+        PageHeader(
+          kicker: s.t('reference'),
+          title: s.t('tabLibrary'),
+          subtitle: s.t('libraryIntro'),
+          trailing: Pill(
+            text: s.tn('itemsCount', c.content.itemCount),
+            tone: PillTone.quiet,
+          ),
+        ),
+        const SizedBox(height: 14),
+        const HeroArt(motif: 'hammer', height: 130),
+        const SizedBox(height: 14),
+        TextField(
+          onChanged: (value) => setState(() => _query = value),
+          decoration: InputDecoration(
+            hintText: s.t('librarySearchHint'),
+            prefixIcon: const Icon(Icons.search),
+          ),
+        ),
+        const SizedBox(height: 16),
+        if (chapters.isEmpty)
+          SectionCard(
+            child: EmptyState(
+              title: s.t('noResults'),
+              body: s.t('tryOtherWord'),
+              icon: Icons.search_off,
+            ),
+          )
+        else
+          for (var i = 0; i < chapters.length; i++) ...[
+            Container(
+              decoration: BoxDecoration(
+                color: blockColor(i).withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(20),
+                border:
+                    Border.all(color: blockColor(i).withValues(alpha: 0.35)),
+              ),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(20),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ChapterPage(chapter: chapters[i]),
                   ),
                 ),
-                const SizedBox(height: 16),
-                for (final chapter in c.content.chapters) ...[
-                  SectionCard(
-                    child: InkWell(
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => ChapterPage(chapter: chapter),
-                        ),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
                         children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  chapter.title(arabic),
-                                  style: theme.textTheme.titleLarge,
-                                ),
-                              ),
-                              Icon(Icons.chevron_right, color: p.inkSoft),
-                            ],
+                          CircleAvatar(
+                            backgroundColor: blockColor(i),
+                            child: const Icon(Icons.menu_book,
+                                color: Colors.white),
                           ),
-                          if (chapter.subtitle(arabic).isNotEmpty) ...[
-                            const SizedBox(height: 4),
-                            Text(
-                              chapter.subtitle(arabic),
-                              style: theme.textTheme.bodyMedium,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              chapters[i].title(arabic),
+                              style: theme.textTheme.titleLarge
+                                  ?.copyWith(fontWeight: FontWeight.w900),
                             ),
-                          ],
-                          const SizedBox(height: 12),
-                          ProgressLine(
-                            value: chapter.taskCount == 0
-                                ? 0
-                                : c.chapterDone(chapter) / chapter.taskCount,
                           ),
-                          const SizedBox(height: 8),
-                          Row(
-                            children: [
-                              // Steps only. A card that says "5 items" on
-                              // one side and "13 steps" on the other invites
-                              // arithmetic that does not work; the number a
-                              // reader wants is how far through the steps
-                              // they are.
-                              Expanded(
-                                child: Text(
-                                  // The noun follows the number: three to ten
-                                  // takes the plural, eleven and up the
-                                  // singular. tn picks the form from the total.
-                                  s.tn(
-                                    'stepsDone',
-                                    chapter.taskCount,
-                                    {
-                                      'done': '${c.chapterDone(chapter)}',
-                                      'total': '${chapter.taskCount}',
-                                    },
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  textAlign: TextAlign.end,
-                                  style: theme.textTheme.bodySmall,
-                                ),
-                              ),
-                            ],
-                          ),
+                          const Icon(Icons.chevron_right),
                         ],
                       ),
-                    ),
+                      if (chapters[i].subtitle(arabic).isNotEmpty) ...[
+                        const SizedBox(height: 8),
+                        Text(chapters[i].subtitle(arabic),
+                            style: theme.textTheme.bodyMedium),
+                      ],
+                      const SizedBox(height: 12),
+                      ProgressLine(
+                        value: chapters[i].taskCount == 0
+                            ? 0
+                            : c.chapterDone(chapters[i]) /
+                                chapters[i].taskCount,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        s.tn('stepsDone', chapters[i].taskCount, {
+                          'done': '${c.chapterDone(chapters[i])}',
+                          'total': '${chapters[i].taskCount}',
+                        }),
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 12),
-                ],
-              ],
+                ),
+              ),
             ),
-          ),
-          const BannerAdBar(),
+            const SizedBox(height: 12),
+            if (i == 2) NativeAdCard(arabic: arabic),
+          ],
         ],
       ),
     );

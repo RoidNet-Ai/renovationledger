@@ -10,13 +10,13 @@
  "motif": "hammer",
  "homeVariant": "hero",
  "defaultCurrency": "USD",
- "freeLimit": 15,
- "private": true,
+ "freeLimit": 50,
+ "private": false,
  "palette": {
-  "paper": "#F5F3EF",
-  "ink": "#1A1A18",
-  "primary": "#2F4858",
-  "accent": "#C97B2E"
+  "paper": "#FFF7EE",
+  "ink": "#1D2430",
+  "primary": "#0E7C7B",
+  "accent": "#F2A03D"
  },
  "record": {
   "oneEn": "Entry",
@@ -27,7 +27,7 @@
   "amountField": "amount",
   "dateField": "due",
   "groupField": "contractor",
-  "doneField": "paid",
+  "doneField": "done",
   "commitField": "approved"
  },
  "profile": {
@@ -210,8 +210,12 @@
     {
      "id": "payment",
      "en": "Stage payment",
-     "labelAr": "دفعة مرحلة",
      "ar": "دفعة مرحلة"
+    },
+    {
+     "id": "expense",
+     "en": "Expense",
+     "ar": "مصروف"
     },
     {
      "id": "quote",
@@ -225,13 +229,13 @@
     },
     {
      "id": "material",
-     "en": "Materials",
-     "ar": "مواد"
+     "en": "Material",
+     "ar": "مادة"
     },
     {
-     "id": "labor",
-     "en": "Labour",
-     "ar": "أجرة عمل"
+     "id": "task",
+     "en": "Task",
+     "ar": "مهمة"
     }
    ]
   },
@@ -241,6 +245,12 @@
    "labelEn": "Amount",
    "labelAr": "المبلغ",
    "required": true
+  },
+  {
+   "id": "amountPaid",
+   "type": "money",
+   "labelEn": "Amount paid so far",
+   "labelAr": "المدفوع حتى الآن"
   },
   {
    "id": "due",
@@ -262,6 +272,108 @@
    "labelAr": "تغيير معتمد"
   },
   {
+   "id": "room",
+   "type": "text",
+   "labelEn": "Room or area",
+   "labelAr": "الغرفة أو المنطقة"
+  },
+  {
+   "id": "category",
+   "type": "choice",
+   "labelEn": "Category",
+   "labelAr": "التصنيف",
+   "options": [
+    {
+     "id": "kitchen",
+     "en": "Kitchen",
+     "ar": "المطبخ"
+    },
+    {
+     "id": "bathroom",
+     "en": "Bathroom",
+     "ar": "الحمام"
+    },
+    {
+     "id": "flooring",
+     "en": "Flooring",
+     "ar": "الأرضيات"
+    },
+    {
+     "id": "paint",
+     "en": "Paint",
+     "ar": "الدهان"
+    },
+    {
+     "id": "electrical",
+     "en": "Electrical",
+     "ar": "الكهرباء"
+    },
+    {
+     "id": "plumbing",
+     "en": "Plumbing",
+     "ar": "السباكة"
+    },
+    {
+     "id": "other",
+     "en": "Other",
+     "ar": "أخرى"
+    }
+   ]
+  },
+  {
+   "id": "qty",
+   "type": "number",
+   "labelEn": "Quantity",
+   "labelAr": "الكمية"
+  },
+  {
+   "id": "unitPrice",
+   "type": "money",
+   "labelEn": "Price for one",
+   "labelAr": "سعر الواحدة"
+  },
+  {
+   "id": "supplier",
+   "type": "text",
+   "labelEn": "Supplier",
+   "labelAr": "المورّد"
+  },
+  {
+   "id": "owner",
+   "type": "text",
+   "labelEn": "Who does it",
+   "labelAr": "من ينفذها"
+  },
+  {
+   "id": "status",
+   "type": "choice",
+   "labelEn": "Status",
+   "labelAr": "الحالة",
+   "options": [
+    {
+     "id": "planned",
+     "en": "Planned",
+     "ar": "مخطط لها"
+    },
+    {
+     "id": "ordered",
+     "en": "Ordered",
+     "ar": "تم طلبها"
+    },
+    {
+     "id": "bought",
+     "en": "Bought",
+     "ar": "تم شراؤها"
+    }
+   ]
+  },
+  {
+   "id": "done",
+   "type": "bool",
+   "labelEn": "Done",
+   "labelAr": "منجزة"
+  },
+  {
    "id": "note",
    "type": "note",
    "labelEn": "Notes",
@@ -270,8 +382,8 @@
   {
    "id": "invoice",
    "type": "photo",
-   "labelEn": "Invoice photo",
-   "labelAr": "صورة الفاتورة"
+   "labelEn": "Receipt photo",
+   "labelAr": "صورة الإيصال"
   }
  ],
  "tools": [
@@ -355,17 +467,125 @@
    "unit": "money",
    "noteEn": "Agree the percentage in writing before the work starts.",
    "noteAr": "اتفق على النسبة كتابةً قبل بدء العمل."
+  },
+  {
+   "id": "paint",
+   "titleEn": "Paint needed",
+   "titleAr": "الدهان اللازم",
+   "bodyEn": "Wall area divided by how much one litre covers.",
+   "bodyAr": "مساحة الجدران مقسومة على ما يغطيه اللتر الواحد.",
+   "inputs": [
+    {
+     "id": "area",
+     "labelEn": "Wall area (m2)",
+     "labelAr": "مساحة الجدران (م2)",
+     "type": "number"
+    },
+    {
+     "id": "cover",
+     "labelEn": "Coverage per litre (m2)",
+     "labelAr": "تغطية اللتر (م2)",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Litres",
+   "resultLabelAr": "لتر",
+   "unit": "number",
+   "noteEn": "Add one extra litre for touch-ups.",
+   "noteAr": "أضف لترًا إضافيًا للرتوش."
+  },
+  {
+   "id": "tiles",
+   "titleEn": "Tiles needed",
+   "titleAr": "البلاط اللازم",
+   "bodyEn": "Floor area with 10 percent extra for cuts and breakage.",
+   "bodyAr": "مساحة الأرضية مع 10 بالمئة إضافية للقص والكسر.",
+   "inputs": [
+    {
+     "id": "area",
+     "labelEn": "Floor area (m2)",
+     "labelAr": "مساحة الأرضية (م2)",
+     "type": "number"
+    },
+    {
+     "id": "box",
+     "labelEn": "Area per box (m2)",
+     "labelAr": "مساحة العلبة (م2)",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Boxes",
+   "resultLabelAr": "علبة",
+   "unit": "number",
+   "noteEn": "Round up to whole boxes.",
+   "noteAr": "قرّب إلى علب كاملة."
+  },
+  {
+   "id": "safety",
+   "titleEn": "Budget with safety extra",
+   "titleAr": "الميزانية مع احتياطي الأمان",
+   "bodyEn": "Your budget plus a safety percent for surprises.",
+   "bodyAr": "ميزانيتك مع نسبة أمان للمفاجآت.",
+   "inputs": [
+    {
+     "id": "budget",
+     "labelEn": "Budget",
+     "labelAr": "الميزانية",
+     "type": "number"
+    },
+    {
+     "id": "pct",
+     "labelEn": "Safety percent",
+     "labelAr": "نسبة الأمان",
+     "type": "number"
+    }
+   ],
+   "formula": "percent",
+   "resultLabelEn": "Safety amount",
+   "resultLabelAr": "مبلغ الأمان",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  },
+  {
+   "id": "materialCost",
+   "titleEn": "Material total",
+   "titleAr": "إجمالي المادة",
+   "bodyEn": "Quantity times price for one.",
+   "bodyAr": "الكمية مضروبة في سعر الواحدة.",
+   "inputs": [
+    {
+     "id": "qty",
+     "labelEn": "Quantity",
+     "labelAr": "الكمية",
+     "type": "number"
+    },
+    {
+     "id": "price",
+     "labelEn": "Price for one",
+     "labelAr": "سعر الواحدة",
+     "type": "number"
+    }
+   ],
+   "formula": "multiply",
+   "resultLabelEn": "Total",
+   "resultLabelAr": "الإجمالي",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
   }
  ],
  "strings": {
   "en": {
-   "intro1Title": "The budget is the project",
-   "intro1Body": "Every stage payment, change order and invoice in one ledger, with the balance always visible.",
-   "intro2Title": "Know what you still owe",
-   "intro2Body": "Per contractor and per stage, so nobody is paid twice and nobody is forgotten.",
-   "intro3Title": "A file for the handover",
-   "intro3Body": "Export the whole ledger when the work ends, for warranty claims or for the tax file.",
-   "tabSignature": "Stages",
+   "intro1Title": "Your renovation money, clear",
+   "intro1Body": "Budget, payments, quotes and changes in one simple ledger. Totals are always visible.",
+   "intro2Title": "One question per page",
+   "intro2Body": "Adding anything is easy: one question, one answer, next page.",
+   "intro3Title": "Know what you still owe",
+   "intro3Body": "Per contractor, per room and per stage, so nobody is paid twice.",
+   "tabSignature": "Home",
    "stageLine": "The stage line",
    "stageLineBody": "Every stage in the order it happened: what is committed, what is paid, and the next thing due.",
    "committed": "Committed",
@@ -377,13 +597,10 @@
    "pendingNoteMany": "{parts} = {pending} pending, none of it in that total until you approve it.",
    "pendingNoteCount": "{count} changes are pending, {pending} in all, none of it in that total until you approve them.",
    "stageLineHint": "A stage you have not paid is a stage to inspect before you do.",
-   "tabRecords": "Spend",
-   "tabTools": "Budget",
-   "tabLibrary": "Clauses",
+   "tabRecords": "Entries",
+   "tabTools": "Reports",
+   "tabLibrary": "Library",
    "tabSettings": "Settings",
-   "childCardTitle": "The project, on one page",
-   "childCardBody": "The contract, the contractor, the permit and the payment stages, in one place.",
-   "childCardAction": "Open the page",
    "changes": "Changes",
    "changesTitle": "Change orders",
    "changesBody": "What the job was sold at, what has been approved since, and what is still hanging. Approved changes move the running total; pending ones do not.",
@@ -394,16 +611,19 @@
    "approved": "Approved",
    "pending": "Pending",
    "noChangesTitle": "No change orders yet",
-   "noChangesBody": "Add an entry with the kind set to change, and it lands here."
+   "noChangesBody": "Add an entry with the kind set to change, and it lands here.",
+   "projectCardTitle": "The project, on one page",
+   "projectCardBody": "The contract, the contractor, the permit and the payment stages, in one place.",
+   "projectCardAction": "Open the page"
   },
   "ar": {
-   "intro1Title": "الميزانية هي المشروع",
-   "intro1Body": "كل دفعة مرحلة وأمر تغيير وفاتورة في دفتر واحد، والرصيد ظاهر دائماً.",
-   "intro2Title": "اعرف ما عليك",
-   "intro2Body": "لكل مقاول ولكل مرحلة، فلا يُدفع لأحد مرتين ولا يُنسى أحد.",
-   "intro3Title": "ملف للتسليم",
-   "intro3Body": "صدّر الدفتر كاملاً عند انتهاء العمل، لمطالبات الضمان أو للملف الضريبي.",
-   "tabSignature": "المراحل",
+   "intro1Title": "مال ترميمك، بوضوح",
+   "intro1Body": "الميزانية والدفعات والعروض والتغييرات في دفتر واحد بسيط. المجاميع ظاهرة دائمًا.",
+   "intro2Title": "سؤال واحد في كل صفحة",
+   "intro2Body": "إضافة أي شيء سهلة: سؤال واحد، جواب واحد، ثم الصفحة التالية.",
+   "intro3Title": "اعرف ما عليك",
+   "intro3Body": "لكل مقاول ولكل غرفة ولكل مرحلة، فلا يُدفع لأحد مرتين.",
+   "tabSignature": "الرئيسية",
    "stageLine": "خط المراحل",
    "stageLineBody": "كل مرحلة بترتيب حدوثها: الملتزم به، والمدفوع، وما يستحق تالياً.",
    "committed": "الملتزم به",
@@ -415,13 +635,10 @@
    "pendingNoteMany": "{parts} = {pending} معلّقة، ولا شيء منها في هذا الإجمالي حتى تعتمدها.",
    "pendingNoteCount": "{count} تغييرات معلّقة بإجمالي {pending}، ولا شيء منها في هذا الإجمالي حتى تعتمدها.",
    "stageLineHint": "المرحلة غير المدفوعة مرحلة تفحصها قبل الدفع.",
-   "tabRecords": "المصروف",
-   "tabTools": "الميزانية",
-   "tabLibrary": "البنود",
+   "tabRecords": "القيود",
+   "tabTools": "التقارير",
+   "tabLibrary": "المكتبة",
    "tabSettings": "الإعدادات",
-   "childCardTitle": "المشروع في صفحة واحدة",
-   "childCardBody": "العقد والمقاول والترخيص ومراحل الدفع، في مكان واحد.",
-   "childCardAction": "افتح الصفحة",
    "changes": "التغييرات",
    "changesTitle": "أوامر التغيير",
    "changesBody": "ما اتُّفق عليه في الأصل، وما اعتُمد بعده، وما زال معلّقًا. التغييرات المعتمدة ترفع الإجمالي الجاري، والمعلّقة لا ترفعه.",
@@ -432,13 +649,16 @@
    "approved": "معتمد",
    "pending": "معلّق",
    "noChangesTitle": "لا تغييرات بعد",
-   "noChangesBody": "أضف قيدًا نوعه تغيير وسيظهر هنا."
+   "noChangesBody": "أضف قيدًا نوعه تغيير وسيظهر هنا.",
+   "projectCardTitle": "المشروع في صفحة واحدة",
+   "projectCardBody": "العقد والمقاول والترخيص ومراحل الدفع، في مكان واحد.",
+   "projectCardAction": "افتح الصفحة"
   }
  },
  "nav": [
-  "signature",
-  "tools",
+  "home",
   "records",
+  "tools",
   "library",
   "settings"
  ],

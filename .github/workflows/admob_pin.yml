@@ -1,0 +1,27 @@
+name: AdMob pin (exact name, masked)
+
+# Fetches the real AdMob app/unit ids for the exact name
+# "renovationledger" (Android + iOS, 5 formats each, verified live
+# 2026-12-30) and pins them as the ADMOB_* repo secrets the shared
+# release workflow injects. Values are masked, never printed.
+# Release builds fail in Gradle if the real app id is not injected;
+# Google test ids exist only in non-release proof builds.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and pin AdMob ids by exact name
+        env:
+          ADMOB_CLIENT_ID: ${{ secrets.ADMOB_CLIENT_ID }}
+          ADMOB_CLIENT_SECRET: ${{ secrets.ADMOB_CLIENT_SECRET }}
+          ADMOB_REFRESH_TOKEN: ${{ secrets.ADMOB_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: python3 .github/admob_pin.py

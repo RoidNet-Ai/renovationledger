@@ -74,10 +74,12 @@ class _BannerAdBarState extends State<BannerAdBar> {
     }
     return SafeArea(
       top: false,
-      child: SizedBox(
+      child: Center(
+        child: SizedBox(
         width: ad.size.width.toDouble(),
         height: ad.size.height.toDouble(),
-        child: AdWidget(ad: ad),
+          child: AdWidget(ad: ad),
+        ),
       ),
     );
   }

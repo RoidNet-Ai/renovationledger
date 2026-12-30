@@ -386,3 +386,127 @@ Widget fabSafeBody(Widget child) => Padding(
       padding: const EdgeInsets.only(bottom: kFabInset),
       child: child,
     );
+
+/// A rich coloured block: icon, big value, small label. Rooms, categories
+/// and totals each get their own colour so screens stay alive.
+class ColorBlock extends StatelessWidget {
+  const ColorBlock({
+    super.key,
+    required this.color,
+    required this.icon,
+    required this.value,
+    required this.label,
+    this.onTap,
+  });
+
+  final Color color;
+  final IconData icon;
+  final String value;
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final content = Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [color, color.withValues(alpha: 0.78)],
+        ),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: Colors.white, size: 26),
+          const SizedBox(height: 8),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              value,
+              maxLines: 1,
+              style: theme.textTheme.titleLarge?.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style:
+                theme.textTheme.bodySmall?.copyWith(color: Colors.white),
+          ),
+        ],
+      ),
+    );
+    if (onTap == null) return content;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(20),
+      child: content,
+    );
+  }
+}
+
+/// Visible Edit and Delete text buttons, everywhere something can be
+/// changed. Delete always confirms and names the item.
+class EditDeleteButtons extends StatelessWidget {
+  const EditDeleteButtons({
+    super.key,
+    required this.onEdit,
+    required this.onDelete,
+  });
+
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context).strings;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        TextButton.icon(
+          onPressed: onEdit,
+          icon: const Icon(Icons.edit_outlined, size: 18),
+          label: Text(s.t('editEntry')),
+        ),
+        TextButton.icon(
+          onPressed: onDelete,
+          icon: const Icon(Icons.delete_outline, size: 18),
+          label: Text(s.t('deleteEntry')),
+        ),
+      ],
+    );
+  }
+}
+
+Future<bool> confirmDelete(BuildContext context, String name) async {
+  final s = AppScope.of(context).strings;
+  final result = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: Text(s.t('deleteTitle')),
+      content: Text(s.t('deleteConfirmNamed', {'name': name})),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: Text(s.t('cancel')),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: Text(s.t('delete')),
+        ),
+      ],
+    ),
+  );
+  return result ?? false;
+}

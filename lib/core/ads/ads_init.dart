@@ -17,6 +17,7 @@ class AdsInit {
   static final Completer<void> _ready = Completer<void>();
 
   static AdsState state = AdsState.unconfigured;
+  static DateTime? lastFullscreenDismissedAt;
   static String? error;
 
   static Future<void> whenReady() =>

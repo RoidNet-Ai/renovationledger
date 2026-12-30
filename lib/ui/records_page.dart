@@ -1,15 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import '../core/ads/banner_ad_bar.dart';
-import '../core/theme.dart';
-import '../data/store.dart';
-import '../report/export.dart';
+import '../core/accounting.dart';
+import '../core/ads/native_ad_card.dart';
+import '../core/ads/rewarded_ad.dart';
+import '../core/billing.dart';
+import 'artwork.dart';
 import 'paywall.dart';
 import 'record_editor.dart';
 import 'record_view.dart';
 import 'widgets.dart';
 
+/// Every entry of the active project: search, filter by kind, coloured
+/// cards, visible Edit/Delete, the free count and the rewarded entry
+/// shown before the free tier runs out.
 class RecordsPage extends StatefulWidget {
   const RecordsPage({super.key});
 
@@ -19,291 +23,174 @@ class RecordsPage extends StatefulWidget {
 
 class _RecordsPageState extends State<RecordsPage> {
   String _query = '';
-  String _filter = 'all';
-  bool _busy = false;
+  String _kind = 'all';
 
   @override
   Widget build(BuildContext context) {
     final c = AppScope.of(context);
     final s = c.strings;
     final theme = Theme.of(context);
-    final p = Palette.of(c.spec, theme.brightness);
-
-    final choiceField = c.spec.fields.where((f) => f.isChoice).firstOrNull;
-    final all = c.sortedRecords;
+    final all = c.sortedProjectRecords;
     final filtered = all.where((record) {
-      if (_filter != 'all' && choiceField != null) {
-        if ('${record[choiceField.id] ?? ''}' != _filter) return false;
-      }
+      if (_kind != 'all' && recordKind(record) != _kind) return false;
       if (_query.trim().isEmpty) return true;
-      final needle = _query.trim().toLowerCase();
-      for (final field in c.spec.fields) {
-        final value = '${record[field.id] ?? ''}'.toLowerCase();
-        if (value.contains(needle)) return true;
-      }
-      return false;
+      final haystack = [
+        record['stage'],
+        record['contractor'],
+        record['room'],
+        record['note'],
+        record['supplier'],
+        record['owner'],
+      ].join(' ').toLowerCase();
+      return haystack.contains(_query.trim().toLowerCase());
     }).toList();
 
-    final total = filtered.fold<num>(0, (sum, r) => sum + c.amountOf(r));
-    // Committed money is what counts; pending money is real but not yet part of
-    // the total, which is the promise a ledger makes. With no commit field the
-    // two are the same and nothing changes.
-    final commitField = c.spec.record.commitField;
-    final committed = commitField.isEmpty
-        ? total
-        : filtered
-            .where((r) => r[commitField] == true)
-            .fold<num>(0, (sum, r) => sum + c.amountOf(r));
-    final pending = total - committed;
-    final hasMoney = c.spec.record.amountField.isNotEmpty;
-
-    Future<void> export({required bool pdf}) async {
-      setState(() => _busy = true);
-      try {
-        final file = pdf ? await buildPdfReport(c, filtered) : await buildCsvReport(c, filtered);
-        if (file == null) {
-          if (!context.mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(s.t('exportFailed'))),
-          );
-          return;
-        }
-        await shareFile(file, subject: c.spec.name(c.arabic));
-      } finally {
-        if (mounted) setState(() => _busy = false);
-      }
-    }
+    final kinds = <({String id, String label})>[
+      (id: 'all', label: s.t('allKinds')),
+      (id: 'payment', label: s.t('kindPayment')),
+      (id: 'expense', label: s.t('kindExpense')),
+      (id: 'quote', label: s.t('kindQuote')),
+      (id: 'change', label: s.t('kindChange')),
+      (id: 'material', label: s.t('kindMaterial')),
+      (id: 'task', label: s.t('kindTask')),
+    ];
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
-        heroTag: null,
-        onPressed: () async {
-          final navigator = Navigator.of(context);
-          if (c.atFreeLimit) {
-            await showPaywall(context);
-            return;
-          }
-          await navigator.push(
-            MaterialPageRoute<void>(builder: (_) => const RecordEditorPage()),
-          );
-        },
+        onPressed: () => addEntryFlow(context),
         icon: const Icon(Icons.add),
-        label: Text(s.t('addRecord')),
+        label: Text(s.t('addEntry')),
       ),
-      body: fabSafeBody(Column(
-        children: [
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
-              children: [
-                PageHeader(
-                  kicker: s.t('yourRecords'),
-                  title: s.t('tabRecords'),
-                  trailing: Pill(
-                    text: s.tn('recordsCount', all.length),
-                    tone: PillTone.quiet,
-                  ),
+      body: fabSafeBody(
+        ListView(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
+          children: [
+            PageHeader(
+              kicker: s.t('tabRecords'),
+              title: '${c.activeProject?['name'] ?? s.t('tabRecords')}',
+              subtitle: s.t('committedNote'),
+            ),
+            const SizedBox(height: 14),
+            if (!Billing.isPro.value)
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: blockColor(1).withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(18),
                 ),
-                const SizedBox(height: 14),
-                TextField(
-                  onChanged: (value) => setState(() => _query = value),
-                  decoration: InputDecoration(
-                    hintText: s.t('searchHint'),
-                    prefixIcon: const Icon(Icons.search),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                if (choiceField != null)
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      _FilterChip(
-                        label: s.t('filterAll'),
-                        selected: _filter == 'all',
-                        onTap: () => setState(() => _filter = 'all'),
-                      ),
-                      for (final option in choiceField.options)
-                        _FilterChip(
-                          label: option.label(c.arabic),
-                          selected: _filter == option.id,
-                          onTap: () => setState(() => _filter = option.id),
-                        ),
-                    ],
-                  ),
-                const SizedBox(height: 14),
-                if (hasMoney && filtered.isNotEmpty)
-                  SectionCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Expanded(
-                              child: Figure(
-                                value: formatAmount(committed, c.currency,
-                                    arabic: c.arabic),
-                                label: s.t('total'),
-                              ),
-                            ),
-                            Pill(
-                              text: s.tn('recordsCount', filtered.length),
-                              tone: PillTone.quiet,
-                            ),
-                          ],
-                        ),
-                        if (pending != 0) ...[
-                          const SizedBox(height: 8),
-                          Text(
-                            s.t('pendingMoney', {
-                              'amount': formatAmount(pending, c.currency,
-                                  arabic: c.arabic),
-                            }),
-                            style: theme.textTheme.bodySmall
-                                ?.copyWith(color: p.accent),
-                          ),
-                        ],
-                      ],
-                    ),
-                  )
-                else
-                  SectionCard(
-                    child: Figure(
-                      value: '${filtered.length}',
-                      label: s.t('yourRecords'),
-                    ),
-                  ),
-                const SizedBox(height: 14),
-                if (filtered.isEmpty)
-                  SectionCard(
-                    child: EmptyState(
-                      title: all.isEmpty ? s.t('noRecordsTitle') : s.t('searchEmpty'),
-                      body: all.isEmpty
-                          ? s.t('noRecordsBody')
-                          : s.t('searchEmptyBody'),
-                      icon: all.isEmpty ? Icons.inbox_outlined : Icons.search_off,
-                    ),
-                  )
-                else
-                  SectionCard(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                    child: Column(
-                      children: [
-                        for (final record in filtered)
-                          RecordTile(
-                            record: record,
-                            onTap: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => RecordEditorPage(record: record),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                const SizedBox(height: 18),
-                Row(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _busy ? null : () => export(pdf: false),
-                        icon: const Icon(Icons.table_chart_outlined, size: 20),
-                        label: Text(s.t('exportCsv')),
-                      ),
+                    Text(
+                      s.t('freeCount', {
+                        'used': '${c.freeUsed}',
+                        'limit': '${c.freeLimitEffective}',
+                      }),
+                      style: theme.textTheme.titleMedium,
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _busy ? null : () => export(pdf: true),
-                        icon: const Icon(Icons.picture_as_pdf_outlined, size: 20),
-                        label: Text(s.t('exportPdf')),
-                      ),
+                    const SizedBox(height: 6),
+                    ProgressLine(
+                      value: c.freeLimitEffective == 0
+                          ? 0
+                          : c.freeUsed / c.freeLimitEffective,
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      onPressed: () async {
+                        final earned = await RewardedAds.show();
+                        if (earned) {
+                          await c.addRewardedEntries();
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(s.t('adRewardThanks'))),
+                            );
+                          }
+                        } else if (context.mounted) {
+                          await showPaywall(context);
+                        }
+                      },
+                      icon: const Icon(Icons.play_circle_outline),
+                      label: Text(s.t('rewardedAdd10')),
                     ),
                   ],
                 ),
-                if (hasMoney && c.records.isNotEmpty) ...[
-                  const SizedBox(height: 18),
-                  SectionCard(
-                    title: s.t('byGroup'),
-                    child: Column(
-                      children: [
-                        for (final entry in c.groupTotals().entries)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 6),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    _groupLabel(c, entry.key),
-                                    style: theme.textTheme.bodyLarge,
-                                  ),
-                                ),
-                                Text(
-                                  formatAmount(entry.value, c.currency, arabic: c.arabic),
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    color: p.primary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                      ],
+              ),
+            const SizedBox(height: 14),
+            TextField(
+              onChanged: (value) => setState(() => _query = value),
+              decoration: InputDecoration(
+                hintText: s.t('searchHint'),
+                prefixIcon: const Icon(Icons.search),
+              ),
+            ),
+            const SizedBox(height: 12),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (var i = 0; i < kinds.length; i++)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 8),
+                      child: ChoiceChip(
+                        label: Text(kinds[i].label),
+                        selected: _kind == kinds[i].id,
+                        selectedColor:
+                            blockColor(i).withValues(alpha: 0.3),
+                        onSelected: (_) =>
+                            setState(() => _kind = kinds[i].id),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            if (filtered.isEmpty)
+              SectionCard(
+                child: EmptyState(
+                  title: s.t('noRecordsTitle'),
+                  body: s.t('firstEntryBody'),
+                  icon: Icons.receipt_long,
+                  action: FilledButton.icon(
+                    onPressed: () => addEntryFlow(context),
+                    icon: const Icon(Icons.add),
+                    label: Text(s.t('addFirst')),
+                  ),
+                ),
+              )
+            else
+              for (var i = 0; i < filtered.length; i++) ...[
+                RecordTile(record: filtered[i]),
+                if (i == 3) NativeAdCard(arabic: c.arabic),
+                if (recordKind(filtered[i]) == 'quote')
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: OutlinedButton.icon(
+                      onPressed: () async {
+                        final quote = filtered[i];
+                        await c.saveRecord({
+                          'id': DateTime.now()
+                              .microsecondsSinceEpoch
+                              .toString(),
+                          'createdAt': DateTime.now().toIso8601String(),
+                          'kind': 'payment',
+                          'stage': quote['stage'],
+                          'contractor': quote['contractor'],
+                          'amount': quote['amount'],
+                          'room': quote['room'],
+                          'due': quote['due'],
+                          'paid': false,
+                          'approved': true,
+                          'note': s.t('acceptQuoteBody'),
+                          'projectId': quote['projectId'],
+                        });
+                      },
+                      icon: const Icon(Icons.check_circle_outline),
+                      label: Text(
+                          '${s.t('acceptQuote')}: ${filtered[i]['stage']}'),
                     ),
                   ),
-                ],
               ],
-            ),
-          ),
-          const BannerAdBar(),
-        ],
-      ),
-    ));
-  }
-}
-
-/// The words for a group total's key. The totals are keyed by what is stored -
-/// an option id when the group is a choice - so this is the one place a key
-/// becomes something to read, and an id with no option falls back to "None"
-/// rather than printing itself.
-String _groupLabel(AppController c, String key) {
-  if (key.isEmpty) return c.strings.t('none');
-  final label = c.spec.choiceText(c.spec.record.groupField, key, c.arabic);
-  return label.isEmpty ? c.strings.t('none') : label;
-}
-
-class _FilterChip extends StatelessWidget {
-  const _FilterChip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final p = Palette.of(AppScope.of(context).spec, theme.brightness);
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 8),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          decoration: BoxDecoration(
-            color: selected ? p.primary : p.card,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: selected ? p.primary : p.line),
-          ),
-          child: Text(
-            label,
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: selected ? Colors.white : p.ink,
-            ),
-          ),
+          ],
         ),
       ),
     );

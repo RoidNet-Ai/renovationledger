@@ -4,159 +4,165 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import '../core/theme.dart';
-import '../data/spec.dart';
+import '../core/ads/fullscreen_ads.dart';
+import '../core/rating.dart';
 import '../data/store.dart';
+import 'artwork.dart';
 import 'paywall.dart';
+import 'wizard.dart';
 
+/// Add or edit one entry, one question per page. The kind decides the
+/// questions: a quote asks who quoted, a material asks quantity and
+/// price, a task asks who does it. Editing uses the same pages with the
+/// answers already filled in.
 class RecordEditorPage extends StatefulWidget {
-  const RecordEditorPage({super.key, this.record});
+  const RecordEditorPage({super.key, this.record, this.initialKind});
+
   final Map<String, dynamic>? record;
+  final String? initialKind;
 
   @override
   State<RecordEditorPage> createState() => _RecordEditorPageState();
 }
 
 class _RecordEditorPageState extends State<RecordEditorPage> {
-  final _formKey = GlobalKey<FormState>();
-  final Map<String, TextEditingController> _text = {};
-  final Map<String, dynamic> _values = {};
-  bool _saving = false;
+  late final String _kind;
+  late final TextEditingController _title;
+  late final TextEditingController _amount;
+  late final TextEditingController _amountPaid;
+  late final TextEditingController _contractor;
+  late final TextEditingController _room;
+  late final TextEditingController _qty;
+  late final TextEditingController _unitPrice;
+  late final TextEditingController _supplier;
+  late final TextEditingController _owner;
+  late final TextEditingController _note;
+  DateTime _date = DateTime.now();
+  String _category = 'other';
+  String _status = 'planned';
+  String _paidState = 'due';
+  bool _approved = false;
+  bool _done = false;
+  String? _photoPath;
 
   bool get _isNew => widget.record == null;
-  bool _initialised = false;
 
-  // The fields are built from the app's spec, which lives above this page in an
-  // InheritedNotifier. Reading it in initState is forbidden - the element is
-  // not mounted yet, so in debug the page throws before its first frame and in
-  // release it never subscribes, leaving a language change invisible here.
-  // didChangeDependencies runs once before build and may depend on it.
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_initialised) return;
-    _initialised = true;
-    final record = widget.record;
-    final spec = AppScope.of(context).spec;
-    for (final field in spec.fields) {
-      final initial = record?[field.id];
-      if (field.isNumber) {
-        _text[field.id] = TextEditingController(
-          text: initial == null ? '' : '$initial',
-        );
-      } else if (field.type == 'text' || field.type == 'note') {
-        _text[field.id] = TextEditingController(text: initial == null ? '' : '$initial');
-      } else if (field.isDate) {
-        _values[field.id] = initial;
-      } else if (field.isChoice) {
-        _values[field.id] = initial ??
-            (field.options.isNotEmpty ? field.options.first.id : null);
-      } else if (field.isBool) {
-        _values[field.id] = initial == true;
-      } else if (field.isPhoto) {
-        _values[field.id] = initial;
-      }
+  void initState() {
+    super.initState();
+    final r = widget.record;
+    _kind = '${r?['kind'] ?? widget.initialKind ?? 'payment'}';
+    String text(String key) => '${r?[key] ?? ''}';
+    _title = TextEditingController(text: text('stage'));
+    _amount = TextEditingController(
+        text: r?['amount'] == null ? '' : '${r!['amount']}');
+    _amountPaid = TextEditingController(
+        text: r?['amountPaid'] == null ? '' : '${r!['amountPaid']}');
+    _contractor = TextEditingController(text: text('contractor'));
+    _room = TextEditingController(text: text('room'));
+    _qty = TextEditingController(text: r?['qty'] == null ? '' : '${r!['qty']}');
+    _unitPrice = TextEditingController(
+        text: r?['unitPrice'] == null ? '' : '${r!['unitPrice']}');
+    _supplier = TextEditingController(text: text('supplier'));
+    _owner = TextEditingController(text: text('owner'));
+    _note = TextEditingController(text: text('note'));
+    _date = parseDate(r?['due']) ?? DateTime.now();
+    _category = text('category').isEmpty ? 'other' : text('category');
+    _status = text('status').isEmpty ? 'planned' : text('status');
+    _approved = r?['approved'] == true;
+    _done = r?['done'] == true;
+    _photoPath = text('invoice').isEmpty ? null : text('invoice');
+    if (r?['paid'] == true) {
+      _paidState = 'paid';
+    } else if ((r?['amountPaid'] as num? ?? 0) > 0) {
+      _paidState = 'partial';
     }
   }
 
   @override
   void dispose() {
-    for (final controller in _text.values) {
+    for (final controller in [
+      _title, _amount, _amountPaid, _contractor, _room, _qty,
+      _unitPrice, _supplier, _owner, _note,
+    ]) {
       controller.dispose();
     }
     super.dispose();
   }
 
-  Future<void> _pickDate(FieldSpec field) async {
-    final now = DateTime.now();
-    final initial = parseDate(_values[field.id]) ?? now;
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: initial,
-      firstDate: DateTime(now.year - 10),
-      lastDate: DateTime(now.year + 10),
-    );
-    if (picked != null) setState(() => _values[field.id] = isoDate(picked));
-  }
+  num _num(TextEditingController controller) =>
+      num.tryParse(controller.text.trim().replaceAll(',', '')) ?? 0;
 
-  Future<void> _pickPhoto(FieldSpec field) async {
-    final picker = ImagePicker();
-    final file = await picker.pickImage(source: ImageSource.gallery, maxWidth: 1600);
-    if (file != null) setState(() => _values[field.id] = file.path);
+  Future<void> _pickPhoto(ImageSource source) async {
+    try {
+      final picked = await ImagePicker().pickImage(source: source);
+      if (picked != null && mounted) {
+        setState(() => _photoPath = picked.path);
+      }
+    } catch (_) {
+      // No camera or permission: the entry still saves without a photo.
+    }
   }
 
   Future<void> _save() async {
     final c = AppScope.of(context);
-    final s = c.strings;
-    if (!(_formKey.currentState?.validate() ?? false)) return;
     if (_isNew && c.atFreeLimit) {
       await showPaywall(context);
       return;
     }
-    setState(() => _saving = true);
-    // Editing the worked example is not editing it in place: the example stays
-    // as it was, and what the person typed becomes their own record with its own
-    // id. Otherwise Clear would wipe their work, or the example would silently
-    // turn into a record they did not make.
-    final fromExample =
-        widget.record != null && AppController.isExampleRecord(widget.record!);
+    final existing = widget.record;
     final record = <String, dynamic>{
-      ...?widget.record,
-      if (fromExample) ...{
-        'id': DateTime.now().microsecondsSinceEpoch.toString(),
-      } else
-        'id': widget.record?['id'] ??
-            DateTime.now().microsecondsSinceEpoch.toString(),
-      'createdAt': widget.record?['createdAt'] ??
+      ...?existing,
+      'id': existing?['id'] ??
+          DateTime.now().microsecondsSinceEpoch.toString(),
+      'createdAt': existing?['createdAt'] ??
           DateTime.now().toIso8601String(),
-      'updatedAt': DateTime.now().toIso8601String(),
+      'kind': _kind,
+      'stage': _title.text.trim(),
+      'contractor': _contractor.text.trim(),
+      'room': _room.text.trim(),
+      'category': _category,
+      'due': isoDate(_date),
+      'note': _note.text.trim(),
+      'invoice': _photoPath ?? '',
     };
-    if (fromExample) record.remove('example');
-    for (final field in c.spec.fields) {
-      if (field.isNumber) {
-        final raw = _text[field.id]?.text.trim() ?? '';
-        record[field.id] = raw.isEmpty ? null : num.tryParse(raw);
-      } else if (field.type == 'text' || field.type == 'note') {
-        record[field.id] = _text[field.id]?.text.trim() ?? '';
-      } else {
-        record[field.id] = _values[field.id];
-      }
+    record.remove('example');
+    switch (_kind) {
+      case 'material':
+        final qty = _num(_qty);
+        final unitPrice = _num(_unitPrice);
+        record['qty'] = qty;
+        record['unitPrice'] = unitPrice;
+        record['amount'] = qty * unitPrice;
+        record['supplier'] = _supplier.text.trim();
+        record['status'] = _status;
+        record['paid'] = _status == 'bought';
+      case 'task':
+        record['amount'] = 0;
+        record['owner'] = _owner.text.trim();
+        record['done'] = _done;
+      case 'quote':
+        record['amount'] = _num(_amount);
+      case 'change':
+        record['amount'] = _num(_amount);
+        record['approved'] = _approved;
+        record['paid'] = _paidState == 'paid';
+        record['amountPaid'] =
+            _paidState == 'partial' ? _num(_amountPaid) : 0;
+      default:
+        record['amount'] = _num(_amount);
+        record['paid'] = _paidState == 'paid';
+        record['amountPaid'] =
+            _paidState == 'partial' ? _num(_amountPaid) : 0;
+        if (_kind == 'payment') record['approved'] = true;
     }
     await c.saveRecord(record);
     if (!mounted) return;
-    setState(() => _saving = false);
-    Navigator.of(context).pop();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(s.t('saved'))),
-    );
-  }
-
-  Future<void> _delete() async {
-    final c = AppScope.of(context);
-    final s = c.strings;
-    final id = widget.record?['id'];
-    if (id == null) return;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(s.t('deleteTitle')),
-        content: Text(s.t('deleteBody')),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(s.t('cancel')),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(s.t('delete')),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true) return;
-    await c.deleteRecord('$id');
-    if (!mounted) return;
-    Navigator.of(context).pop();
+    Navigator.of(context).pop(true);
+    // Natural break after a save, capped inside. Rating only at a real
+    // value moment and capped inside Rating.
+    FullscreenAds.maybeShowInterstitial();
+    await Rating.maybeAskAtValueMoment();
   }
 
   @override
@@ -164,176 +170,343 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
     final c = AppScope.of(context);
     final s = c.strings;
     final theme = Theme.of(context);
-    final p = Palette.of(c.spec, theme.brightness);
-    final arabic = c.arabic;
+    final stageLabel =
+        c.spec.field('stage')?.label(c.arabic) ?? s.t('whatFor');
+    final rooms = [
+      for (final room in c.projectRooms) '${room['name'] ?? ''}',
+    ].where((name) => name.isNotEmpty).toList();
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(_isNew
-            ? '${s.t('addRecord')} · ${c.spec.record.one(arabic)}'
-            : s.t('editRecord')),
-        actions: [
-          if (!_isNew)
-            IconButton(
-              onPressed: _delete,
-              icon: const Icon(Icons.delete_outline),
-              tooltip: s.t('delete'),
+    WizardStep textStep(
+      String title,
+      TextEditingController controller, {
+      IconData icon = Icons.edit,
+      bool skippable = false,
+      TextInputType? keyboardType,
+      String? hint,
+      int maxLines = 1,
+      String? subtitle,
+    }) =>
+        WizardStep(
+          title: title,
+          subtitle: subtitle,
+          icon: icon,
+          skippable: skippable,
+          child: BigTextAnswer(
+            controller: controller,
+            hint: hint,
+            keyboardType: keyboardType,
+            maxLines: maxLines,
+          ),
+        );
+
+    final dateStep = WizardStep(
+      title: s.t('whenDate'),
+      icon: Icons.calendar_month,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: blockColor(3).withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(20),
             ),
-        ],
-      ),
-      body: Form(
-        key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-          children: [
-            for (final field in c.spec.fields) ...[
-              _buildField(context, c, field),
-              const SizedBox(height: 14),
-            ],
-            const SizedBox(height: 6),
-            FilledButton(
-              onPressed: _saving ? null : _save,
-              child: Text(s.t(
-                widget.record != null &&
-                        AppController.isExampleRecord(widget.record!)
-                    ? 'startFromExample'
-                    : 'save',
-              )),
-            ),
-            if (!_isNew) ...[
-              const SizedBox(height: 10),
-              OutlinedButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text(s.t('cancel')),
-              ),
-            ],
-            const SizedBox(height: 8),
-            Text(
-              s.t('storedOnPhone'),
+            child: Text(
+              formatDate(_date, c.arabic),
               textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall?.copyWith(color: p.inkSoft),
+              style: theme.textTheme.headlineMedium,
             ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: () async {
+              final picked = await showDatePicker(
+                context: context,
+                initialDate: _date,
+                firstDate: DateTime(DateTime.now().year - 5),
+                lastDate: DateTime(DateTime.now().year + 5),
+              );
+              if (picked != null && mounted) {
+                setState(() => _date = picked);
+              }
+            },
+            icon: const Icon(Icons.calendar_month),
+            label: Text(s.t('pickDate')),
+          ),
+        ],
       ),
     );
-  }
 
-  Widget _buildField(BuildContext context, AppController c, FieldSpec field) {
-    final theme = Theme.of(context);
-    final p = Palette.of(c.spec, theme.brightness);
-    final label = field.label(c.arabic);
-
-    if (field.isBool) {
-      return SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: Text(label, style: theme.textTheme.titleMedium),
-        value: _values[field.id] == true,
-        onChanged: (value) => setState(() => _values[field.id] = value),
-      );
-    }
-
-    if (field.isDate) {
-      final date = parseDate(_values[field.id]);
-      return InkWell(
-        onTap: () => _pickDate(field),
-        borderRadius: BorderRadius.circular(12),
-        child: InputDecorator(
-          decoration: InputDecoration(
-            labelText: label,
-            suffixIcon: const Icon(Icons.calendar_today_outlined, size: 20),
-          ),
-          child: Text(
-            date == null ? c.strings.t('pickDate') : formatDate(date, c.arabic),
-            style: theme.textTheme.bodyLarge,
-          ),
-        ),
-      );
-    }
-
-    if (field.isChoice) {
-      return DropdownButtonFormField<String>(
-        initialValue: _values[field.id] as String?,
-        decoration: InputDecoration(labelText: label),
-        items: [
-          for (final option in field.options)
-            DropdownMenuItem(
-              value: option.id,
-              child: Text(option.label(c.arabic)),
-            ),
-        ],
-        onChanged: (value) => setState(() => _values[field.id] = value),
-      );
-    }
-
-    if (field.isPhoto) {
-      final path = _values[field.id];
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final roomStep = WizardStep(
+      title: s.t('whichRoom'),
+      icon: Icons.meeting_room,
+      skippable: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(label, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          if (path is String && path.isNotEmpty && File(path).existsSync())
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.file(File(path), height: 160, fit: BoxFit.cover),
-            ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              OutlinedButton.icon(
-                onPressed: () => _pickPhoto(field),
-                icon: const Icon(Icons.photo_outlined, size: 20),
-                label: Text(c.strings.t('choosePhoto')),
-              ),
-              if (path is String && path.isNotEmpty) ...[
-                const SizedBox(width: 8),
-                TextButton(
-                  onPressed: () => setState(() => _values[field.id] = null),
-                  child: Text(c.strings.t('removePhoto')),
-                ),
+          if (rooms.isNotEmpty)
+            ChoiceCards(
+              options: [
+                for (final room in rooms)
+                  (id: room, label: room, icon: roomIcon(room)),
+                (id: '', label: s.t('wholeHome'), icon: Icons.home),
               ],
-            ],
-          ),
+              selected: _room.text,
+              onChanged: (value) => setState(() => _room.text = value),
+            ),
+          BigTextAnswer(controller: _room, hint: s.t('roomName')),
         ],
-      );
-    }
-
-    if (field.type == 'note') {
-      return TextFormField(
-        controller: _text[field.id],
-        maxLines: 4,
-        decoration: InputDecoration(
-          labelText: label,
-          hintText: field.hint(c.arabic),
-          alignLabelWithHint: true,
-        ),
-      );
-    }
-
-    return TextFormField(
-      controller: _text[field.id],
-      keyboardType: field.isNumber ? TextInputType.number : TextInputType.text,
-      textInputAction: TextInputAction.next,
-      decoration: InputDecoration(
-        labelText: label,
-        hintText: field.hint(c.arabic),
-        suffixText: field.unit(c.arabic).isEmpty ? null : field.unit(c.arabic),
-        prefixText: field.isMoney ? currencySymbols[c.currency] : null,
-        filled: true,
-        fillColor: p.cardDeep,
       ),
-      validator: (value) {
-        if (field.required && (value == null || value.trim().isEmpty)) {
-          return c.strings.t('requiredField');
-        }
-        if (field.isNumber && value != null && value.trim().isNotEmpty) {
-          if (num.tryParse(value.trim()) == null) {
-            return c.strings.t('requiredField');
-          }
-        }
-        return null;
-      },
+    );
+
+    final categoryStep = WizardStep(
+      title: s.t('whichCategory'),
+      icon: Icons.category,
+      skippable: true,
+      child: ChoiceCards(
+        options: [
+          (id: 'kitchen', label: s.t('catKitchen'), icon: Icons.kitchen),
+          (id: 'bathroom', label: s.t('catBathroom'), icon: Icons.bathtub),
+          (id: 'flooring', label: s.t('catFlooring'), icon: Icons.grid_on),
+          (id: 'paint', label: s.t('catPaint'), icon: Icons.format_paint),
+          (id: 'electrical', label: s.t('catElectrical'), icon: Icons.electrical_services),
+          (id: 'plumbing', label: s.t('catPlumbing'), icon: Icons.plumbing),
+          (id: 'other', label: s.t('catOther'), icon: Icons.more_horiz),
+        ],
+        selected: _category,
+        onChanged: (value) => setState(() => _category = value),
+      ),
+    );
+
+    final paidStep = WizardStep(
+      title: s.t('isItPaid'),
+      icon: Icons.payments,
+      child: ChoiceCards(
+        options: [
+          (id: 'paid', label: s.t('statusPaid'), icon: Icons.check_circle),
+          (id: 'partial', label: s.t('statusPartial'), icon: Icons.pie_chart),
+          (id: 'due', label: s.t('statusDue'), icon: Icons.schedule),
+        ],
+        selected: _paidState,
+        onChanged: (value) => setState(() => _paidState = value),
+      ),
+    );
+
+    final photoStep = WizardStep(
+      title: s.t('photoQ'),
+      icon: Icons.photo_camera,
+      skippable: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_photoPath != null && File(_photoPath!).existsSync()) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: Image.file(File(_photoPath!), height: 220, fit: BoxFit.cover),
+            ),
+            const SizedBox(height: 14),
+          ],
+          FilledButton.icon(
+            onPressed: () => _pickPhoto(ImageSource.camera),
+            icon: const Icon(Icons.photo_camera),
+            label: Text(s.t('receiptPhoto')),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () => _pickPhoto(ImageSource.gallery),
+            icon: const Icon(Icons.photo_library),
+            label: Text(s.t('choosePhoto')),
+          ),
+          if (_photoPath != null)
+            TextButton(
+              onPressed: () => setState(() => _photoPath = null),
+              child: Text(s.t('removePhoto')),
+            ),
+        ],
+      ),
+    );
+
+    final notesStep = textStep(s.t('notesQ'), _note,
+        icon: Icons.note_alt, skippable: true, maxLines: 4);
+
+    final amountStep = textStep(s.t('howMuch'), _amount,
+        icon: Icons.attach_money,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true));
+
+    final steps = switch (_kind) {
+      'quote' => [
+          textStep(stageLabel, _title, icon: Icons.request_quote,
+              subtitle: s.t('quotesNote')),
+          textStep(s.t('quoteFrom'), _contractor, icon: Icons.person),
+          amountStep,
+          roomStep,
+          dateStep,
+          notesStep,
+        ],
+      'change' => [
+          textStep(stageLabel, _title, icon: Icons.change_circle),
+          textStep(s.t('whoPaid'), _contractor, icon: Icons.person),
+          amountStep,
+          WizardStep(
+            title: s.t('isApproved'),
+            icon: Icons.verified,
+            subtitle: s.t('committedNote'),
+            child: ChoiceCards(
+              options: [
+                (id: 'yes', label: s.t('approved'), icon: Icons.check_circle),
+                (id: 'no', label: s.t('pending'), icon: Icons.schedule),
+              ],
+              selected: _approved ? 'yes' : 'no',
+              onChanged: (value) =>
+                  setState(() => _approved = value == 'yes'),
+            ),
+          ),
+          paidStep,
+          if (_paidState == 'partial')
+            textStep(s.t('paidHowMuch'), _amountPaid,
+                icon: Icons.payments,
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true)),
+          dateStep,
+          notesStep,
+        ],
+      'material' => [
+          textStep(s.t('materialWhat'), _title, icon: Icons.inventory_2),
+          textStep(s.t('materialQty'), _qty,
+              icon: Icons.numbers,
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true)),
+          textStep(s.t('materialPrice'), _unitPrice,
+              icon: Icons.attach_money,
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true)),
+          textStep(s.t('materialSupplier'), _supplier,
+              icon: Icons.store, skippable: true),
+          WizardStep(
+            title: s.t('materialStatus'),
+            icon: Icons.local_shipping,
+            child: ChoiceCards(
+              options: [
+                (id: 'planned', label: s.t('statusPlanned'), icon: Icons.edit_note),
+                (id: 'ordered', label: s.t('statusOrdered'), icon: Icons.local_shipping),
+                (id: 'bought', label: s.t('statusBought'), icon: Icons.check_circle),
+              ],
+              selected: _status,
+              onChanged: (value) => setState(() => _status = value),
+            ),
+          ),
+          roomStep,
+          categoryStep,
+          dateStep,
+          notesStep,
+        ],
+      'task' => [
+          textStep(s.t('taskWhat'), _title, icon: Icons.task_alt),
+          textStep(s.t('taskWho'), _owner, icon: Icons.person),
+          roomStep,
+          dateStep,
+          WizardStep(
+            title: s.t('done'),
+            icon: Icons.check_circle,
+            child: ChoiceCards(
+              options: [
+                (id: 'yes', label: s.t('done'), icon: Icons.check_circle),
+                (id: 'no', label: s.t('pending'), icon: Icons.schedule),
+              ],
+              selected: _done ? 'yes' : 'no',
+              onChanged: (value) => setState(() => _done = value == 'yes'),
+            ),
+          ),
+          notesStep,
+        ],
+      'expense' => [
+          textStep(stageLabel, _title, icon: Icons.receipt_long,
+              subtitle: s.t('expensesNote')),
+          amountStep,
+          categoryStep,
+          roomStep,
+          textStep(s.t('whoPaid'), _contractor,
+              icon: Icons.person, skippable: true),
+          dateStep,
+          paidStep,
+          photoStep,
+          notesStep,
+        ],
+      _ => [
+          textStep(stageLabel, _title, icon: Icons.payments,
+              subtitle: _isNew && c.freeUsed == 0
+                  ? s.t('firstEntryBody')
+                  : null),
+          textStep(s.t('whoPaid'), _contractor, icon: Icons.person),
+          amountStep,
+          roomStep,
+          dateStep,
+          paidStep,
+          if (_paidState == 'partial')
+            textStep(s.t('paidHowMuch'), _amountPaid,
+                icon: Icons.payments,
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true)),
+          photoStep,
+          notesStep,
+        ],
+    };
+
+    return OneQuestionWizard(
+      steps: steps,
+      onFinish: _save,
+      finishLabel: s.t('saveEntry'),
+    );
+  }
+}
+
+/// Ask what to add (one question), then open that wizard. The free
+/// limit and the rewarded entry are explained before the paywall.
+Future<void> addEntryFlow(BuildContext context) async {
+  final c = AppScope.of(context);
+  final s = c.strings;
+  if (c.atFreeLimit) {
+    await showPaywall(context);
+    return;
+  }
+  final kind = await Navigator.of(context).push<String>(
+    MaterialPageRoute(
+      builder: (routeContext) => _KindPickerPage(title: s.t('kindQ')),
+    ),
+  );
+  if (kind == null || !context.mounted) return;
+  await Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => RecordEditorPage(initialKind: kind),
+    ),
+  );
+}
+
+class _KindPickerPage extends StatelessWidget {
+  const _KindPickerPage({required this.title});
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context).strings;
+    final kinds = <({String id, String label, IconData icon})>[
+      (id: 'payment', label: s.t('kindPayment'), icon: Icons.payments),
+      (id: 'expense', label: s.t('kindExpense'), icon: Icons.receipt_long),
+      (id: 'quote', label: s.t('kindQuote'), icon: Icons.request_quote),
+      (id: 'change', label: s.t('kindChange'), icon: Icons.change_circle),
+      (id: 'material', label: s.t('kindMaterial'), icon: Icons.inventory_2),
+      (id: 'task', label: s.t('kindTask'), icon: Icons.task_alt),
+    ];
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: ChoiceCards(
+          options: kinds,
+          selected: '',
+          onChanged: (kind) => Navigator.of(context).pop(kind),
+        ),
+      ),
     );
   }
 }

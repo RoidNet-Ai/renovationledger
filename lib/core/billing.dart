@@ -18,8 +18,12 @@ class Billing {
   static bool configured = false;
   static String? lastError;
 
-  /// What Pro lifts. Free keeps unlimited manual logging and every rate.
-  static const int freeVehicles = 1;
+  /// What Pro lifts: the free tier is 1 project and 50 entries (the
+  /// worked example never counts), totals always visible. A rewarded ad
+  /// adds 10 entries at a time.
+  static const int freeProjects = 1;
+  static const int freeEntries = 50;
+  static const int rewardedEntries = 10;
 
   static bool get gating => !isPro.value;
 
@@ -55,13 +59,17 @@ class Billing {
   @visibleForTesting
   static List<Package>? debugPackages;
 
-  static Future<List<Package>> packages() async {
+  static Future<List<Package>> packages({bool discount = false}) async {
     if (debugPackages != null) return debugPackages!;
     if (!configured) return const [];
     try {
       final offerings = await Purchases.getOfferings();
-      final offering = offerings.getOffering(IapConfig.defaultOfferingId) ??
-          offerings.current;
+      final offering = offerings.getOffering(
+            discount
+                ? IapConfig.discountOfferingId
+                : IapConfig.defaultOfferingId,
+          ) ??
+          (discount ? null : offerings.current);
       final available = offering?.availablePackages ?? const <Package>[];
       Package? match(String id) {
         for (final p in available) {
@@ -75,8 +83,10 @@ class Billing {
         return null;
       }
 
+      final ids =
+          discount ? IapConfig.discountProductIds : IapConfig.productIds;
       return [
-        for (final id in IapConfig.productIds)
+        for (final id in ids)
           if (match(id) != null) match(id)!,
       ];
     } catch (e) {
