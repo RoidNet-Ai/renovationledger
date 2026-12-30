@@ -85,6 +85,23 @@ void main() {
     }
 
     await shot('00_home');
+
+    // Wizard: one question on the page.
+    await tester.ensureVisible(find.text('Add an expense'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('Add an expense'));
+    await tester.pump(const Duration(milliseconds: 600));
+    await shot('10_wizard');
+    await tester.pageBack();
+    await tester.pump(const Duration(milliseconds: 400));
+    // Rooms behind its card.
+    await tester.ensureVisible(find.text('Rooms'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('Rooms'));
+    await tester.pump(const Duration(milliseconds: 600));
+    await shot('11_rooms');
+    await tester.pageBack();
+    await tester.pump(const Duration(milliseconds: 400));
     // One frame scrolled to the bottom: the last card has to be readable with
     // the Add button where it lives, not behind it.
     await tester.drag(find.byType(ListView).first, const Offset(0, -520));

@@ -10,20 +10,19 @@ Contact email: info@roidnet.com
 Title: Renovation Budget Ledger
 Subtitle: Budget, payments and quotes
 Keywords (100 chars): renovation,budget,ledger,contractor,payment,quote,change order,expense,materials,home remodel
-Short description: Every quote, payment and change order in one simple ledger. Know what you still owe.
+Short description: Know what you spent on your renovation and what is still to pay, in plain words.
 
 Description:
 Renovating? Keep the money clear.
 
 Renovation Budget Ledger shows your budget, every stage payment,
-every quote and every change order in one place, in simple words.
+every quote and extra job in one place, in plain words.
 
 One question per page. Adding a payment, expense, quote, material or
 task is easy, even on site.
 
-Totals you can trust: only payments and approved change orders count
-as committed. Quotes are for comparing. Pending changes never enter
-the total until you approve them.
+Extra work counts in your total only after you agree to it. Quotes
+are for comparing only.
 
 See what you still owe each contractor, what is due next, and how
 each room is doing against its budget. Compare quotes side by side,
@@ -41,30 +40,28 @@ Privacy Policy: https://roidnet.com/links/app-privacy.html
 ## العربية
 
 العنوان: دفتر ميزانية الترميم
-العنوان الفرعي: الميزانية والدفعات والعروض
-الكلمات المفتاحية: ترميم,ميزانية,دفتر,مقاول,دفعات,عروض أسعار,أوامر تغيير,مصروفات,مواد,تجديد منزل
-الوصف القصير: كل عرض ودفعة وأمر تغيير في دفتر واحد بسيط. اعرف ما عليك.
+العنوان الفرعي: كم صرفت وكم بقي عليك
+الكلمات المفتاحية: ترميم,ميزانية,دفتر,مقاول,دفعات,عروض أسعار,مصاريف,مواد بناء,تجديد بيت,حساب الترميم
+الوصف القصير: اعرف كم صرفت على ترميم بيتك وكم بقي عليك، بكلمات بسيطة.
 
 الوصف:
-ترمّم بيتك؟ خلّي المال واضحًا.
+ترمم بيتك؟ خلي حسابك واضحًا من أول يوم.
 
-دفتر ميزانية الترميم يعرض ميزانيتك وكل دفعة مرحلة وكل عرض سعر وكل
-أمر تغيير في مكان واحد، بكلمات بسيطة.
+اكتب مصاريفك ودفعاتك وعروض المقاولين، واعرف في أي وقت كم صرفت
+حتى الآن، وكم بقي عليك، وكم بقي من ميزانيتك.
 
-سؤال واحد في كل صفحة. إضافة دفعة أو مصروف أو عرض أو مادة أو مهمة
-سهلة، حتى في موقع العمل.
+سؤال واحد في كل صفحة. إضافة مصروف أو دفعة أو عرض سعر سهلة،
+حتى وأنت في البيت مع المقاول.
 
-مجاميع تثق بها: الدفعات والتغييرات المعتمدة فقط تُحسب ملتزمًا بها.
-العروض للمقارنة. التغييرات المعلّقة لا تدخل في الإجمالي حتى تعتمدها.
+الشغل الإضافي لا يدخل في مجموعك إلا بعد ما توافق عليه، والعروض
+للمقارنة فقط. اعرف كم بقي عليك لكل مقاول، وكم صرفت في كل غرفة،
+وقارن بين العروض بهدوء، وتابع المواد والمهام، وصوّر فواتيرك،
+وصدّر ملخصك ملفًا تشاركه مع من تريد.
 
-اعرف ما عليك لكل مقاول، وما يستحق تاليًا، وكيف تسير كل غرفة مقابل
-ميزانيتها. قارن العروض جنبًا إلى جنب، واقبل عرضًا ليصير دفعة، وتابع
-المواد والمهام، وأرفق صور الإيصالات، وصدّر تقرير CSV أو PDF نظيفًا.
+المجاني يكفي لمشروع واحد و50 مصروفًا، وأرقامك ظاهرة دائمًا.
+النسخة الكاملة تفتح كل شيء وتزيل الإعلانات.
 
-المجاني: مشروع واحد و50 قيدًا، والمجاميع ظاهرة دائمًا. النسخة
-الكاملة تزيل الحدود والإعلانات.
-
-يعمل دون إنترنت. بلا حساب. دفترك يبقى على هاتفك.
+يعمل بدون إنترنت. لا حساب ولا تسجيل دخول. أغراضك تبقى على هاتفك.
 
 شروط الاستخدام: https://roidnet.com/links/app-terms.html
 سياسة الخصوصية: https://roidnet.com/links/app-privacy.html

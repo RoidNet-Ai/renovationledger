@@ -31,8 +31,8 @@ void main() {
     expect(ar.tn('itemsCount', 2), 'عنصران');
     expect(ar.tn('itemsCount', 5), '5 عناصر');
     expect(ar.tn('itemsCount', 46), '46 عنصراً');
-    expect(ar.tn('recordsCount', 4), '4 سجلات');
-    expect(ar.tn('recordsCount', 12), '12 سجلاً');
+    expect(ar.tn('recordsCount', 4), '4 أشياء');
+    expect(ar.tn('recordsCount', 12), '12 شيئًا');
   });
 
   testWidgets('the app opens with its own spec and content', (tester) async {

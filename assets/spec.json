@@ -3,9 +3,9 @@
  "package": "com.roidnet.renovationledger",
  "nameEn": "Renovation Budget Ledger",
  "nameAr": "دفتر ميزانية الترميم",
- "taglineEn": "Every quote, payment and change order in one place",
- "taglineAr": "كل عرض ودفعة وأمر تغيير في مكان واحد",
- "descriptionEn": "The money side of a renovation, kept where you can check it: the original scope, every approved change order, each stage payment, what is committed, what is still pending, and what is still owed to each contractor. Works offline, in Arabic and English. The change order is the point: an unapproved price never enters the total.",
+ "taglineEn": "Know what you spent and what is left to pay",
+ "taglineAr": "اعرف كم صرفت وكم بقي عليك",
+ "descriptionEn": "A simple notebook for your home renovation. Write your expenses, payments and builders quotes, and always know what you spent, what is still to pay, and what is left of your budget. One question per page, plain words, works offline.",
  "readmeEn": "Renovations go wrong in the money, not the tiles. This keeps the budget, every payment by stage, every change order and every invoice in one ledger, so you always know what you have spent, what is left, and what you still owe before the next trade arrives.",
  "motif": "hammer",
  "homeVariant": "hero",
@@ -20,7 +20,7 @@
  },
  "record": {
   "oneEn": "Entry",
-  "oneAr": "قيد",
+  "oneAr": "مصروف",
   "manyEn": "Entries",
   "manyAr": "قيود",
   "titleField": "stage",
@@ -127,7 +127,7 @@
       "labelEn": "Building inspector",
       "labelAr": "مفتش البناء",
       "hintEn": "Who signs off each stage",
-      "hintAr": "من يعتمد كل مرحلة"
+      "hintAr": "من يعتمد كل جزء من الشغل"
      },
      {
       "id": "quantity",
@@ -153,9 +153,9 @@
      {
       "id": "stages",
       "labelEn": "Payment stages",
-      "labelAr": "مراحل الدفع",
+      "labelAr": "الدفعات",
       "hintEn": "The percentages, and what triggers each one",
-      "hintAr": "النسب، وما يفعّل كل مرحلة",
+      "hintAr": "النسب، وما يفعّل كل جزء من الشغل",
       "type": "long"
      },
      {
@@ -188,7 +188,7 @@
    "id": "stage",
    "type": "text",
    "labelEn": "Stage",
-   "labelAr": "المرحلة",
+   "labelAr": "الشغل",
    "required": true,
    "hintEn": "Kitchen demolition",
    "hintAr": "هدم المطبخ"
@@ -210,7 +210,7 @@
     {
      "id": "payment",
      "en": "Stage payment",
-     "ar": "دفعة مرحلة"
+     "ar": "دفعة"
     },
     {
      "id": "expense",
@@ -225,7 +225,7 @@
     {
      "id": "change",
      "en": "Change order",
-     "ar": "أمر تغيير"
+     "ar": "شغل إضافي"
     },
     {
      "id": "material",
@@ -269,7 +269,7 @@
    "id": "approved",
    "type": "bool",
    "labelEn": "Approved change",
-   "labelAr": "تغيير معتمد"
+   "labelAr": "شغل إضافي وافقت عليه"
   },
   {
    "id": "room",
@@ -444,7 +444,7 @@
   {
    "id": "stage",
    "titleEn": "A stage payment",
-   "titleAr": "دفعة مرحلة",
+   "titleAr": "دفعة",
    "bodyEn": "A percentage of the contract total, which is how most stage payments are written.",
    "bodyAr": "نسبة من إجمالي العقد، وهكذا تُكتب معظم دفعات المراحل.",
    "inputs": [
@@ -457,7 +457,7 @@
     {
      "id": "pct",
      "labelEn": "Stage percent",
-     "labelAr": "نسبة المرحلة %",
+     "labelAr": "نسبة الشغل %",
      "type": "number"
     }
    ],
@@ -525,7 +525,7 @@
   {
    "id": "safety",
    "titleEn": "Budget with safety extra",
-   "titleAr": "الميزانية مع احتياطي الأمان",
+   "titleAr": "الميزانية مع مبلغ الطوارئ",
    "bodyEn": "Your budget plus a safety percent for surprises.",
    "bodyAr": "ميزانيتك مع نسبة أمان للمفاجآت.",
    "inputs": [
@@ -588,70 +588,70 @@
    "tabSignature": "Home",
    "stageLine": "The stage line",
    "stageLineBody": "Every stage in the order it happened: what is committed, what is paid, and the next thing due.",
-   "committed": "Committed",
+   "committed": "Total so far",
    "stillOwed": "Still owed",
    "paidOf": "Paid {paid} of {total}",
    "stillOwedLine": "Still owed {owed}",
-   "reconcile": "{original} original + {approved} approved = {committed} committed",
-   "pendingNote": "{pending} of changes is not in that total until you approve it.",
-   "pendingNoteMany": "{parts} = {pending} pending, none of it in that total until you approve it.",
-   "pendingNoteCount": "{count} changes are pending, {pending} in all, none of it in that total until you approve them.",
-   "stageLineHint": "A stage you have not paid is a stage to inspect before you do.",
-   "tabRecords": "Entries",
+   "reconcile": "Agreed work {original}, extra work {approved}, total {committed}",
+   "pendingNote": "{pending} of extra work is not counted until you agree to it.",
+   "pendingNoteMany": "{pending} of extra work is not counted until you agree to it.",
+   "pendingNoteCount": "{pending} of extra work is not counted until you agree to it.",
+   "stageLineHint": "See the work yourself before you pay.",
+   "tabRecords": "My money",
    "tabTools": "Reports",
    "tabLibrary": "Library",
    "tabSettings": "Settings",
    "changes": "Changes",
-   "changesTitle": "Change orders",
-   "changesBody": "What the job was sold at, what has been approved since, and what is still hanging. Approved changes move the running total; pending ones do not.",
-   "originalScope": "Original scope",
-   "approvedChanges": "Approved changes",
-   "pendingChanges": "Pending changes",
-   "runningTotal": "Running total",
-   "approved": "Approved",
-   "pending": "Pending",
-   "noChangesTitle": "No change orders yet",
-   "noChangesBody": "Add an entry with the kind set to change, and it lands here.",
+   "changesTitle": "Extra work",
+   "changesBody": "Extra work counts in your total only after you agree to it.",
+   "originalScope": "Agreed work",
+   "approvedChanges": "Extra work you agreed to",
+   "pendingChanges": "Extra work not agreed yet",
+   "runningTotal": "Total so far",
+   "approved": "Agreed",
+   "pending": "Not agreed yet",
+   "noChangesTitle": "No extra work yet",
+   "noChangesBody": "If the builder asks for more work, write it here and agree or refuse.",
    "projectCardTitle": "The project, on one page",
    "projectCardBody": "The contract, the contractor, the permit and the payment stages, in one place.",
    "projectCardAction": "Open the page"
   },
   "ar": {
-   "intro1Title": "مال ترميمك، بوضوح",
-   "intro1Body": "الميزانية والدفعات والعروض والتغييرات في دفتر واحد بسيط. المجاميع ظاهرة دائمًا.",
+   "intro1Title": "أموال ترميمك واضحة",
+   "intro1Body": "ميزانيتك ومصاريفك ودفعاتك في دفتر واحد بسيط.",
    "intro2Title": "سؤال واحد في كل صفحة",
-   "intro2Body": "إضافة أي شيء سهلة: سؤال واحد، جواب واحد، ثم الصفحة التالية.",
-   "intro3Title": "اعرف ما عليك",
-   "intro3Body": "لكل مقاول ولكل غرفة ولكل مرحلة، فلا يُدفع لأحد مرتين.",
+   "intro2Body": "إضافة أي شيء سهلة: سؤال واحد، جواب واحد، ثم التالي.",
+   "intro3Title": "اعرف كم بقي عليك",
+   "intro3Body": "لكل مقاول ولكل غرفة، حتى لا تدفع لأحد مرتين.",
    "tabSignature": "الرئيسية",
-   "stageLine": "خط المراحل",
-   "stageLineBody": "كل مرحلة بترتيب حدوثها: الملتزم به، والمدفوع، وما يستحق تالياً.",
-   "committed": "الملتزم به",
-   "stillOwed": "المتبقي",
-   "paidOf": "مدفوع {paid} من {total}",
-   "stillOwedLine": "المتبقي {owed}",
-   "reconcile": "{original} أصلي + {approved} معتمد = {committed} ملتزم به",
-   "pendingNote": "{pending} من التغييرات غير محسوبة في هذا الإجمالي حتى تعتمدها.",
-   "pendingNoteMany": "{parts} = {pending} معلّقة، ولا شيء منها في هذا الإجمالي حتى تعتمدها.",
-   "pendingNoteCount": "{count} تغييرات معلّقة بإجمالي {pending}، ولا شيء منها في هذا الإجمالي حتى تعتمدها.",
-   "stageLineHint": "المرحلة غير المدفوعة مرحلة تفحصها قبل الدفع.",
-   "tabRecords": "القيود",
+   "stageLine": "دفعاتك بالترتيب",
+   "stageLineBody": "كل دفعة بترتيبها: ما دفعت وما بقي عليك.",
+   "committed": "المجموع كله",
+   "stillOwed": "باقي عليك",
+   "paidOf": "دفعت {paid} من {total}",
+   "stillOwedLine": "باقي عليك {owed}",
+   "reconcile": "الشغل المتفق عليه {original}، والشغل الإضافي {approved}، والمجموع {committed}",
+   "pendingNote": "{pending} شغل إضافي لسا ما وافقت عليه، فهو غير محسوب.",
+   "pendingNoteMany": "{pending} شغل إضافي لسا ما وافقت عليه، فهو غير محسوب في المجموع.",
+   "pendingNoteCount": "عندك شغل إضافي بمبلغ {pending} لسا ما وافقت عليه، فهو غير محسوب.",
+   "stageLineHint": "شاهد الشغل بنفسك قبل ما تدفع.",
+   "tabRecords": "مصاريفي",
    "tabTools": "التقارير",
    "tabLibrary": "المكتبة",
    "tabSettings": "الإعدادات",
-   "changes": "التغييرات",
-   "changesTitle": "أوامر التغيير",
-   "changesBody": "ما اتُّفق عليه في الأصل، وما اعتُمد بعده، وما زال معلّقًا. التغييرات المعتمدة ترفع الإجمالي الجاري، والمعلّقة لا ترفعه.",
-   "originalScope": "النطاق الأصلي",
-   "approvedChanges": "تغييرات معتمدة",
-   "pendingChanges": "تغييرات معلّقة",
-   "runningTotal": "الإجمالي الجاري",
-   "approved": "معتمد",
-   "pending": "معلّق",
-   "noChangesTitle": "لا تغييرات بعد",
-   "noChangesBody": "أضف قيدًا نوعه تغيير وسيظهر هنا.",
-   "projectCardTitle": "المشروع في صفحة واحدة",
-   "projectCardBody": "العقد والمقاول والترخيص ومراحل الدفع، في مكان واحد.",
+   "changes": "الشغل الإضافي",
+   "changesTitle": "الشغل الإضافي",
+   "changesBody": "الشغل الإضافي لا يدخل في مجموعك إلا بعد ما توافق عليه.",
+   "originalScope": "الشغل المتفق عليه",
+   "approvedChanges": "شغل إضافي وافقت عليه",
+   "pendingChanges": "شغل إضافي لسا ما وافقت عليه",
+   "runningTotal": "المجموع حتى الآن",
+   "approved": "وافقت عليه",
+   "pending": "لسا ما وافقت عليه",
+   "noChangesTitle": "لا شغل إضافي بعد",
+   "noChangesBody": "إذا طلب المقاول شغلًا زائدًا، اكتبه هنا ووافق عليه أو ارفضه.",
+   "projectCardTitle": "مشروعك في صفحة واحدة",
+   "projectCardBody": "العقد والمقاول والدفعات، كلها في مكان واحد.",
    "projectCardAction": "افتح الصفحة"
   }
  },
@@ -665,130 +665,142 @@
  "signatureIcon": "pipeline",
  "example": [
   {
-   "stage": "Strip out",
-   "contractor": "Demir Yapı",
+   "stage": "Clearing the flat",
+   "contractor": "Noor Builders",
    "kind": "payment",
-   "amount": 45000,
+   "amount": 2500,
    "due": "2026-11-10",
    "paid": true,
    "approved": true,
-   "note": "First stage, paid on completion."
+   "note": "Paid when the work was done.",
+   "room": "Whole home"
   },
   {
-   "stage": "Kitchen fit",
-   "contractor": "Demir Yapı",
+   "stage": "Kitchen cabinets",
+   "contractor": "Noor Builders",
    "kind": "payment",
-   "amount": 120000,
-   "due": "2026-12-15",
+   "amount": 4500,
+   "due": "2027-01-15",
    "paid": false,
    "approved": true,
-   "note": "Second stage, due on handover of the kitchen."
+   "note": "Pay when the kitchen is ready.",
+   "room": "Kitchen"
   },
   {
-   "stage": "Extra socket run",
-   "contractor": "Demir Yapı",
+   "stage": "Two extra sockets",
+   "contractor": "Noor Builders",
    "kind": "change",
-   "amount": 6500,
+   "amount": 300,
    "due": "2026-12-02",
    "paid": false,
    "approved": true,
-   "note": "Two sockets moved after the tiling plan changed."
+   "note": "We agreed on the price together.",
+   "room": "Kitchen"
   },
   {
-   "stage": "Bathroom regrout",
-   "contractor": "Kaya Tesisat",
+   "stage": "Fix bathroom grout",
+   "contractor": "Samer the plumber",
    "kind": "change",
-   "amount": 3800,
-   "due": "2026-12-18",
+   "amount": 250,
+   "due": "2027-01-20",
    "paid": false,
    "approved": false,
-   "note": "Waiting on the contractor's price."
+   "note": "Waiting for his price.",
+   "room": "Bathroom"
   }
  ],
- "descriptionAr": "الجانب المالي من الترميم، محفوظ حيث تستطيع التحقق منه: النطاق الأصلي، وكل أمر تغيير معتمد، ودفعة كل مرحلة، وما التزمت به، وما لا يزال معلقاً، وما بقي لكل مقاول. يعمل دون إنترنت، بالعربية والإنجليزية. أمر التغيير هو المقصد: السعر غير المعتمد لا يدخل في الإجمالي أبداً.",
+ "descriptionAr": "دفتر بسيط لترميم بيتك. اكتب مصاريفك ودفعاتك وعروض المقاولين، واعرف في أي وقت كم صرفت وكم بقي عليك وكم بقي من ميزانيتك. سؤال واحد في كل صفحة، وكلمات بسيطة، ويعمل بدون إنترنت.",
  "exampleI18n": {
   "en": [
    {
-    "stage": "Strip out",
-    "contractor": "Demir Yapı",
+    "stage": "Clearing the flat",
+    "contractor": "Noor Builders",
     "kind": "payment",
-    "amount": 45000,
+    "amount": 2500,
     "due": "2026-11-10",
     "paid": true,
     "approved": true,
-    "note": "First stage, paid on completion."
+    "note": "Paid when the work was done.",
+    "room": "Whole home"
    },
    {
-    "stage": "Kitchen fit",
-    "contractor": "Demir Yapı",
+    "stage": "Kitchen cabinets",
+    "contractor": "Noor Builders",
     "kind": "payment",
-    "amount": 120000,
-    "due": "2026-12-15",
+    "amount": 4500,
+    "due": "2027-01-15",
     "paid": false,
     "approved": true,
-    "note": "Second stage, due on handover of the kitchen."
+    "note": "Pay when the kitchen is ready.",
+    "room": "Kitchen"
    },
    {
-    "stage": "Extra socket run",
-    "contractor": "Demir Yapı",
+    "stage": "Two extra sockets",
+    "contractor": "Noor Builders",
     "kind": "change",
-    "amount": 6500,
+    "amount": 300,
     "due": "2026-12-02",
     "paid": false,
     "approved": true,
-    "note": "Two sockets moved after the tiling plan changed."
+    "note": "We agreed on the price together.",
+    "room": "Kitchen"
    },
    {
-    "stage": "Bathroom regrout",
-    "contractor": "Kaya Tesisat",
+    "stage": "Fix bathroom grout",
+    "contractor": "Samer the plumber",
     "kind": "change",
-    "amount": 3800,
-    "due": "2026-12-18",
+    "amount": 250,
+    "due": "2027-01-20",
     "paid": false,
     "approved": false,
-    "note": "Waiting on the contractor's price."
+    "note": "Waiting for his price.",
+    "room": "Bathroom"
    }
   ],
   "ar": [
    {
-    "stage": "الإزالة والتجهيز",
-    "contractor": "Demir Yapı",
+    "stage": "تنظيف الشقة وتجهيزها",
+    "contractor": "شركة النور",
     "kind": "payment",
-    "amount": 45000,
+    "amount": 2500,
     "due": "2026-11-10",
     "paid": true,
     "approved": true,
-    "note": "المرحلة الأولى، دُفعت عند الإنجاز."
+    "note": "دفعت بعد ما خلص الشغل.",
+    "room": "البيت كله"
    },
    {
-    "stage": "تركيب المطبخ",
-    "contractor": "Demir Yapı",
+    "stage": "خزائن المطبخ",
+    "contractor": "شركة النور",
     "kind": "payment",
-    "amount": 120000,
-    "due": "2026-12-15",
+    "amount": 4500,
+    "due": "2027-01-15",
     "paid": false,
     "approved": true,
-    "note": "المرحلة الثانية، تُدفع عند تسليم المطبخ."
+    "note": "أدفع عندما يجهز المطبخ.",
+    "room": "المطبخ"
    },
    {
-    "stage": "تمديد مقبس إضافي",
-    "contractor": "Demir Yapı",
+    "stage": "مقبسا كهرباء إضافيان",
+    "contractor": "شركة النور",
     "kind": "change",
-    "amount": 6500,
+    "amount": 300,
     "due": "2026-12-02",
     "paid": false,
     "approved": true,
-    "note": "نُقل مقبسان بعد تغيير مخطط البلاط."
+    "note": "اتفقنا على السعر معًا.",
+    "room": "المطبخ"
    },
    {
-    "stage": "إعادة ترويب الحمام",
-    "contractor": "Kaya Tesisat",
+    "stage": "إصلاح فواصل بلاط الحمام",
+    "contractor": "أبو سامر للسباكة",
     "kind": "change",
-    "amount": 3800,
-    "due": "2026-12-18",
+    "amount": 250,
+    "due": "2027-01-20",
     "paid": false,
     "approved": false,
-    "note": "بانتظار سعر المقاول."
+    "note": "لسا أنتظر سعره.",
+    "room": "الحمام"
    }
   ]
  },

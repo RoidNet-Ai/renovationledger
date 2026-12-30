@@ -6,10 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:renovationledger/app.dart';
 import 'package:renovationledger/data/store.dart';
 
-/// The cost screen is the reason renovationledger exists, so its arithmetic is
-/// checked by code and not only by reading a render: an original scope, an
-/// approved change, and two changes still pending, one of them added while the
-/// other was already waiting. Every other app skips this file.
+/// Home answers three plain questions from one accounting pass, and
+/// extra work counts only after it is agreed.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -21,7 +19,7 @@ void main() {
     {'stage': 'Hall plaster repair', 'contractor': 'B', 'kind': 'change', 'amount': 1200, 'due': '2026-12-19', 'paid': false, 'approved': false},
   ];
 
-  testWidgets('the cost screen reconciles scope, approved and pending',
+  testWidgets('home shows spent, still to pay, and extra work plainly',
       (tester) async {
     SharedPreferences.setMockInitialValues({
       'records': jsonEncode(scenario),
@@ -33,30 +31,25 @@ void main() {
     await tester.pumpWidget(RoidApp(controller: controller));
     await tester.pump(const Duration(milliseconds: 400));
 
-    // Four figures, each from the same pass.
-    expect(find.text(r'$165,000'), findsWidgets); // original scope
-    expect(find.text(r'$6,500'), findsWidgets); // approved changes
-    expect(find.text(r'$171,500'), findsWidgets); // committed
-    expect(find.text(r'$5,000'), findsWidgets); // both pending changes
-    expect(find.textContaining(r'$126,500'), findsWidgets); // still owed
+    expect(find.text('You spent so far'), findsOneWidget);
+    expect(find.text(r'$45,000'), findsWidgets);
+    expect(find.text('Still to pay'), findsOneWidget);
+    expect(find.text(r'$126,500'), findsWidgets);
+    expect(find.text('Left of your budget'), findsOneWidget);
+    expect(find.text('Add an expense'), findsOneWidget);
+    expect(find.text('Add a payment'), findsOneWidget);
+    // Pending extra work is not in still-to-pay.
+    expect(controller.totals.owed, 126500);
+    expect(controller.totals.pendingChanges, 5000);
 
-    // The arithmetic is on the screen, including both pending changes.
-    expect(
-      find.textContaining(r'$165,000 original + $6,500 approved'),
-      findsOneWidget,
-    );
-    expect(
-      find.textContaining(r'$3,800 + $1,200 = $5,000 pending'),
-      findsOneWidget,
-    );
-
-    // Neither pending change is lost, and neither reads as committed money.
+    await tester.ensureVisible(find.text('Extra work'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('Extra work').last);
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text(r'$6,500'), findsWidgets); // agreed
+    expect(find.text(r'$5,000'), findsWidgets); // not agreed yet
     expect(find.text('Bathroom regrout', skipOffstage: false), findsWidgets);
-    expect(find.text('Hall plaster repair', skipOffstage: false), findsWidgets);
-    expect(
-      find.text('Pending', skipOffstage: false),
-      findsAtLeastNWidgets(2),
-    );
     expect(tester.takeException(), isNull);
   });
 }

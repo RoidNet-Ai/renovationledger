@@ -70,7 +70,7 @@ class SettingsPage extends StatelessWidget {
                 ('ar', 'العربية'),
               ])
                 ChoiceChip(
-                  label: Text(entry.$2),
+                  label: Text(entry.$2, maxLines: 1, softWrap: false),
                   selected: c.language == entry.$1,
                   onSelected: (_) => c.setLanguage(entry.$1),
                 ),
