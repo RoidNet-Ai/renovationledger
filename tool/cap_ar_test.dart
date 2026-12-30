@@ -87,7 +87,7 @@ void main() {
     await shot('00_home');
 
     // Wizard: one question on the page.
-    await tester.ensureVisible(find.text('أضف مصروف'));
+    await tester.scrollUntilVisible(find.widgetWithText(FilledButton, 'أضف مصروف'), 200);
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.widgetWithText(FilledButton, 'أضف مصروف'));
     await tester.pump(const Duration(milliseconds: 600));

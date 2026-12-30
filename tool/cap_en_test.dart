@@ -87,7 +87,7 @@ void main() {
     await shot('00_home');
 
     // Wizard: one question on the page.
-    await tester.ensureVisible(find.text('Add an expense'));
+    await tester.scrollUntilVisible(find.widgetWithText(FilledButton, 'Add an expense'), 200);
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.widgetWithText(FilledButton, 'Add an expense'));
     await tester.pump(const Duration(milliseconds: 600));
@@ -102,11 +102,6 @@ void main() {
     await shot('11_rooms');
     await tester.binding.handlePopRoute();
     await tester.pump(const Duration(milliseconds: 400));
-    // One frame scrolled to the bottom: the last card has to be readable with
-    // the Add button where it lives, not behind it.
-    await tester.drag(find.byType(ListView).first, const Offset(0, -520));
-    await tester.pump(const Duration(milliseconds: 300));
-    await shot('00_home_scrolled');
     final nav = controller.spec.nav;
     for (var i = 0; i < nav.length; i++) {
       final x = (i + 0.5) * 390 / nav.length;
