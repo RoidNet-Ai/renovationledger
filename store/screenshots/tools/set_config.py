@@ -97,45 +97,39 @@ PLAY = [
 
 # The iPad set is the Apple list, shot at the tablet window: the app lays itself
 # out at 1032 points, so these are tablet screens, not a phone card enlarged.
-# The iPad set is the same app at the tablet window (2064x2752), screen by
-# screen the dense ones: at tablet size a four-card screen fills the whole
-# frame with four colour blocks, so the list and detail screens carry this set.
-# The iPad set is the same app at the tablet window (2064x2752). Two screens
-# are not in it: the ledger carries the free-entry counter and the settings
-# page carries the free tier, and a store frame may not say either word.
 # The iPad set is the same app at the tablet window (2064x2752), ten screens.
-# The settings page is not in it: it carries the free tier in words, and a
-# store frame may not say that. The ledger is, cropped below its own counter
-# for the same reason.
+# Two screens are not in it: the settings page carries the free tier in words,
+# and the ledger carries the free-entry counter at the top of the list, so its
+# crop starts below the counter and shows the entries only.
 IPAD = [
-    dict(capture="tab_records", off=(1520, 1520), rows=(1230, 1230),
+    dict(capture="tab_records", off=(1410, 1410), rows=(934, 934),
          cap_en="Every quote, payment and change order in one list",
          cap_ar="كل عرض ودفعة وأمر تغيير في قائمة واحدة"),
     dict(capture="tab_library", off=(206, 206), rows=(1845, 1845),
          cap_en="The clauses and the snag list, before the first argument",
          cap_ar="البنود وقائمة الملاحظات قبل أول خلاف"),
-    dict(capture="profile", off=(0, 0), rows=(1850, 1850),
+    dict(capture="profile", off=(0, 0), rows=(1751, 1701),
          cap_en="The job on one page: budget, safety extra and rooms",
          cap_ar="المشروع في صفحة واحدة: الميزانية والاحتياطي والغرف"),
-    dict(capture="tab_tools", off=(0, 0), rows=(1850, 1850),
+    dict(capture="tab_tools", off=(0, 0), rows=(1357, 1357),
          cap_en="Seven calculators for the money questions of a build",
          cap_ar="سبع حاسبات لأسئلة المال في الترميم"),
-    dict(capture="changes", off=(0, 0), rows=(1408, 1408),
+    dict(capture="changes", off=(0, 0), rows=(1405, 1405),
          cap_en="A change moves the total only once you approve it",
          cap_ar="التغيير لا يحرّك الإجمالي قبل اعتمادك"),
-    dict(capture="tool_remaining", off=(0, 0), rows=(714, 714),
+    dict(capture="tool_remaining", off=(0, 0), rows=(760, 760),
          cap_en="What is left of the budget, the moment you ask",
          cap_ar="ما تبقى من الميزانية في اللحظة التي تسأل"),
-    dict(capture="tool_paint", off=(0, 0), rows=(772, 772),
+    dict(capture="tool_paint", off=(0, 0), rows=(810, 810),
          cap_en="Litres of paint for the walls, from the wall area",
          cap_ar="لترات الدهان للجدران من مساحة الجدران"),
-    dict(capture="tool_stage", off=(0, 0), rows=(779, 779),
+    dict(capture="tool_stage", off=(0, 0), rows=(810, 810),
          cap_en="A stage payment as a share of the contract",
          cap_ar="دفعة المرحلة كنسبة من العقد"),
-    dict(capture="record_editor", off=(0, 0), rows=(552, 552),
+    dict(capture="record_editor", off=(0, 0), rows=(600, 600),
          cap_en="One question per page, so a change order takes a minute",
          cap_ar="سؤال واحد في كل صفحة، فيأخذ أمر التغيير دقيقة"),
-    dict(capture="project", off=(0, 0), rows=(552, 552),
+    dict(capture="project", off=(0, 0), rows=(600, 600),
          cap_en="Name the job, set the budget, add the rooms",
          cap_ar="سمِّ المشروع، حدد الميزانية، أضف الغرف"),
 ]
