@@ -63,6 +63,23 @@ SCALE = {"apple": 1158 / 1170.0, "play": 984 / 1170.0, "ipad": 1852 / 2064.0}
 SIZE = {"apple": (1290, 2796), "play": (1080, 1920), "ipad": (2064, 2752)}
 
 
+def _paper_pad(im, y, limit):
+    """How many of the next `limit` rows are empty paper, from row y down."""
+    import collections
+    px = im.convert("RGB").load()
+    w, h = im.size
+    band = [px[x, y - 1] for x in range(0, w, 9)]
+    bg = collections.Counter(band).most_common(1)[0][0]
+    n = 0
+    while n < limit and y + n < h:
+        row = y + n
+        same = all(abs(px[x, row][i] - bg[i]) <= 10 for x in range(0, w, 6) for i in range(3))
+        if not same:
+            break
+        n += 1
+    return n
+
+
 def capture_path(name, lang, profile="apple"):
     """Where the store captures live: the app's own captures dir, per pass.
 
@@ -92,9 +109,10 @@ def frame(d, lang, out, profile="apple"):
     from PIL import Image
     im = Image.open(src)
     # A crop that ends on the row the last glyph ends on reads as a sliced
-    # line, so the card keeps the band of paper under it: the crop is taken to
-    # the end of the gap, not to the last pixel of ink.
-    rows = min(rows + 16, im.height - off)
+    # line, so the card keeps a few rows of the band under it. The pad is only
+    # ever taken from rows that are empty paper: a fixed pad walked into the
+    # next card and put a sliver of it at the frame's bottom edge.
+    rows = min(rows + _paper_pad(im, off + rows, 16), im.height - off)
     if rows <= 0:
         raise SystemExit("empty crop: %s rows=%d off=%d" % (src, rows, off))
     cropped = os.path.join(tempfile.gettempdir(),
@@ -111,7 +129,12 @@ def frame(d, lang, out, profile="apple"):
     # it ended halfway down and left a band of empty gradient under it, which
     # reads as a broken frame rather than a card.
     phone_top = "auto"
-    if card_h < 0.55 * H:
+    if d.get("top"):
+        # A frame whose screen is taller than the canvas can hold at the
+        # default top takes an explicit top: the card hangs from there and the
+        # crop keeps the whole screen instead of being cut to fit.
+        phone_top = d["top"][idx]
+    elif card_h < 0.55 * H:
         phone_top = H - card_h - int(H * 0.065)
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile,

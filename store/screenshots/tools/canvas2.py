@@ -11,7 +11,7 @@ PROFILES = {
     "apple": dict(W=1290, H=2796, brand_top=104, brand_size=34, dot=64, icon=34, inset=96,
                   head_top=250, steps=(104, 92, 84, 76), sub=44, sub_small=40, sub_w=1000,
                   sub_gap=84, head_gap=110, phone_inset=66, phone_w=1158,
-                  phone_scale=2.9242, dot_radius=20, screen_min=700, floor=1700, radius=66, cap_lo=660, cap_hi=1120,
+                  phone_scale=2.9242, dot_radius=20, screen_min=700, floor=1700, radius=66, cap_lo=520, cap_hi=1120,
                   bottom=2650),
     # iPad 13in: the same canvas rules at 2064x2752, the size App Store Connect
     # takes for a 13-inch iPad. Every number is the Apple set's own multiplied
