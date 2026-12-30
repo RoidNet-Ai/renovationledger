@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3A5A6E"/>
+      <stop offset="0.62" stop-color="#2F4858"/>
+      <stop offset="1" stop-color="#1E2F3A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- one house, roof and walls as a single paper shape -->
+  <path d="M512 172 L878 452 L878 500 L796 500 L796 806 Q796 836 766 836 L258 836 Q228 836 228 806 L228 500 L146 500 L146 452 Z" fill="#F5F3EF"/>
+  <!-- the ledger: three ruled lines on the page -->
+  <g stroke="#2F4858" stroke-width="36" stroke-linecap="round">
+    <line x1="330" y1="536" x2="560" y2="536"/>
+    <line x1="330" y1="648" x2="694" y2="648"/>
+    <line x1="330" y1="760" x2="512" y2="760"/>
+  </g>
+  <!-- the renovation tool: a paint roller across the page, in the app's accent -->
+  <g transform="rotate(-34 640 700)">
+    <rect x="560" y="672" width="196" height="56" rx="28" fill="#C97B2E"/>
+    <rect x="752" y="686" width="34" height="28" rx="10" fill="#C97B2E"/>
+    <rect x="770" y="650" width="38" height="100" rx="16" fill="#E3A25C"/>
+  </g>
+</svg>

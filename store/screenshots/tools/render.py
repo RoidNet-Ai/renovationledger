@@ -91,7 +91,10 @@ def frame(d, lang, out, profile="apple"):
     off, rows = d["off"][idx], d["rows"][idx]
     from PIL import Image
     im = Image.open(src)
-    rows = min(rows, im.height - off)
+    # A crop that ends on the row the last glyph ends on reads as a sliced
+    # line, so the card keeps the band of paper under it: the crop is taken to
+    # the end of the gap, not to the last pixel of ink.
+    rows = min(rows + 16, im.height - off)
     if rows <= 0:
         raise SystemExit("empty crop: %s rows=%d off=%d" % (src, rows, off))
     cropped = os.path.join(tempfile.gettempdir(),
@@ -101,9 +104,18 @@ def frame(d, lang, out, profile="apple"):
              "style='display:block;width:396px'></div>" % cropped)
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = d["cap_en"] if lang == "en" else d["cap_ar"]
+    card_h = int(rows * SCALE[profile])
+    H = SIZE[profile][1]
+    # A short card (a calculator, a one-question wizard) is anchored to the
+    # bottom of the canvas instead of hanging from a fixed top: at a fixed top
+    # it ended halfway down and left a band of empty gradient under it, which
+    # reads as a broken frame rather than a card.
+    phone_top = "auto"
+    if card_h < 0.55 * H:
+        phone_top = H - card_h - int(H * 0.065)
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile,
-                               phone_h=int(rows * SCALE[profile]),
+                               phone_top=phone_top, phone_h=card_h,
                                center=cfg.APP.get("headline_center", False))
     return shot(html, out, SIZE[profile])
 
