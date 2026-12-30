@@ -62,10 +62,15 @@ def main() -> int:
             if not page:
                 return out
 
+    def app_name(a):
+        return (a.get("displayName") or
+                (a.get("manualAppInfo") or {}).get("displayName") or
+                (a.get("linkedAppInfo") or {}).get("displayName") or "")
+    def app_store_id(a):
+        return ((a.get("linkedAppInfo") or {}).get("appStoreId") or "")
     apps = [a for a in listall("apps", "apps")
-            if (a.get("displayName") or
-                (a.get("manualAppInfo") or {}).get("displayName") or "")
-            == EXACT_NAME]
+            if app_name(a) == EXACT_NAME
+            or app_store_id(a) == "com.roidnet." + EXACT_NAME]
     units = listall("adUnits", "adUnits")
     byapp = collections.defaultdict(list)
     for unit in units:
