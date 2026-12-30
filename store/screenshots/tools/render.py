@@ -59,58 +59,115 @@ def pal():
     return Pal(p["primary"], p["paper"], p["accent"], ink=p["ink"])
 
 
-def capture_path(name, lang, profile="apple"):
-    """Where the store captures live: the app's own captures dir, never test/goldens.
+SCALE = {"apple": 1158 / 1170.0, "play": 984 / 1170.0, "ipad": 1852 / 2064.0}
+SIZE = {"apple": (1290, 2796), "play": (1080, 1920), "ipad": (2064, 2752)}
 
-    Play is a second pass at a different size, so it has its own dir: the same
-    screens and the same seeds, shot at 1080x1920 instead of 1170x2900.
+
+def capture_path(name, lang, profile="apple"):
+    """Where the store captures live: the app's own captures dir, per pass.
+
+    Three passes, three sizes: Apple phone 1170x2900, Play 1170x1640, iPad
+    2064x2752. A frame is only ever built from the pass its own store shot.
     """
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
     if profile == "play":
         d = cfg.APP.get("captures_dir_play") or d
+    if profile == "ipad":
+        d = cfg.APP.get("captures_dir_ipad") or d
     return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
 
 
-def frame(shot_cfg, lang, out, profile="apple"):
-    capture, offset, cap_en, cap_ar = shot_cfg[:4]
-    phone_h = shot_cfg[4] if len(shot_cfg) > 4 else None
-    if isinstance(phone_h, (tuple, list)):
-        phone_h = phone_h[0] if lang == "en" else phone_h[1]
-    # A per-frame bottom, for the one screen whose language cannot reach the
-    # set's shared bottom line without cutting a card. The set still ends on one
-    # line wherever that is possible; where it is not, the frame ends in paper.
-    bottom = shot_cfg[5] if len(shot_cfg) > 5 else None
-    if isinstance(bottom, (tuple, list)):
-        bottom = bottom[0] if lang == "en" else bottom[1]
-    if bottom is None:
-        bottom = cfg.APP.get("phone_bottom")
-    if isinstance(offset, (tuple, list)):
-        offset = offset[0] if lang == "en" else offset[1]
-    src = capture_path(capture, lang, profile)
+def frame(d, lang, out, profile="apple"):
+    """One frame: the capture cropped to the rows the card shows, then composed.
+
+    `off` and `rows` are in the capture's own pixels and per language, because
+    the same sentence wraps differently in the two languages: the card has to
+    start above its first card and end in a band with no card pixel and no ink.
+    """
+    idx = 0 if lang == "en" else 1
+    src = capture_path(d["capture"], lang, profile)
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
-    # offset is a row in the capture itself, cropped with PIL before the card is
-    # built. Cropping in css px with a negative margin put the cut at a position
-    # that depended on the card's scale, so the same number landed inside the
-    # app's heading in one language and in the gap above it in the other.
-    shift = ""
-    if offset:
-        from PIL import Image
-        cropped = os.path.join(tempfile.gettempdir(),
-                               "crop_%s_%s_%d.png" % (capture, lang, offset))
-        im = Image.open(src)
-        im.crop((0, offset, im.width, im.height)).save(cropped)
-        src = cropped
-    inner = ("<div style='%sline-height:0'><img src='file://%s' "
-             "style='display:block;width:396px'></div>" % (shift, src))
+    off, rows = d["off"][idx], d["rows"][idx]
+    from PIL import Image
+    im = Image.open(src)
+    rows = min(rows, im.height - off)
+    if rows <= 0:
+        raise SystemExit("empty crop: %s rows=%d off=%d" % (src, rows, off))
+    cropped = os.path.join(tempfile.gettempdir(),
+                           "crop_%s_%s_%s_%d_%d.png" % (profile, d["capture"], lang, off, rows))
+    im.crop((0, off, im.width, off + rows)).save(cropped)
+    inner = ("<div style='line-height:0'><img src='file://%s' "
+             "style='display:block;width:396px'></div>" % cropped)
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
-    caption = cap_en if lang == "en" else cap_ar
+    caption = d["cap_en"] if lang == "en" else d["cap_ar"]
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile,
-                               phone_h=phone_h,
-                               phone_bottom=bottom)
-    size = (1080, 1920) if profile == "play" else (1290, 2796)
-    return shot(html, out, size)
+                               phone_h=int(rows * SCALE[profile]),
+                               center=cfg.APP.get("headline_center", False))
+    return shot(html, out, SIZE[profile])
+
+
+def wide(lang, out_path, size, claim, capture, card_w, card_top):
+    """A wide creative: the app's name and one claim on the canvas, one card.
+
+    Used for the App Store header (3840x1646) and the search asset
+    (3840x2560). Same palette, same fonts and same card as the frames, so the
+    three read as one set. Built by token substitution, not %-formatting: the
+    CSS is full of percent signs and a single miscount there is a crash.
+    """
+    src = capture_path(capture, lang, "apple")
+    p = pal()
+    rtl = lang == "ar"
+    fam = "'Almarai', sans-serif" if rtl else "'Noto Sans', 'Almarai', sans-serif"
+    name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
+    W, H = size
+    k = W / 3840.0
+    tpl = """<!doctype html><html lang="__LANG__" dir="__DIR__"><head><meta charset="utf-8"><style>__FONTS__
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:__W__px;height:__H__px;overflow:hidden;font-family:__FAM__}
+.g{position:relative;width:__W__px;height:__H__px;overflow:hidden;
+  background:linear-gradient(160deg,__PRIMARY__ 0%,__DEEP__ 64%,__DEEPEST__ 100%);color:#fff}
+.glow{position:absolute;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 70%)}
+.txt{position:absolute;inset-inline-start:__TXTL__px;top:0;bottom:0;width:__TXTW__px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.kicker{display:flex;align-items:center;gap:__KG__px;margin-bottom:__KM__px}
+.icon{width:__IC__px;height:__IC__px;border-radius:__IR__px;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.name{font-size:__NS__px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:rgba(255,255,255,.92)}
+h1{font-size:__HS__px;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.dev{position:absolute;inset-inline-end:__DE__px;top:__DT__px;width:__CW__px;border-radius:__DR__px;
+  overflow:hidden;background:__PAPER__;box-shadow:0 __SY__px __SB__px rgba(0,0,0,.38)}
+.dev img{display:block;width:__CW__px}
+</style></head><body><div class="g">
+<div class="glow" style="width:__GW__px;height:__GH__px;top:-__GT__px;inset-inline-end:-__GE__px"></div>
+<div class="txt"><div class="kicker"><div class="icon">__ICON__</div>
+<span class="name">__NAME__</span></div><h1>__CLAIM__</h1></div>
+<div class="dev"><img src="file://__SRC__"></div>
+</div></body></html>"""
+    subs = {
+        "__LANG__": lang, "__DIR__": "rtl" if rtl else "ltr", "__FONTS__": fonts_css(rtl),
+        "__W__": str(W), "__H__": str(H), "__FAM__": fam,
+        "__PRIMARY__": p.primary, "__DEEP__": p.deep, "__DEEPEST__": darken(p.deep, 0.22),
+        "__TXTL__": str(int(150 * k)), "__TXTW__": str(int(1980 * k)),
+        "__KG__": str(int(30 * k)), "__KM__": str(int(26 * k)),
+        "__IC__": str(int(96 * k)), "__IR__": str(int(30 * k)),
+        "__NS__": str(int(34 * k)), "__HS__": str(int(150 * k)),
+        "__DE__": str(int(120 * k)), "__DT__": str(int(card_top * k)),
+        "__CW__": str(int(card_w * k)), "__DR__": str(int(44 * k)), "__PAPER__": p.paper,
+        "__SY__": str(int(44 * k)), "__SB__": str(int(110 * k)),
+        "__GW__": str(int(900 * k)), "__GH__": str(int(900 * k)),
+        "__GT__": str(int(300 * k)), "__GE__": str(int(260 * k)),
+        "__ICON__": icon(MOTIFS.get(cfg.APP["motif"], "list"), int(52 * k), "#fff"),
+        "__NAME__": name, "__CLAIM__": claim, "__SRC__": src,
+    }
+    html = tpl
+    for key, val in subs.items():
+        html = html.replace(key, val)
+    shot(html, out_path, size)
+    return 1
 
 
 def graphics(lang, out_dir):
@@ -168,7 +225,8 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
+    ap.add_argument("--profile", default="both",
+                    choices=["apple", "play", "ipad", "both", "all"])
     ap.add_argument("--skip-graphics", action="store_true")
     args = ap.parse_args()
     global ROOT
@@ -180,16 +238,27 @@ def main():
     langs = [x for x in args.langs.split(",") if x]
     made = 0
     for lang in langs:
-        if args.profile in ("apple", "both"):
+        if args.profile in ("apple", "both", "all"):
             for i, s in enumerate(cfg.APPLE, start=1):
                 frame(s, lang, os.path.join(args.out, "app-store", lang, "%02d.png" % i))
                 made += 1
-        if args.profile in ("play", "both"):
+            made += wide(lang, os.path.join(args.out, "app-store-header", lang, "header.png"),
+                         (3840, 1646), cfg.HEADER["claim_en"] if lang == "en" else cfg.HEADER["claim_ar"],
+                         cfg.HEADER["capture"], 620, 210)
+            made += wide(lang, os.path.join(args.out, "app-store-search", lang, "search.png"),
+                         (3840, 2560), cfg.SEARCH["claim_en"] if lang == "en" else cfg.SEARCH["claim_ar"],
+                         cfg.SEARCH["capture"], 1000, 420)
+        if args.profile in ("ipad", "all"):
+            for i, s in enumerate(cfg.IPAD, start=1):
+                frame(s, lang, os.path.join(args.out, "app-store-ipad", lang, "%02d.png" % i),
+                      profile="ipad")
+                made += 1
+        if args.profile in ("play", "both", "all"):
             for i, s in enumerate(cfg.PLAY, start=1):
                 frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % i),
                       profile="play")
                 made += 1
-        if not args.skip_graphics and args.profile in ("apple", "play", "both"):
+        if not args.skip_graphics and args.profile in ("apple", "play", "both", "all"):
             made += graphics(lang, os.path.join(args.out, "graphics"))
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
 

@@ -13,6 +13,14 @@ PROFILES = {
                   sub_gap=84, head_gap=110, phone_inset=66, phone_w=1158,
                   phone_scale=2.9242, dot_radius=20, screen_min=700, floor=1700, radius=66, cap_lo=660, cap_hi=1120,
                   bottom=2650),
+    # iPad 13in: the same canvas rules at 2064x2752, the size App Store Connect
+    # takes for a 13-inch iPad. Every number is the Apple set's own multiplied
+    # by k = 2064/1290 = 1.6, so the two sets are one design at two sizes.
+    "ipad": dict(W=2064, H=2752, brand_top=166, brand_size=54, dot=102, icon=54, inset=154,
+                 head_top=400, steps=(166, 147, 134, 122), sub=70, sub_small=64, sub_w=1600,
+                 sub_gap=134, head_gap=176, phone_inset=106, phone_w=1852,
+                 phone_scale=1852/396.0, dot_radius=32, screen_min=1120, floor=2600, radius=106,
+                 cap_lo=1056, cap_hi=1792, bottom=2560),
     "play": dict(W=1080, H=1920, brand_top=74, brand_size=26, dot=48, icon=26, inset=70,
                  head_top=170, steps=(84, 74, 68, 62), sub=33, sub_small=29, sub_w=817,
                  sub_gap=56, head_gap=77, phone_inset=48, phone_w=984,
@@ -23,7 +31,7 @@ PROFILES = {
 
 def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
                 phone_top="auto", phone_scale=None, headline_size=None, profile="apple",
-                phone_h=None, phone_bottom=None):
+                phone_h=None, phone_bottom=None, center=False):
     pr = PROFILES[profile]
     W, H = pr["W"], pr["H"]
     if phone_scale is None:
@@ -102,6 +110,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
   font-size:{pr['brand_size']}px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}}
 .brand .dot{{width:{pr['dot']}px;height:{pr['dot']}px;border-radius:{pr['dot_radius']}px;
   display:flex;align-items:center;justify-content:center;flex:0 0 auto}}
+.canvas.center .headline,.canvas.center .sub{{text-align:center}}
 .headline{{position:absolute;top:{pr['head_top']}px;inset-inline-start:{pr['inset']}px;
   inset-inline-end:{pr['inset']}px;font-weight:800;line-height:1.09;letter-spacing:-0.01em}}
 .sub{{position:absolute;inset-inline-start:{pr['inset']}px;inset-inline-end:{pr['inset']}px;
@@ -111,7 +120,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
   box-shadow:0 50px 130px rgba(0,0,0,.34)}}
 .scaler{{position:absolute;top:0;left:0;width:396px;transform-origin:top left;transform:scale({phone_scale})}}
 .screen{{width:396px;min-height:{pr['screen_min']}px;position:relative}}
-</style></head><body data-card-scale="{phone_scale}" data-card-floor="{pr['floor']}" data-card-cap="{cap}"><div class="canvas">
+</style></head><body data-card-scale="{phone_scale}" data-card-floor="{pr['floor']}" data-card-cap="{cap}"><div class="canvas{' center' if center else ''}">
 <div class="glow" style="width:{int(1200*k)}px;height:{int(1200*k)}px;top:-{int(520*k)}px;inset-inline-end:-{int(380*k)}px"></div>
 <div class="glow" style="width:{int(900*k)}px;height:{int(900*k)}px;top:{int(120*k)}px;inset-inline-start:-{int(420*k)}px;opacity:.55"></div>
 <div class="brand" style="color:rgba(255,255,255,.94)">

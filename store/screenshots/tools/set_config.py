@@ -1,13 +1,18 @@
 # -*- coding: utf-8 -*-
 """The Renovation Budget Ledger store set, frame by frame.
 
-Every frame is a real capture from store/captures, written by the app's own
-widget test (test/store_shots_test.dart). Nothing here draws an app screen: if a
-capture is missing the frame cannot be built.
+Every frame is a real capture of the app's own widget tree, written by
+`test/store_shots_test.dart`. Nothing here draws an app screen: if a capture is
+missing the frame cannot be built.
 
-`offset` moves the capture up inside the card, in capture pixels (the captures
-are 1170 wide, three device pixels to the logical point). Each number below was
-measured on this app's own captures, never copied from another app's set.
+A frame names the capture, the row of that capture the card starts on (`off`),
+how many capture rows the card shows (`rows`), and the headline in both
+languages. Rows are in the capture's own pixels, one number per language,
+because the same sentence wraps differently in Arabic and English and the card
+has to end in a band with no card pixel and no ink.
+
+The captures were shot at the head of this set's build (1.1.0+2), in three
+passes: Apple phone 1170x2900, Play 1170x1640, iPad 2064x2752.
 """
 
 APP = {
@@ -16,73 +21,126 @@ APP = {
     "palette": dict(primary="#2F4858", paper="#F5F3EF", accent="#C97B2E", ink="#1A1A18"),
     "motif": "wallet",
     "captures_dir": "store/captures",
-    # Play is its own capture pass: the same screens and seeds shot at 1170x1640,
-    # which renders to 1379px of card inside the 1405px the Play page has under
-    # the card top. A whole screen fits, so no Play frame needs a crop.
     "captures_dir_play": "store/captures_play",
-    "captures_commit": "a3a1e1fa41ce1a33e2b2f98cbd63e4fe1ff8a485",
-    "phone_bottom": True,
+    "captures_dir_ipad": "store/captures_ipad",
+    "captures_commit": "c0c1efa",
+    "headline_center": True,
 }
 
-# capture, offset (en, ar), caption en, caption ar
+# The Apple set: ten frames per language, iPhone 6.7in (1290x2796) and the same
+# ten at iPad 13in (2064x2752). The change order comes first because it is the
+# one thing this app does that a spreadsheet does not.
 APPLE = [
-    # 420 lands in the blank band above the stage card, so the app's own name
-    # and kicker are not printed twice on one frame. Bottoms measured at
-    # b53a1b6: each ends in a gap, in this app's own rows.
-    ("tab_signature", (420, 420),
-     "The whole job on one line: three months of payments in order",
-     "المشروع كله على خط واحد: ثلاثة أشهر من الدفعات بالترتيب",
-     None, (2590, 2698)),
-    # The change order, which moves the total only once it is approved.
-    # en starts at 500, not 420: at 420 the app's own scroll had already clipped
-    # the card's intro paragraph, and one orphan line ("pending ones do not.")
-    # sat at the card's top edge reading as a cut sentence. Rows 473-521 are a
-    # blank band between that paragraph and the figures, so the crop starts
-    # there. The bottom keeps the same capture row it had (2177), which is the
-    # gap the set was measured to end in: 660 + (2177 - 500) * 0.98974 = 2320.
-    ("changes", (500, 420),
-     "A change moves the total only once you approve it",
-     "التغيير لا يحرّك الإجمالي قبل اعتمادك",
-     None, (2320, 2331)),
-    # The clauses and the snag list, before the last payment.
-    ("tab_library", (400, 400),
-     "The clauses and the snag list, before the last payment",
-     "البنود وقائمة الملاحظات قبل الدفعة الأخيرة",
-     None, (2532, 2327)),
+    dict(capture="changes", off=(0, 0), rows=(2086, 2005),
+         cap_en="A change moves the total only once you approve it",
+         cap_ar="التغيير لا يحرّك الإجمالي قبل اعتمادك"),
+    dict(capture="tab_signature", off=(560, 560), rows=(1914, 1914),
+         cap_en="Paid, committed and still owed, on one line",
+         cap_ar="المدفوع والملتزم والمتبقي على خط واحد"),
+    dict(capture="tab_records", off=(400, 400), rows=(1474, 1399),
+         cap_en="Every quote, payment and change order in one list",
+         cap_ar="كل عرض ودفعة وأمر تغيير في قائمة واحدة"),
+    dict(capture="tab_library", off=(257, 110), rows=(2010, 2010),
+         cap_en="The clauses and the snag list, before the first argument",
+         cap_ar="البنود وقائمة الملاحظات قبل أول خلاف"),
+    dict(capture="profile", off=(0, 0), rows=(2180, 2180),
+         cap_en="The job on one page: budget, safety extra and rooms",
+         cap_ar="المشروع في صفحة واحدة: الميزانية والاحتياطي والغرف"),
+    dict(capture="tab_tools", off=(0, 0), rows=(2180, 2180),
+         cap_en="Seven calculators for the money questions of a build",
+         cap_ar="سبع حاسبات لأسئلة المال في الترميم"),
+    dict(capture="tool_remaining", off=(0, 0), rows=(944, 863),
+         cap_en="What is left of the budget, the moment you ask",
+         cap_ar="ما تبقى من الميزانية في اللحظة التي تسأل"),
+    dict(capture="tool_paint", off=(0, 0), rows=(1207, 1196),
+         cap_en="Litres of paint for the walls, from the wall area",
+         cap_ar="لترات الدهان للجدران من مساحة الجدران"),
+    dict(capture="tool_stage", off=(0, 0), rows=(1207, 1207),
+         cap_en="A stage payment as a share of the contract",
+         cap_ar="دفعة المرحلة كنسبة من العقد"),
+    dict(capture="record_editor", off=(0, 0), rows=(828, 828),
+         cap_en="One question per page, so a change order takes a minute",
+         cap_ar="سؤال واحد في كل صفحة، فيأخذ أمر التغيير دقيقة"),
 ]
 
-# Play frames come from their own capture pass at 1170x1640, not from the Apple
-# captures: the same screens and seeds at a viewport that fits the Play page, so
-# the card is 1379px at most and the page edge never decides a cut. Each frame
-# starts at row 0, the app's own top bar, and ends in a band with no card: the
-# numbers are (rows kept) x 0.84103, in canvas pixels.
+# Play is its own capture pass at 1170x1640: the same screens and seeds at a
+# viewport that fits the Play page, so no Play frame needs a crop.
 PLAY = [
-    # en keeps rows 0-1344 (card 1130px), ar 0-1275 (1072px).
-    ("changes", (0, 0),
-     "A change moves the total only once you approve it",
-     "التغيير لا يحرّك الإجمالي قبل اعتمادك",
-     None, (1670, 1612)),
-    # tab_records is not in this set. Its list card runs from 1049 to 1183 and
-    # clips its own last row ("Second fix and sockets") mid-glyph at the card's
-    # bottom edge, the same way renewalguard's records card does: any frame of it
-    # ships a sliced word, whichever band the crop ends in.
-    # en keeps rows 0-1317 (1108px), ar 0-1179 (991px).
-    ("tab_library", (0, 0),
-     "The clauses and the snag list, before the last payment",
-     "البنود وقائمة الملاحظات قبل الدفعة الأخيرة",
-     None, (1648, 1531)),
+    dict(capture="changes", off=(0, 0), rows=(1640, 1640),
+         cap_en="A change moves the total only once you approve it",
+         cap_ar="التغيير لا يحرّك الإجمالي قبل اعتمادك"),
+    dict(capture="tab_signature", off=(0, 0), rows=(1640, 1640),
+         cap_en="Paid, committed and still owed, on one line",
+         cap_ar="المدفوع والملتزم والمتبقي على خط واحد"),
+    dict(capture="tab_records", off=(0, 0), rows=(1640, 1640),
+         cap_en="Every quote, payment and change order in one list",
+         cap_ar="كل عرض ودفعة وأمر تغيير في قائمة واحدة"),
+    dict(capture="tab_library", off=(0, 0), rows=(1640, 1640),
+         cap_en="The clauses and the snag list, before the first argument",
+         cap_ar="البنود وقائمة الملاحظات قبل أول خلاف"),
+    dict(capture="profile", off=(0, 0), rows=(1640, 1640),
+         cap_en="The job on one page: budget, safety extra and rooms",
+         cap_ar="المشروع في صفحة واحدة: الميزانية والاحتياطي والغرف"),
+    dict(capture="tab_tools", off=(0, 0), rows=(1640, 1640),
+         cap_en="Seven calculators for the money questions of a build",
+         cap_ar="سبع حاسبات لأسئلة المال في الترميم"),
+    dict(capture="tool_remaining", off=(0, 0), rows=(944, 863),
+         cap_en="What is left of the budget, the moment you ask",
+         cap_ar="ما تبقى من الميزانية في اللحظة التي تسأل"),
+    dict(capture="tool_paint", off=(0, 0), rows=(1207, 1196),
+         cap_en="Litres of paint for the walls, from the wall area",
+         cap_ar="لترات الدهان للجدران من مساحة الجدران"),
 ]
 
-SEARCH = {
-    "capture": "tab_signature",
-    "claim_en": "Paid, owed and pending",
-    "claim_ar": "المدفوع والمتبقي والمعلّق",
-    "phone_top": 1080,
-    "headline_size": 124,
-}
+# The iPad set is the Apple list, shot at the tablet window: the app lays itself
+# out at 1032 points, so these are tablet screens, not a phone card enlarged.
+IPAD = [
+    dict(capture="changes", off=(460, 460), rows=(1883, 1883),
+         cap_en="A change moves the total only once you approve it",
+         cap_ar="التغيير لا يحرّك الإجمالي قبل اعتمادك"),
+    dict(capture="tab_signature", off=(318, 318), rows=(1854, 1854),
+         cap_en="Paid, committed and still owed, on one line",
+         cap_ar="المدفوع والملتزم والمتبقي على خط واحد"),
+    dict(capture="tab_records", off=(300, 300), rows=(1850, 1850),
+         cap_en="Every quote, payment and change order in one list",
+         cap_ar="كل عرض ودفعة وأمر تغيير في قائمة واحدة"),
+    dict(capture="tab_library", off=(0, 0), rows=(1707, 1707),
+         cap_en="The clauses and the snag list, before the first argument",
+         cap_ar="البنود وقائمة الملاحظات قبل أول خلاف"),
+    dict(capture="profile", off=(0, 0), rows=(1850, 1850),
+         cap_en="The job on one page: budget, safety extra and rooms",
+         cap_ar="المشروع في صفحة واحدة: الميزانية والاحتياطي والغرف"),
+    dict(capture="tab_tools", off=(0, 0), rows=(1850, 1850),
+         cap_en="Seven calculators for the money questions of a build",
+         cap_ar="سبع حاسبات لأسئلة المال في الترميم"),
+    dict(capture="tool_remaining", off=(0, 0), rows=(714, 714),
+         cap_en="What is left of the budget, the moment you ask",
+         cap_ar="ما تبقى من الميزانية في اللحظة التي تسأل"),
+    dict(capture="tool_paint", off=(0, 0), rows=(772, 772),
+         cap_en="Litres of paint for the walls, from the wall area",
+         cap_ar="لترات الدهان للجدران من مساحة الجدران"),
+    dict(capture="tool_stage", off=(0, 0), rows=(779, 779),
+         cap_en="A stage payment as a share of the contract",
+         cap_ar="دفعة المرحلة كنسبة من العقد"),
+    dict(capture="record_editor", off=(0, 0), rows=(552, 552),
+         cap_en="One question per page, so a change order takes a minute",
+         cap_ar="سؤال واحد في كل صفحة، فيأخذ أمر التغيير دقيقة"),
+]
 
 FEATURE = {
-    "capture": "tab_signature",
+    "capture": "changes",
     "promise_en": "Every quote, stage payment and change order on one line, with the balance always visible.",
     "promise_ar": "كل عرض سعر ودفعة مرحلة وأمر تغيير على خط واحد، والرصيد ظاهر دائماً.",
+}
+
+HEADER = {
+    "capture": "changes",
+    "claim_en": "The money side of a renovation",
+    "claim_ar": "الجانب المالي من الترميم",
+}
+
+SEARCH = {
+    "capture": "changes",
+    "claim_en": "Paid, owed and pending",
+    "claim_ar": "المدفوع والمتبقي والمعلّق",
 }
