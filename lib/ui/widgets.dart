@@ -439,7 +439,7 @@ class ColorBlock extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             label,
-            maxLines: 2,
+            maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style:
                 theme.textTheme.bodySmall?.copyWith(color: Colors.white),
@@ -471,8 +471,8 @@ class EditDeleteButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context).strings;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         TextButton.icon(
           onPressed: onEdit,
