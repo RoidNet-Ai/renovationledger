@@ -10,9 +10,9 @@
     {
      "id": "a1",
      "titleEn": "Set a budget with a contingency line",
-     "titleAr": "حدد ميزانية ببند احتياطي",
+     "titleAr": "حدد ميزانية ببند مبلغ الطوارئ",
      "bodyEn": "Every renovation finds something behind a wall. A contingency of ten to twenty percent is not pessimism; it is the difference between finishing and stopping halfway.",
-     "bodyAr": "كل ترميم يكتشف شيئاً خلف جدار. احتياطي بين عشرة وعشرين بالمئة ليس تشاؤماً، بل الفرق بين الإنجاز والتوقف في المنتصف.",
+     "bodyAr": "كل ترميم يكتشف شيئاً خلف جدار. مبلغ الطوارئ بين عشرة وعشرين بالمئة ليس تشاؤماً، بل الفرق بين الإنجاز والتوقف في المنتصف.",
      "tasks": [
       {
        "id": "a1t1",
@@ -22,7 +22,7 @@
       {
        "id": "a1t2",
        "en": "Set the contingency aside",
-       "ar": "افصل مبلغ الاحتياطي"
+       "ar": "افصل مبلغ المبلغ الطوارئ"
       }
      ]
     },
@@ -86,14 +86,14 @@
     {
      "id": "b9",
      "titleEn": "A contingency is not padding",
-     "titleAr": "الاحتياطي ليس هامشاً",
+     "titleAr": "المبلغ الطوارئ ليس هامشاً",
      "bodyEn": "Ten percent of the total, decided before you start, spent only on what you could not see: what is behind the wall, what the survey missed. A contingency spent on a nicer worktop was never a contingency.",
-     "bodyAr": "عشرة بالمئة من الإجمالي، تُحدد قبل البدء، ولا تُصرف إلا على ما لم يكن ممكناً رؤيته: ما خلف الجدار، وما فوّته المسح. احتياطي صُرف على سطح عمل أجمل لم يكن احتياطياً قط.",
+     "bodyAr": "عشرة بالمئة من الإجمالي، تُحدد قبل البدء، ولا تُصرف إلا على ما لم يكن ممكناً رؤيته: ما خلف الجدار، وما فوّته المسح. مبلغ الطوارئ صُرف على سطح عمل أجمل لم يكن مبلغ الطوارئاً قط.",
      "tasks": [
       {
        "id": "b9t1",
        "en": "Set the contingency at ten percent",
-       "ar": "اضبط الاحتياطي على عشرة بالمئة"
+       "ar": "اضبط المبلغ الطوارئ على عشرة بالمئة"
       },
       {
        "id": "b9t2",
@@ -207,7 +207,7 @@
       {
        "id": "b5t2",
        "en": "Photograph it into the entry",
-       "ar": "صوّرها في القيد"
+       "ar": "صوّرها في المصروف"
       }
      ]
     },
@@ -244,7 +244,7 @@
      "titleEn": "Record every payment the same day",
      "titleAr": "سجّل كل دفعة في يومها",
      "bodyEn": "Amount, stage, contractor and the invoice photo. Cash paid without a record is money you cannot prove you spent.",
-     "bodyAr": "المبلغ والمرحلة والمقاول وصورة الفاتورة. النقد المدفوع بلا سجل مال لا تستطيع إثبات إنفاقه.",
+     "bodyAr": "المبلغ والشغل والمقاول وصورة الفاتورة. النقد المدفوع بلا سجل مال لا تستطيع إثبات إنفاقه.",
      "tasks": [
       {
        "id": "c1t1",
@@ -266,14 +266,14 @@
     {
      "id": "c2",
      "titleEn": "Inspect before you pay the stage",
-     "titleAr": "افحص قبل دفع المرحلة",
+     "titleAr": "افحص قبل دفع الشغل",
      "bodyEn": "Walk the work with the contractor, agree what is finished and what is not, and only then release the payment. Disagreements are cheap before the money moves.",
      "bodyAr": "امشِ العمل مع المقاول، واتفق معه على ما انتهى وما لم ينته، ثم أفرج عن الدفعة. الخلاف رخيص قبل تحرك المال.",
      "tasks": [
       {
        "id": "c2t1",
        "en": "Walk the stage",
-       "ar": "افحص المرحلة"
+       "ar": "افحص الشغل"
       },
       {
        "id": "c2t2",
@@ -292,7 +292,7 @@
       {
        "id": "c3t1",
        "en": "Mark each entry by type",
-       "ar": "علّم كل قيد بنوعه"
+       "ar": "علّم كل مصروف بنوعه"
       }
      ]
     },
@@ -351,14 +351,14 @@
     {
      "id": "p10",
      "titleEn": "Never pay a stage you have not walked",
-     "titleAr": "لا تدفع مرحلة لم تزرها",
+     "titleAr": "لا تدفع جزء من الشغل لم تزرها",
      "bodyEn": "A stage is paid when it is finished, not when it starts and not when the invoice arrives. Walk the room, photograph what is done, then pay that day. Paying early buys goodwill and spends the only lever you had.",
-     "bodyAr": "تُدفع المرحلة عند انتهائها، لا عند بدئها ولا عند وصول الفاتورة. امشِ في الغرفة، وصوّر ما أُنجز، ثم ادفع في اليوم نفسه. الدفع المبكر يشتري حسن النية ويصرف الرافعة الوحيدة التي كانت بيدك.",
+     "bodyAr": "تُدفع الشغل عند انتهائها، لا عند بدئها ولا عند وصول الفاتورة. امشِ في الغرفة، وصوّر ما أُنجز، ثم ادفع في اليوم نفسه. الدفع المبكر يشتري حسن النية ويصرف الرافعة الوحيدة التي كانت بيدك.",
      "tasks": [
       {
        "id": "p10t1",
        "en": "Walk the stage before paying",
-       "ar": "امشِ المرحلة قبل الدفع"
+       "ar": "امشِ الشغل قبل الدفع"
       },
       {
        "id": "p10t2",
@@ -372,7 +372,7 @@
   {
    "id": "changes",
    "titleEn": "Change orders",
-   "titleAr": "أوامر التغيير",
+   "titleAr": "الشغل الإضافي",
    "subtitleEn": "Every small change has a price and a date.",
    "subtitleAr": "كل تغيير صغير له سعر وتاريخ.",
    "items": [
@@ -386,7 +386,7 @@
       {
        "id": "d1t1",
        "en": "Add the change order entry",
-       "ar": "أضف قيد أمر التغيير"
+       "ar": "أضف مصروف الشغل الإضافي"
       },
       {
        "id": "d1t2",
@@ -396,7 +396,7 @@
       {
        "id": "d1t3",
        "en": "Mark it approved",
-       "ar": "علّمه معتمداً"
+       "ar": "علّمه وافقت عليهاً"
       }
      ]
     },
@@ -410,7 +410,7 @@
       {
        "id": "d2t1",
        "en": "Total the change orders",
-       "ar": "اجمع أوامر التغيير"
+       "ar": "اجمع الشغل الإضافي"
       }
      ]
     },
@@ -447,7 +447,7 @@
      "titleEn": "A change that removes work",
      "titleAr": "تغيير يزيل عملاً",
      "bodyEn": "Most change orders add. The ones that bite are the deductions: a wall you dropped, a floor you no longer want. Ask for the credit in the same document as the addition, and check it against the original quote rather than the contractor's own number. A credit priced by the person who quoted the work is usually smaller than the work is worth.",
-     "bodyAr": "أكثر أوامر التغيير تضيف. أما التي تؤلم فهي الخصومات: جدار ألغيته، أو أرضية لم تعد تريدها. اطلب الخصم في الوثيقة نفسها التي فيها الإضافة، وقارنه بعرض السعر الأصلي لا برقم المقاول. الخصم الذي يسعّره من قدّر العمل يكون عادةً أصغر مما يستحق.",
+     "bodyAr": "أكثر الشغل الإضافي تضيف. أما التي تؤلم فهي الخصومات: جدار ألغيته، أو أرضية لم تعد تريدها. اطلب الخصم في الوثيقة نفسها التي فيها الإضافة، وقارنه بعرض السعر الأصلي لا برقم المقاول. الخصم الذي يسعّره من قدّر العمل يكون عادةً أصغر مما يستحق.",
      "tasks": [
       {
        "id": "c9t1",
@@ -466,7 +466,7 @@
      "titleEn": "The five changes nobody writes down",
      "titleAr": "التغييرات الخمسة التي لا يكتبها أحد",
      "bodyEn": "Sockets, tiles, the position of a drain, the swing of a door, the height of a worktop. Each is small enough to agree in the hallway and expensive enough to argue about at handover. If it changes what is fixed to the wall or buried under the floor, it is a change order.",
-     "bodyAr": "المقابس، والبلاط، وموضع التصريف، واتجاه فتح الباب، وارتفاع سطح العمل. كل واحد منها صغير بما يكفي للاتفاق عليه في الممر، ومكلف بما يكفي للجدال عليه عند التسليم. إن كان يغيّر ما يُثبّت في الجدار أو يُدفن تحت الأرض، فهو أمر تغيير.",
+     "bodyAr": "المقابس، والبلاط، وموضع التصريف، واتجاه فتح الباب، وارتفاع سطح العمل. كل واحد منها صغير بما يكفي للاتفاق عليه في الممر، ومكلف بما يكفي للجدال عليه عند التسليم. إن كان يغيّر ما يُثبّت في الجدار أو يُدفن تحت الأرض، فهو شغل إضافي.",
      "tasks": [
       {
        "id": "c10t1",
@@ -589,7 +589,7 @@
      "titleEn": "The keys are not the handover",
      "titleAr": "المفاتيح ليست التسليم",
      "bodyEn": "Handover is the snag list signed, the certificates for gas and electric, the warranties and the final invoice agreed. Taking the keys and paying the last stage on the same afternoon is how a job ends with three open items and no lever left.",
-     "bodyAr": "التسليم هو قائمة الملاحظات موقعة، وشهادات الغاز والكهرباء، والضمانات، والفاتورة الأخيرة متفق عليها. أخذ المفاتيح ودفع المرحلة الأخيرة في العصر نفسه هو كيف ينتهي العمل بثلاثة بنود مفتوحة وبلا رافعة.",
+     "bodyAr": "التسليم هو قائمة الملاحظات موقعة، وشهادات الغاز والكهرباء، والضمانات، والفاتورة الأخيرة متفق عليها. أخذ المفاتيح ودفع الشغل الأخيرة في العصر نفسه هو كيف ينتهي العمل بثلاثة بنود مفتوحة وبلا رافعة.",
      "tasks": [
       {
        "id": "h10t1",
@@ -608,7 +608,7 @@
   {
    "id": "stages",
    "titleEn": "The payment stage library",
-   "titleAr": "مكتبة مراحل الدفع",
+   "titleAr": "مكتبة الدفعات",
    "subtitleEn": "Ranges, not rules: every market differs, so agree the numbers in the contract and record them here.",
    "subtitleAr": "نطاقات لا قواعد: كل سوق يختلف، فاتفق على الأرقام في العقد وسجّلها هنا.",
    "items": [
@@ -655,7 +655,7 @@
      "titleEn": "Second fix: the visible part",
      "titleAr": "التركيب: الجزء الظاهر",
      "bodyEn": "Tiling, fixtures, kitchen and bathroom fitting. This is where a change of mind costs the most, so it is the stage to freeze decisions.",
-     "bodyAr": "البلاط والتجهيزات وتركيب المطبخ والحمام. هنا يكلف تغيير الرأي أكثر، فهي المرحلة التي تُثبّت فيها القرارات.",
+     "bodyAr": "البلاط والتجهيزات وتركيب المطبخ والحمام. هنا يكلف تغيير الرأي أكثر، فهي الشغل التي تُثبّت فيها القرارات.",
      "tasks": [
       {
        "id": "st3-1",
@@ -695,9 +695,9 @@
     {
      "id": "st2",
      "titleEn": "A stage paid in advance is a loan",
-     "titleAr": "المرحلة المدفوعة مقدماً قرض",
+     "titleAr": "الشغل المدفوعة مقدماً قرض",
      "bodyEn": "Money paid before the work exists is money you have lent, with no interest and no security. If a supplier needs a deposit for materials, pay the supplier directly and keep the receipt in the entry, rather than handing the contractor cash against a stage that has not started.",
-     "bodyAr": "المال المدفوع قبل وجود العمل مال أقرضته بلا فائدة ولا ضمان. إن احتاج المورّد دفعة للمواد فادفع للمورّد مباشرة واحفظ الإيصال في القيد، بدل تسليم المقاول نقداً مقابل مرحلة لم تبدأ.",
+     "bodyAr": "المال المدفوع قبل وجود العمل مال أقرضته بلا فائدة ولا ضمان. إن احتاج المورّد دفعة للمواد فادفع للمورّد مباشرة واحفظ الإيصال في المصروف، بدل تسليم المقاول نقداً مقابل جزء من الشغل لم تبدأ.",
      "tasks": [
       {
        "id": "st2t1",
@@ -720,7 +720,7 @@
      "titleEn": "Scope and drawings",
      "titleAr": "النطاق والمخططات",
      "bodyEn": "What is included, with drawings and a finish schedule attached. Everything not written is a future change order.",
-     "bodyAr": "ما هو مشمول، بالمخططات وجدول التشطيبات مرفقاً. كل ما لم يُكتب أمر تغيير مستقبلي.",
+     "bodyAr": "ما هو مشمول، بالمخططات وجدول التشطيبات مرفقاً. كل ما لم يُكتب شغل إضافي مستقبلي.",
      "tasks": [
       {
        "id": "cl1-1",
@@ -762,7 +762,7 @@
      "titleEn": "Defects period",
      "titleAr": "فترة العيوب",
      "bodyEn": "How long the contractor must fix defects after handover, and how you notify them. Put the end date in the ledger as a dated entry.",
-     "bodyAr": "كم يجب على المقاول إصلاح العيوب بعد التسليم، وكيف تبلغه. ضع تاريخ النهاية في الدفتر كقيد مؤرخ.",
+     "bodyAr": "كم يجب على المقاول إصلاح العيوب بعد التسليم، وكيف تبلغه. ضع تاريخ النهاية في الدفتر كمصروف مؤرخ.",
      "tasks": [
       {
        "id": "cl4-1",
@@ -776,7 +776,7 @@
      "titleEn": "Insurance and liability",
      "titleAr": "التأمين والمسؤولية",
      "bodyEn": "Who is insured for damage to the property, to neighbours and to workers. Ask for the certificate and photograph it into the entry.",
-     "bodyAr": "من المؤمّن على أضرار العقار والجيران والعمال. اطلب الشهادة وصوّرها في القيد.",
+     "bodyAr": "من المؤمّن على أضرار العقار والجيران والعمال. اطلب الشهادة وصوّرها في المصروف.",
      "tasks": [
       {
        "id": "cl5-1",
@@ -1001,7 +1001,7 @@
      "titleEn": "The week the contractor stops answering",
      "titleAr": "الأسبوع الذي يتوقف فيه المقاول عن الرد",
      "bodyEn": "Two days of silence during a stage is normal; five with no date is a warning. Put the next message in writing, name the stage and the date you expect, and say what you will do if the date passes. A message with a date is a record; a phone call is a hope.",
-     "bodyAr": "يومان من الصمت خلال مرحلة أمر عادي؛ وخمسة بلا موعد إنذار. ضع الرسالة التالية كتابةً، وسمِّ المرحلة والتاريخ الذي تتوقعه، وقل ما ستفعله إن مرّ التاريخ. الرسالة بتاريخ تصبح سجلاً؛ والمكالمة أمل.",
+     "bodyAr": "يومان من الصمت خلال جزء من الشغل أمر عادي؛ وخمسة بلا موعد إنذار. ضع الرسالة التالية كتابةً، وسمِّ الشغل والتاريخ الذي تتوقعه، وقل ما ستفعله إن مرّ التاريخ. الرسالة بتاريخ تصبح سجلاً؛ والمكالمة أمل.",
      "tasks": [
       {
        "id": "l3t1",
@@ -1027,23 +1027,23 @@
     {
      "id": "ptr1",
      "titleEn": "Photograph each stage the day it is finished",
-     "titleAr": "صوّر كل مرحلة يوم تنتهي",
+     "titleAr": "صوّر كل جزء من الشغل يوم تنتهي",
      "bodyEn": "Dated photos of the wall before the tiles, the pipes before the plaster, the floor before the kitchen. A photo taken at the right moment settles what a description cannot.",
      "bodyAr": "صور مؤرخة للجدار قبل البلاط، والأنابيب قبل الطلاء، والأرضية قبل المطبخ. صورة في اللحظة الصحيحة تحسم ما لا تحسمه أي كلمات.",
      "tasks": [
       {
        "id": "ptr1s1",
        "en": "Photograph the current stage today",
-       "ar": "صوّر المرحلة الحالية اليوم"
+       "ar": "صوّر الشغل الحالية اليوم"
       }
      ]
     },
     {
      "id": "ptr2",
      "titleEn": "One invoice per payment, matched to a stage",
-     "titleAr": "فاتورة واحدة لكل دفعة، مرتبطة بمرحلة",
+     "titleAr": "فاتورة واحدة لكل دفعة، مرتبطة بجزء من الشغل",
      "bodyEn": "The invoice names the stage, the amount and the date. A payment without an invoice is a payment you will have to reconstruct from your bank later.",
-     "bodyAr": "الفاتورة تحدد المرحلة والمبلغ والتاريخ. الدفعة بلا فاتورة دفعة ستعيد تركيبها من كشف البنك لاحقاً.",
+     "bodyAr": "الفاتورة تحدد الشغل والمبلغ والتاريخ. الدفعة بلا فاتورة دفعة ستعيد تركيبها من كشف البنك لاحقاً.",
      "tasks": [
       {
        "id": "ptr2s1",
@@ -1055,14 +1055,14 @@
     {
      "id": "ptr3",
      "titleEn": "A change order before the work, priced",
-     "titleAr": "أمر تغيير قبل العمل، بسعر",
+     "titleAr": "شغل إضافي قبل العمل، بسعر",
      "bodyEn": "One page: what changes, what it costs, what it does to the finish date, signed before anyone starts. A change agreed on site by voice is the most common dispute in a renovation.",
      "bodyAr": "صفحة واحدة: ما يتغير، وكم يكلف، وماذا يفعل بتاريخ الإنجاز، موقعة قبل أن يبدأ أحد. التغيير المتفق عليه شفهياً في الموقع هو أكثر خلاف متكرر في الترميم.",
      "tasks": [
       {
        "id": "ptr3s1",
        "en": "Write the change order for anything agreed this week",
-       "ar": "اكتب أمر تغيير لكل ما اتُّفق عليه هذا الأسبوع"
+       "ar": "اكتب شغل إضافي لكل ما اتُّفق عليه هذا الأسبوع"
       }
      ]
     },

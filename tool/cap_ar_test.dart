@@ -85,6 +85,23 @@ void main() {
     }
 
     await shot('00_home');
+
+    // Wizard: one question on the page.
+    await tester.ensureVisible(find.text('أضف مصروف'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('أضف مصروف'));
+    await tester.pump(const Duration(milliseconds: 600));
+    await shot('10_wizard');
+    await tester.pageBack();
+    await tester.pump(const Duration(milliseconds: 400));
+    // Rooms behind its card.
+    await tester.ensureVisible(find.text('الغرف'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('الغرف'));
+    await tester.pump(const Duration(milliseconds: 600));
+    await shot('11_rooms');
+    await tester.pageBack();
+    await tester.pump(const Duration(milliseconds: 400));
     final nav = controller.spec.nav;
     for (var i = 0; i < nav.length; i++) {
       final x = (i + 0.5) * 390 / nav.length;

@@ -358,14 +358,16 @@ class ExampleNotice extends StatelessWidget {
               style: theme.textTheme.bodySmall?.copyWith(color: p.ink),
             ),
           ),
-          TextButton(
+          Flexible(
+            child: TextButton(
             onPressed: c.clearExample,
             style: TextButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 8),
               minimumSize: const Size(0, 30),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            child: Text(s.t('exampleClear')),
+            child: FittedBox(fit: BoxFit.scaleDown, child: Text(s.t('exampleClear'))),
+            ),
           ),
         ],
       ),
@@ -409,7 +411,7 @@ class ColorBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final content = Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -422,7 +424,7 @@ class ColorBlock extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: Colors.white, size: 22),
+          Icon(icon, color: Colors.white, size: 20),
           const SizedBox(height: 6),
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -430,7 +432,7 @@ class ColorBlock extends StatelessWidget {
             child: Text(
               value,
               maxLines: 1,
-              style: theme.textTheme.titleLarge?.copyWith(
+              style: theme.textTheme.titleMedium?.copyWith(
                 color: Colors.white,
                 fontWeight: FontWeight.w900,
               ),

@@ -111,7 +111,7 @@ class RecordTile extends StatelessWidget {
                         style: theme.textTheme.titleLarge
                             ?.copyWith(fontWeight: FontWeight.w900),
                       ),
-                    Pill(text: statusLabel(context, record)),
+                    ConstrainedBox(constraints: const BoxConstraints(maxWidth: 120), child: FittedBox(fit: BoxFit.scaleDown, child: Pill(text: statusLabel(context, record)))),
                   ],
                 ),
               ],

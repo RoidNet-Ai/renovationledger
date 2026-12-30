@@ -120,7 +120,7 @@ Future<String> _assetText(String key) async {
 }
 
 class AppController extends ChangeNotifier {
-  AppController._(this.spec, this.content, this._prefs) {
+  AppController._(this.spec, this.content, this._prefs, [this._specJson = const {}]) {
     _stringsEn = L('en', {...baseStrings['en']!, ...?spec.strings['en']});
     _stringsAr = L('ar', {...baseStrings['ar']!, ...?spec.strings['ar']});
   }
@@ -128,6 +128,7 @@ class AppController extends ChangeNotifier {
   final AppSpec spec;
   final ContentPack content;
   final SharedPreferences _prefs;
+  final Map<String, dynamic> _specJson;
   /// Test-only: a controller built from a spec, a content pack and a prefs
   /// stub, without reading the app's assets. The app itself is always built by
   /// load(), which owns the first-run seeding; this exists so the store's rules
@@ -191,6 +192,7 @@ class AppController extends ChangeNotifier {
       AppSpec.fromJson((specJson as Map).cast<String, dynamic>()),
       ContentPack.fromJson((contentJson as Map).cast<String, dynamic>()),
       prefs,
+      Map<String, dynamic>.from(specJson),
     );
     controller.language = prefs.getString('language') ?? 'system';
     controller.currency = prefs.getString('currency') ?? controller.spec.defaultCurrency;
@@ -224,14 +226,14 @@ class AppController extends ChangeNotifier {
       controller.projects = [
         {
           'id': 'example-project',
-          'name': controller.arabic ? 'مشروع مثال' : 'Example project',
-          'budget': 200000,
+          'name': controller.arabic ? 'مثال: ترميم شقة' : 'Example: flat renovation',
+          'budget': 18000,
           'contingencyPct': 10,
           'example': true,
           'rooms': [
-            {'name': controller.arabic ? 'المطبخ' : 'Kitchen', 'budget': 120000},
-            {'name': controller.arabic ? 'الحمام' : 'Bathroom', 'budget': 50000},
-            {'name': controller.arabic ? 'المدخل' : 'Hall', 'budget': 30000},
+            {'name': controller.arabic ? 'المطبخ' : 'Kitchen', 'budget': 6000},
+            {'name': controller.arabic ? 'الحمام' : 'Bathroom', 'budget': 4000},
+            {'name': controller.arabic ? 'الصالة' : 'Living room', 'budget': 2500},
           ],
         },
       ];
@@ -244,6 +246,9 @@ class AppController extends ChangeNotifier {
     }
     controller.exampleActive =
         prefs.getBool('example_active') ?? false;
+    if (controller.exampleActive) {
+      await controller._relocalizeExample();
+    }
     // Migration: records from before projects existed belong to one
     // default project, created here so nothing is ever orphaned.
     if (controller.records.isNotEmpty &&
@@ -347,7 +352,50 @@ class AppController extends ChangeNotifier {
   Future<void> setLanguage(String value) async {
     language = value;
     await _prefs.setString('language', value);
+    // The example was seeded in the phone language, before the person
+    // chose theirs in onboarding. Rewrite it in the chosen language so
+    // an Arabic screen never shows an English example.
+    if (exampleActive) await _relocalizeExample();
     notifyListeners();
+  }
+
+  /// Rewrite the seeded example (records + project + rooms) in the
+  /// current language with the current small amounts. The example is
+  /// read-only and edits fork into real records, so nothing of the
+  /// person's own is touched.
+  Future<void> _relocalizeExample() async {
+    final rows = seedExampleFor(_specJson, resolvedLanguage);
+    if (rows.isEmpty) return;
+    records = [
+      for (final r in records)
+        if (r['example'] != true) r,
+      for (var i = 0; i < rows.length; i++)
+        {
+          ...rows[i],
+          'id': 'example-${i + 1}',
+          'example': true,
+          'projectId': 'example-project',
+        },
+    ];
+    projects = [
+      for (final project in projects)
+        if (project['example'] == true)
+          {
+            ...project,
+            'name':
+                arabic ? 'مثال: ترميم شقة' : 'Example: flat renovation',
+            'budget': 18000,
+            'rooms': [
+              {'name': arabic ? 'المطبخ' : 'Kitchen', 'budget': 6000},
+              {'name': arabic ? 'الحمام' : 'Bathroom', 'budget': 4000},
+              {'name': arabic ? 'الصالة' : 'Living room', 'budget': 2500},
+            ],
+          }
+        else
+          project,
+    ];
+    await _persistRecords();
+    await _persistProjects();
   }
 
   Future<void> setCurrency(String value) async {

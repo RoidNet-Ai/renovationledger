@@ -245,6 +245,9 @@ class ChoiceCards extends StatelessWidget {
                   Expanded(
                     child: Text(
                       options[i].label,
+                      maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.visible,
                       style: theme.textTheme.titleLarge?.copyWith(
                         color: selected == options[i].id
                             ? Colors.white
