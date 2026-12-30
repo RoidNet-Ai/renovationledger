@@ -17,7 +17,7 @@ import sys
 import urllib.parse
 import urllib.request
 
-EXACT_NAME = "renovationledger"
+EXACT_NAME = os.environ.get("ADMOB_EXACT_NAME", "renovationledger")
 FORMATS = {
     "BANNER": "BANNER",
     "INTERSTITIAL": "INTERSTITIAL",
@@ -102,7 +102,7 @@ def main() -> int:
     print(f"ADMOB_PIN pinned={len(pinned)} names={','.join(sorted(pinned))}")
 
     if os.environ.get("GH_TOKEN"):
-        repo = os.environ.get("GITHUB_REPOSITORY", "")
+        repo = os.environ.get("TARGET_REPO") or os.environ.get("GITHUB_REPOSITORY", "")
         for name, value in sorted(pinned.items()):
             subprocess.run(
                 ["gh", "secret", "set", name, "--repo", repo],
