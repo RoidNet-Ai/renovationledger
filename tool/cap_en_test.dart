@@ -92,7 +92,7 @@ void main() {
     await tester.tap(find.text('Add an expense'));
     await tester.pump(const Duration(milliseconds: 600));
     await shot('10_wizard');
-    await tester.tap(find.text('Back').first);
+    await tester.tap(find.byIcon(Icons.arrow_back).first);
     await tester.pump(const Duration(milliseconds: 400));
     // Rooms behind its card.
     await tester.ensureVisible(find.text('Rooms'));
