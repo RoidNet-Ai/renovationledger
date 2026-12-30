@@ -89,7 +89,7 @@ void main() {
     // Wizard: one question on the page.
     await tester.ensureVisible(find.text('Add an expense'));
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.text('Add an expense'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Add an expense'));
     await tester.pump(const Duration(milliseconds: 600));
     await shot('10_wizard');
     await tester.tap(find.byTooltip('Back').first);
