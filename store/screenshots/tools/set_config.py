@@ -63,6 +63,11 @@ APPLE = [
          cap_ar="سؤال واحد في كل صفحة، فيأخذ أمر التغيير دقيقة"),
 ]
 
+# iPhone 6.9in is the Apple set at one size up: 1320x2868 instead of 1290x2796.
+# The capture window is the same 1170x2900 pass, so the crops and the captions
+# are the Apple list itself and only the canvas changes (canvas2 "apple69").
+APPLE69 = APPLE
+
 # Play is its own capture pass at 1170x1640: the same screens and seeds at a
 # viewport that fits the Play page, so no Play frame needs a crop.
 # Play is its own capture pass at 1170x1640: the same screens and seeds at a

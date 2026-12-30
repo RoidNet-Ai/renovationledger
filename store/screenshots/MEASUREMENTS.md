@@ -115,3 +115,15 @@ SHOT_SIZE. Shooting Play at 1080x1920 instead moved four of five frames while th
 captions and the checks all stayed green: the geometry changed, nothing else did, and nothing
 failed. Shoot the documented size, and treat a re-shoot that changes frames you did not mean to
 touch as a signal that the capture pass, not the app, is what moved.
+
+## The 6.9-inch Apple set (1320x2868)
+
+App Store Connect's largest required display size. It is the same ten frames, the
+same crops and the same captions as the 6.7-inch set: the capture window does not
+change (1170x2900), only the canvas does. `canvas2.PROFILES["apple69"]` carries the
+geometry, every number the Apple profile's own times k = 1320/1290 = 1.02326, and
+`APPLE69 = APPLE` in `set_config.py` keeps the two lists one list. Render it with
+`--profile apple69`, into `app-store-69/<locale>/01..10.png`. Measured after the
+first render: card top and card bottom land within 0.2% of canvas height of the
+6.7-inch frame on all twenty frames, both languages, so the two sets are one
+design at two sizes rather than two sets.

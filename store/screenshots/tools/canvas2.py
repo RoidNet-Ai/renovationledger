@@ -13,6 +13,14 @@ PROFILES = {
                   sub_gap=84, head_gap=110, phone_inset=66, phone_w=1158,
                   phone_scale=2.9242, dot_radius=20, screen_min=700, floor=1700, radius=66, cap_lo=520, cap_hi=1120,
                   bottom=2650),
+    # iPhone 6.9in: the same canvas at 1320x2868, the largest display App Store
+    # Connect asks for. Every number is the Apple set's own times
+    # k = 1320/1290 = 1.02326, so the two sets are one design at two sizes.
+    "apple69": dict(W=1320, H=2868, brand_top=106, brand_size=35, dot=66, icon=35, inset=98,
+                    head_top=256, steps=(106, 94, 86, 78), sub=45, sub_small=41, sub_w=1023,
+                    sub_gap=86, head_gap=113, phone_inset=68, phone_w=1185,
+                    phone_scale=1185/396.0, dot_radius=20, screen_min=716, floor=1740,
+                    radius=68, cap_lo=532, cap_hi=1146, bottom=2712),
     # iPad 13in: the same canvas rules at 2064x2752, the size App Store Connect
     # takes for a 13-inch iPad. Every number is the Apple set's own multiplied
     # by k = 2064/1290 = 1.6, so the two sets are one design at two sizes.

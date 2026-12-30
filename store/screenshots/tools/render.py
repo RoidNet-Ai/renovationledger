@@ -59,8 +59,10 @@ def pal():
     return Pal(p["primary"], p["paper"], p["accent"], ink=p["ink"])
 
 
-SCALE = {"apple": 1158 / 1170.0, "play": 984 / 1170.0, "ipad": 1852 / 2064.0}
-SIZE = {"apple": (1290, 2796), "play": (1080, 1920), "ipad": (2064, 2752)}
+SCALE = {"apple": 1158 / 1170.0, "apple69": 1185 / 1170.0, "play": 984 / 1170.0,
+         "ipad": 1852 / 2064.0}
+SIZE = {"apple": (1290, 2796), "apple69": (1320, 2868), "play": (1080, 1920),
+        "ipad": (2064, 2752)}
 
 
 def _paper_pad(im, y, limit):
@@ -261,7 +263,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
     ap.add_argument("--profile", default="both",
-                    choices=["apple", "play", "ipad", "both", "all"])
+                    choices=["apple", "apple69", "play", "ipad", "both", "all"])
     ap.add_argument("--skip-graphics", action="store_true")
     args = ap.parse_args()
     global ROOT
@@ -283,6 +285,11 @@ def main():
             made += wide(lang, os.path.join(args.out, "app-store-search", lang, "search.png"),
                          (3840, 2560), cfg.SEARCH["claim_en"] if lang == "en" else cfg.SEARCH["claim_ar"],
                          cfg.SEARCH["capture"], 1000, 420)
+        if args.profile in ("apple69", "all"):
+            for i, s in enumerate(cfg.APPLE69, start=1):
+                frame(s, lang, os.path.join(args.out, "app-store-69", lang, "%02d.png" % i),
+                      profile="apple69")
+                made += 1
         if args.profile in ("ipad", "all"):
             for i, s in enumerate(cfg.IPAD, start=1):
                 frame(s, lang, os.path.join(args.out, "app-store-ipad", lang, "%02d.png" % i),
