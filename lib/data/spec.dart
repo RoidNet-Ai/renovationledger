@@ -196,8 +196,8 @@ class RecordSpec {
   final String dateField;
   final String groupField;
 
-  /// The boolean field that means "this one is finished", so a paid rent
-  /// payment is not counted as overdue.
+  /// The boolean field that means "this one is finished", so a done task
+  /// is not counted as overdue.
   final String doneField;
 
   /// The boolean field that means "this one counts". A change order that has
@@ -219,6 +219,7 @@ class RecordSpec {
         dateField: _s(m, 'dateField', 'date'),
         groupField: _s(m, 'groupField', 'group'),
         doneField: _s(m, 'doneField', 'done'),
+        commitField: _s(m, 'commitField'),
       );
 }
 
@@ -363,10 +364,8 @@ class AppSpec {
   /// Which mark the signature tab carries.
   final String signatureIcon;
 
-  /// The facts that belong to the thing the app is about rather than to one
-  /// entry: the child's school and doctor, the flat's boiler, the pet's vet.
-  /// Optional, because an app that has no such facts should not show a page
-  /// for them.
+  /// The facts that belong to the project rather than to one entry: the
+  /// contract, the contractor, the permit, where the drawings are.
   final ProfileSpec? profile;
 
   String name(bool arabic) => arabic ? nameAr : nameEn;
@@ -448,10 +447,9 @@ class AppSpec {
   }
 }
 
-/// A fact about the person or thing the app is for - the child's school, the
-/// pet's vet, the flat's boiler - rather than an entry in the timeline. It is
-/// stored once and read at 2am, which is the whole point: an entry is a
-/// moment, this is the answer.
+/// A fact about the project - the contract sum, the permit, the drawings -
+/// rather than an entry in the ledger. Stored once, read on the phone when
+/// the contractor calls.
 class ProfileFieldSpec {
   ProfileFieldSpec({
     required this.id,

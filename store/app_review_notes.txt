@@ -1,0 +1,34 @@
+Renovation Budget Ledger — App Review notes
+
+Purpose: a personal ledger for a home renovation. The user records
+the budget, stage payments, expenses, contractor quotes, change
+orders, materials and tasks, and sees what is committed, paid and
+still owed. Audience: homeowners renovating a flat or house.
+
+No account or sign-in. Everything works offline and stays on the
+device. A worked example project is shown on first run and can be
+cleared from the banner at the top.
+
+How to access features: after the short onboarding (one question per
+page: language, then currency), the paywall appears once; close it
+(X or Not now) to see the discount offer, close that to reach Home.
+All tabs are then reachable: Home, Entries, Reports, Library,
+Settings. Add entries with the Add button or the quick-add chips on
+Home; each wizard asks one question per page.
+
+Free tier: 1 project and 50 entries, totals always visible. A
+rewarded ad can add 10 entries or one export.
+
+What Pro unlocks: unlimited projects and entries, CSV/PDF export
+without ads, and removal of all ads. Products: pro_monthly,
+pro_yearly (7-day free trial), pro_yearly_discount, pro_lifetime,
+pro_lifetime_discount. Restore is on the paywall and in Settings.
+
+External services: RevenueCat for purchases, Google AdMob for ads
+(non-personalized; no App Tracking Transparency prompt, no tracking).
+Contact opens WhatsApp (Arabic UI) or email (English UI). No user
+content leaves the device except what the user shares themselves
+through the system share sheet.
+
+Regional differences: Arabic and English UI, chosen in onboarding or
+Settings; currency is user-selectable. Content is the same worldwide.

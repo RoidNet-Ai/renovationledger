@@ -5,6 +5,8 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/accounting.dart';
+import '../core/billing.dart';
 import '../core/seed_example.dart';
 
 import '../core/l10n.dart';
@@ -147,8 +149,22 @@ class AppController extends ChangeNotifier {
   /// apart from anything the person entered, and cleared in one go.
   bool exampleActive = false;
 
+  /// Projects: each is a map with id, name, budget, contingencyPct and
+  /// rooms (a list of {name, budget} maps). Records carry projectId.
+  List<Map<String, dynamic>> projects = [];
+  String activeProjectId = '';
+
+  /// Extra free entries earned from rewarded ads, 10 at a time.
+  int rewardedBonus = 0;
+
   Future<void> clearExample() async {
     records.removeWhere((r) => r['example'] == true);
+    projects.removeWhere((project) => project['example'] == true);
+    if (!projects.any((project) => project['id'] == activeProjectId)) {
+      activeProjectId = projects.isEmpty ? '' : '${projects.first['id']}';
+      await _prefs.setString('active_project', activeProjectId);
+    }
+    await _persistProjects();
     exampleActive = false;
     await _prefs.setBool('example_active', false);
     await _persistRecords();
@@ -156,9 +172,8 @@ class AppController extends ChangeNotifier {
   }
   Map<String, bool> taskState = {};
 
-  /// The facts that belong to the child rather than to one entry: school,
-  /// doctor, insurance, emergency contacts. Kept as id -> text so a field the
-  /// spec adds later needs no migration.
+  /// The facts that belong to the project rather than to one entry: the
+  /// contract, the permit, the drawings. Kept as id -> text.
   Map<String, String> profile = {};
 
   /// Called once, from main(), before the first frame.
@@ -180,6 +195,10 @@ class AppController extends ChangeNotifier {
     controller.language = prefs.getString('language') ?? 'system';
     controller.currency = prefs.getString('currency') ?? controller.spec.defaultCurrency;
     controller.records = controller._decodeRecords(prefs.getString('records'));
+    controller.projects =
+        controller._decodeRecords(prefs.getString('projects'));
+    controller.activeProjectId = prefs.getString('active_project') ?? '';
+    controller.rewardedBonus = prefs.getInt('rewarded_bonus') ?? 0;
     // The seed speaks the same language the screen does: resolvedLanguage is
     // what every label on the page goes through, so a phone whose language the
     // app does not speak gets an English example in an English app rather than
@@ -199,14 +218,57 @@ class AppController extends ChangeNotifier {
             ...example[i],
             'id': 'example-${i + 1}',
             'example': true,
+            'projectId': 'example-project',
           },
       ];
+      controller.projects = [
+        {
+          'id': 'example-project',
+          'name': controller.arabic ? 'مشروع مثال' : 'Example project',
+          'budget': 200000,
+          'contingencyPct': 10,
+          'example': true,
+          'rooms': [
+            {'name': controller.arabic ? 'المطبخ' : 'Kitchen', 'budget': 120000},
+            {'name': controller.arabic ? 'الحمام' : 'Bathroom', 'budget': 50000},
+            {'name': controller.arabic ? 'المدخل' : 'Hall', 'budget': 30000},
+          ],
+        },
+      ];
+      controller.activeProjectId = 'example-project';
+      await prefs.setString('active_project', controller.activeProjectId);
+      await controller._persistProjects();
       await prefs.setBool('example_seeded', true);
       await prefs.setBool('example_active', true);
       await controller._persistRecords();
     }
     controller.exampleActive =
         prefs.getBool('example_active') ?? false;
+    // Migration: records from before projects existed belong to one
+    // default project, created here so nothing is ever orphaned.
+    if (controller.records.isNotEmpty &&
+        controller.records.any((r) => r['projectId'] == null)) {
+      if (controller.projects.isEmpty) {
+        controller.projects = [
+          {
+            'id': 'project-1',
+            'name': controller.arabic ? 'مشروعي' : 'My project',
+            'budget': 0,
+            'contingencyPct': 10,
+            'rooms': <Map<String, dynamic>>[],
+          },
+        ];
+        await controller._persistProjects();
+      }
+      final fallback = '${controller.projects.first['id']}';
+      for (final record in controller.records) {
+        record['projectId'] ??= fallback;
+      }
+      await controller._persistRecords();
+    }
+    if (controller.activeProjectId.isEmpty && controller.projects.isNotEmpty) {
+      controller.activeProjectId = '${controller.projects.first['id']}';
+    }
     controller.taskState = controller._decodeTasks(prefs.getString('tasks'));
     controller.profile = controller._decodeProfile(prefs.getString('profile'));
     return controller;
@@ -309,10 +371,104 @@ class AppController extends ChangeNotifier {
     return list;
   }
 
+  Map<String, dynamic>? get activeProject {
+    for (final project in projects) {
+      if (project['id'] == activeProjectId) return project;
+    }
+    return projects.isEmpty ? null : projects.first;
+  }
+
+  List<Map<String, dynamic>> get projectRecords {
+    final id = activeProject?['id'];
+    if (id == null) return records;
+    return records.where((r) => r['projectId'] == id).toList();
+  }
+
+  List<Map<String, dynamic>> get sortedProjectRecords {
+    final list = [...projectRecords];
+    list.sort((a, b) {
+      final da = parseDate(a['due']) ?? DateTime(1970);
+      final db = parseDate(b['due']) ?? DateTime(1970);
+      final cmp = db.compareTo(da);
+      if (cmp != 0) return cmp;
+      return '${b['createdAt']}'.compareTo('${a['createdAt']}');
+    });
+    return list;
+  }
+
+  /// The one shared accounting, for the active project.
+  LedgerTotals get totals => computeTotals(projectRecords);
+
+  num get budgetTarget {
+    final value = activeProject?['budget'];
+    return value is num ? value : num.tryParse('$value') ?? 0;
+  }
+
+  num get contingencyPct {
+    final value = activeProject?['contingencyPct'];
+    return value is num ? value : num.tryParse('$value') ?? 0;
+  }
+
+  num get budgetWithSafety =>
+      budgetTarget + budgetTarget * contingencyPct / 100;
+
+  List<Map<String, dynamic>> get projectRooms {
+    final rooms = activeProject?['rooms'];
+    if (rooms is List) {
+      return rooms
+          .whereType<Map>()
+          .map((e) => e.cast<String, dynamic>())
+          .toList();
+    }
+    return const [];
+  }
+
+  Future<void> _persistProjects() async {
+    await _prefs.setString('projects', jsonEncode(projects));
+  }
+
+  Future<void> saveProject(Map<String, dynamic> project) async {
+    final index = projects.indexWhere((p) => p['id'] == project['id']);
+    if (index >= 0) {
+      projects[index] = project;
+    } else {
+      projects.add(project);
+    }
+    activeProjectId = '${project['id']}';
+    await _prefs.setString('active_project', activeProjectId);
+    await _persistProjects();
+    notifyListeners();
+  }
+
+  Future<void> deleteProject(String id) async {
+    projects.removeWhere((p) => p['id'] == id);
+    records.removeWhere((r) => r['projectId'] == id);
+    if (activeProjectId == id) {
+      activeProjectId = projects.isEmpty ? '' : '${projects.first['id']}';
+      await _prefs.setString('active_project', activeProjectId);
+    }
+    await _persistProjects();
+    await _persistRecords();
+    notifyListeners();
+  }
+
+  Future<void> setActiveProject(String id) async {
+    activeProjectId = id;
+    await _prefs.setString('active_project', id);
+    notifyListeners();
+  }
+
+  Future<void> addRewardedEntries() async {
+    rewardedBonus += Billing.rewardedEntries;
+    await _prefs.setInt('rewarded_bonus', rewardedBonus);
+    notifyListeners();
+  }
+
   bool isDone(Map<String, dynamic> record) {
+    if (record['done'] == true) return true;
     final field = spec.record.doneField;
-    if (field.isEmpty) return false;
-    return record[field] == true;
+    if (field.isNotEmpty && record[field] == true) return true;
+    return false;
   }
 
   num amountOf(Map<String, dynamic> record) {
@@ -322,7 +478,7 @@ class AppController extends ChangeNotifier {
     return 0;
   }
 
-  num totalAll() => records.fold<num>(0, (sum, r) => sum + amountOf(r));
+  num totalAll() => totals.committed;
 
   num totalThisMonth() {
     final now = DateTime.now();
@@ -344,7 +500,9 @@ class AppController extends ChangeNotifier {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final limit = today.add(Duration(days: days));
-    final list = records.where((r) {
+    final list = projectRecords.where((r) {
+      if (isCommitted(r) && paidPortion(r) >= amountOf(r)) return false;
+      if (recordKind(r) == 'task' && isDone(r)) return false;
       final date = parseDate(r[spec.record.dateField]);
       if (date == null) return false;
       final day = DateTime(date.year, date.month, date.day);
@@ -361,28 +519,18 @@ class AppController extends ChangeNotifier {
   int overdueCount() {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    return records.where((r) {
+    return projectRecords.where((r) {
       final date = parseDate(r[spec.record.dateField]);
       if (date == null) return false;
       final day = DateTime(date.year, date.month, date.day);
-      final done = isDone(r);
-      return day.isBefore(today) && !done;
+      final settled = isDone(r) ||
+          (isCommitted(r) && paidPortion(r) >= amountOf(r));
+      return day.isBefore(today) && !settled;
     }).length;
   }
 
-  Map<String, num> groupTotals() {
-    final map = <String, num>{};
-    final groupField = spec.record.groupField;
-    for (final record in records) {
-      // Keyed by what is stored, so two records that belong together always
-      // land in one row; the screen turns the key into words.
-      final key = '${record[groupField] ?? ''}'.trim();
-      map[key] = (map[key] ?? 0) + amountOf(record);
-    }
-    final entries = map.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
-    return {for (final e in entries) e.key: e.value};
-  }
+  /// Still owed per contractor, committed items only.
+  Map<String, num> groupTotals() => owedByContractor(projectRecords);
 
   /// True for a record the app seeded as its worked example. The example is
   /// read-only: editing it in place would either be wiped by Clear or silently
@@ -403,6 +551,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> saveRecord(Map<String, dynamic> record) async {
+    record['projectId'] ??= activeProject?['id'] ?? 'project-1';
     final id = record['id'];
     final index = records.indexWhere((r) => r['id'] == id);
     if (index >= 0 && isExampleRecord(records[index]) && !isExampleRecord(record)) {
@@ -429,7 +578,21 @@ class AppController extends ChangeNotifier {
     await _prefs.setString('records', jsonEncode(records));
   }
 
-  bool get atFreeLimit => records.length >= spec.freeLimit;
+  /// Free entries used: the worked example never counts.
+  int get freeUsed => records.where((r) => r['example'] != true).length;
+
+  int get freeLimitEffective => Billing.freeEntries + rewardedBonus;
+
+  int get userProjectCount =>
+      projects.where((p) => p['example'] != true).length;
+
+  /// Pro is never locked. Fail-closed: an unconfigured store leaves
+  /// isPro false, so the free limit applies and paid content stays shut.
+  bool get atFreeLimit =>
+      !Billing.isPro.value && freeUsed >= freeLimitEffective;
+
+  bool get atProjectLimit =>
+      !Billing.isPro.value && userProjectCount >= Billing.freeProjects;
 
   // Checklist progress -----------------------------------------------------
 
@@ -466,6 +629,9 @@ class AppController extends ChangeNotifier {
         'version': 1,
         'exportedAt': DateTime.now().toIso8601String(),
         'records': records,
+        'projects': projects,
+        'activeProjectId': activeProjectId,
+        'rewardedBonus': rewardedBonus,
         'tasks': taskState,
         'settings': {'language': language, 'currency': currency},
       });
@@ -481,6 +647,22 @@ class AppController extends ChangeNotifier {
             .whereType<Map>()
             .map((e) => e.cast<String, dynamic>())
             .toList();
+      }
+      final incomingProjects = data['projects'];
+      if (incomingProjects is List) {
+        projects = incomingProjects
+            .whereType<Map>()
+            .map((e) => e.cast<String, dynamic>())
+            .toList();
+        await _persistProjects();
+      }
+      if (data['activeProjectId'] is String) {
+        activeProjectId = data['activeProjectId'] as String;
+        await _prefs.setString('active_project', activeProjectId);
+      }
+      if (data['rewardedBonus'] is num) {
+        rewardedBonus = (data['rewardedBonus'] as num).toInt();
+        await _prefs.setInt('rewarded_bonus', rewardedBonus);
       }
       final tasks = data['tasks'];
       if (tasks is Map) {

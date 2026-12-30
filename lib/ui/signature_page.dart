@@ -1,14 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import '../core/theme.dart';
+import '../core/accounting.dart';
+import '../core/ads/native_ad_card.dart';
 import '../data/store.dart';
-import '../ui/profile_page.dart';
-import '../ui/record_editor.dart';
-import '../ui/widgets.dart';
+import 'artwork.dart';
+import 'profile_page.dart';
+import 'project_wizard.dart';
+import 'record_editor.dart';
+import 'record_view.dart';
+import 'widgets.dart';
 
-/// Committed against paid: every stage on one vertical line, with what is
-/// still owed underneath it, which is the only number that matters mid-job.
+/// Home: the whole renovation money picture on one alive screen.
+/// Project switcher, house art, budget ring, coloured total blocks,
+/// the reconcile line, pending changes, rooms with budget against
+/// actual, what each contractor is still owed, and what is due next.
 class SignaturePage extends StatelessWidget {
   const SignaturePage({super.key});
 
@@ -17,316 +23,397 @@ class SignaturePage extends StatelessWidget {
     final c = AppScope.of(context);
     final s = c.strings;
     final theme = Theme.of(context);
-    final p = Palette.of(c.spec, theme.brightness);
-    final arabic = c.arabic;
-
-    // Oldest first: the line reads as the job happened, so the money paid
-    // accumulates downward and the last row is the next thing due.
-    final entries = [...c.sortedRecords]..sort((a, b) {
-        final da = parseDate(a[c.spec.record.dateField]) ?? DateTime(1970);
-        final db = parseDate(b[c.spec.record.dateField]) ?? DateTime(1970);
-        return da.compareTo(db);
-      });
-
-    // One pass, one set. Every figure on this screen comes from these lines and
-    // nothing else, so the four numbers can never describe different moments:
-    // a change that has not been approved is not committed, and money paid
-    // against it is not paid against the job.
-    bool isChange(Map<String, dynamic> r) => '${r['kind'] ?? ''}' == 'change';
-    bool isPendingChange(Map<String, dynamic> r) =>
-        isChange(r) && r['approved'] != true;
-    num sumOf(Iterable<Map<String, dynamic>> rows) =>
-        rows.fold<num>(0, (sum, r) => sum + c.amountOf(r));
-
-    final originalScope =
-        sumOf(entries.where((r) => !isChange(r)));
-    final approvedChanges =
-        sumOf(entries.where((r) => isChange(r) && r['approved'] == true));
-    final pendingChanges = sumOf(entries.where(isPendingChange));
-    final pendingCount = entries.where(isPendingChange).length;
-    final pendingParts = entries
-        .where(isPendingChange)
-        .map((r) => c.amountOf(r))
+    final totals = c.totals;
+    String money(num value) =>
+        formatAmount(value, c.currency, arabic: c.arabic);
+    final records = c.projectRecords;
+    final pending = records.where(isPendingChange).toList()
+      ..sort((a, b) => '${a['due']}'.compareTo('${b['due']}'));
+    final roomTotals = totalsByRoom(records);
+    final owed = owedByContractor(records);
+    final due = c.upcoming(days: 60)
+        .where((r) => isCommitted(r) && paidPortion(r) < recordAmount(r))
+        .take(5)
         .toList();
-    final committed = originalScope + approvedChanges;
-    final paid = sumOf(entries.where(
-        (r) => c.isDone(r) && !isPendingChange(r),
-    ));
-    final owed = committed - paid;
-    final ratio = committed == 0 ? 0.0 : paid / committed;
+    final budget = c.budgetWithSafety;
+    final paidFraction =
+        totals.committed == 0 ? 0.0 : totals.paid / totals.committed;
 
-    return Scaffold(
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: null,
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const RecordEditorPage()),
-        ),
-        icon: const Icon(Icons.add),
-        label: Text(s.t('addRecord')),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 160),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          PageHeader(
-            kicker: c.spec.name(arabic),
-            title: s.t('stageLine'),
-            trailing: TextButton.icon(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                    builder: (_) => const ChangeOrdersPage()),
-              ),
-              icon: const Icon(Icons.swap_horiz, size: 18),
-              label: Text(s.t('changes')),
+        PageHeader(
+          kicker: s.t('tabHome'),
+          title: '${c.activeProject?['name'] ?? c.spec.name(c.arabic)}',
+          subtitle: c.spec.tagline(c.arabic),
+          trailing: IconButton.filledTonal(
+            icon: const Icon(Icons.folder_open),
+            tooltip: s.t('projectDetails'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const ProfilePage()),
             ),
           ),
-          const SizedBox(height: 6),
-          Text(s.t('stageLineBody'), style: theme.textTheme.bodyMedium),
-          const SizedBox(height: 16),
-
-          SectionCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+        ),
+        const SizedBox(height: 12),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (var i = 0; i < c.projects.length; i++)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 8),
+                  child: ChoiceChip(
+                    avatar: Icon(Icons.home_work,
+                        size: 18, color: blockColor(i)),
+                    label: Text('${c.projects[i]['name'] ?? ''}'),
+                    selected: c.projects[i]['id'] == c.activeProject?['id'],
+                    selectedColor: blockColor(i).withValues(alpha: 0.28),
+                    onSelected: (_) =>
+                        c.setActiveProject('${c.projects[i]['id']}'),
+                  ),
+                ),
+              ActionChip(
+                avatar: const Icon(Icons.add, size: 18),
+                label: Text(s.t('addProject')),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                      builder: (_) => const ProjectWizardPage()),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+        HeroArt(motif: c.spec.motif, caption: s.t('stageLineHint')),
+        const SizedBox(height: 16),
+        SectionCard(
+          child: Row(
+            children: [
+              ProgressRing(
+                fraction: paidFraction.toDouble(),
+                centerText: money(totals.paid),
+                label: s.t('paidOf', {
+                  'paid': money(totals.paid),
+                  'total': money(totals.committed),
+                }),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Figure(
-                        value: formatAmount(originalScope, c.currency),
-                        label: s.t('originalScope'),
-                        size: 22,
-                      ),
+                    Figure(
+                      value: money(totals.committed),
+                      label: s.t('committed'),
+                      size: 30,
                     ),
-                    Expanded(
-                      child: Figure(
-                        value: formatAmount(approvedChanges, c.currency),
-                        label: s.t('approvedChanges'),
-                        size: 22,
-                        color: p.inkSoft,
-                      ),
+                    const SizedBox(height: 10),
+                    Text(
+                      s.t('stillOwedLine', {'owed': money(totals.owed)}),
+                      style: theme.textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w900),
                     ),
+                    const SizedBox(height: 6),
+                    Text(s.t('committedNote'),
+                        style: theme.textTheme.bodyMedium),
                   ],
                 ),
-                const SizedBox(height: 14),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Figure(
-                        value: formatAmount(committed, c.currency),
-                        label: s.t('committed'),
-                        size: 24,
-                        color: p.primary,
-                      ),
-                    ),
-                    Expanded(
-                      child: Figure(
-                        value: formatAmount(pendingChanges, c.currency),
-                        label: s.t('pendingChanges'),
-                        size: 24,
-                        color: p.accent,
-                      ),
-                    ),
-                  ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        GridView.count(
+          crossAxisCount: 2,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 12,
+          crossAxisSpacing: 12,
+          childAspectRatio: 1.05,
+          children: [
+            ColorBlock(
+              color: blockColor(0),
+              icon: Icons.payments,
+              value: money(totals.originalScope),
+              label: s.t('originalScope'),
+            ),
+            ColorBlock(
+              color: blockColor(1),
+              icon: Icons.change_circle,
+              value: money(totals.approvedChanges),
+              label: s.t('approvedChanges'),
+            ),
+            ColorBlock(
+              color: blockColor(2),
+              icon: Icons.schedule,
+              value: money(totals.pendingChanges),
+              label: s.t('pendingChanges'),
+            ),
+            ColorBlock(
+              color: blockColor(3),
+              icon: Icons.trending_up,
+              value: money(totals.forecast),
+              label: s.t('forecast'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        SectionCard(
+          title: s.t('reconcile', {
+            'original': money(totals.originalScope),
+            'approved': money(totals.approvedChanges),
+            'committed': money(totals.committed),
+          }),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (budget > 0) ...[
+                Text(
+                  '${s.t('budgetWithSafety')}: ${money(budget)}',
+                  style: theme.textTheme.titleMedium,
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  s.t('reconcile', {
-                    'original': formatAmount(originalScope, c.currency),
-                    'approved': formatAmount(approvedChanges, c.currency),
-                    'committed': formatAmount(committed, c.currency),
-                  }),
-                  style: theme.textTheme.bodySmall,
-                ),
-                if (pendingCount > 0) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    pendingCount == 1
-                        ? s.t('pendingNote', {
-                            'pending':
-                                formatAmount(pendingChanges, c.currency),
-                          })
-                        : pendingCount <= 4
-                            ? s.t('pendingNoteMany', {
-                                'parts': pendingParts
-                                    .map((v) => formatAmount(v, c.currency))
-                                    .join(' + '),
-                                'pending':
-                                    formatAmount(pendingChanges, c.currency),
-                              })
-                            : s.t('pendingNoteCount', {
-                                'count': '$pendingCount',
-                                'pending':
-                                    formatAmount(pendingChanges, c.currency),
-                              }),
-                    style: theme.textTheme.bodySmall?.copyWith(color: p.accent),
-                  ),
-                ],
-                const SizedBox(height: 14),
-                LayoutBuilder(
-                  builder: (context, constraints) => Stack(
-                    children: [
-                      Container(
-                        height: 10,
-                        decoration: BoxDecoration(
-                          color: p.cardDeep,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                      ),
-                      Container(
-                        height: 10,
-                        width: constraints.maxWidth * ratio,
-                        decoration: BoxDecoration(
-                          color: p.primary,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                      ),
-                    ],
-                  ),
+                ProgressLine(
+                  value: (totals.committed / budget).toDouble(),
+                  height: 14,
                 ),
                 const SizedBox(height: 6),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        s.t('paidOf', {
-                          'paid': formatAmount(paid, c.currency),
-                          'total': formatAmount(committed, c.currency),
-                        }),
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ),
-                    // The owed figure is the number the person is looking for,
-                    // but it shares the row with a sentence: at 320 dp the two
-                    // together are wider than the card, so the sentence gives
-                    // way and the figure keeps its space.
-                    Flexible(
-                      child: Text(
-                        s.t('stillOwedLine', {
-                          'owed': formatAmount(owed, c.currency),
-                        }),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.end,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: owed > 0 ? p.accent : p.primary,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
+                Text(
+                  totals.committed > budget
+                      ? '${s.t('overBudget')}: ${money(totals.committed - budget)}'
+                      : '${s.t('budgetLeft')}: ${money(budget - totals.committed)}',
+                  style: theme.textTheme.bodyLarge,
                 ),
+                const SizedBox(height: 10),
+              ],
+              Text(s.t('forecastNote'), style: theme.textTheme.bodyMedium),
+              if (pending.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  s.t('pendingNoteMany', {
+                    'parts': pending
+                        .map((r) => money(recordAmount(r)))
+                        .join(' + '),
+                    'pending': money(totals.pendingChanges),
+                  }),
+                  style: theme.textTheme.bodyLarge,
+                ),
+              ],
+            ],
+          ),
+        ),
+        if (pending.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text(s.t('pendingChanges'), style: theme.textTheme.titleLarge),
+          const SizedBox(height: 10),
+          for (final record in pending) RecordTile(record: record),
+        ],
+        const SizedBox(height: 8),
+        Text(s.t('quickAdd'), style: theme.textTheme.titleLarge),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            for (final kind in [
+              'payment',
+              'expense',
+              'quote',
+              'change',
+              'material',
+              'task',
+            ])
+              ActionChip(
+                avatar: Icon(kindIcon(kind),
+                    size: 18, color: colorForName(kind)),
+                label: Text(kindLabel(context, kind)),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => RecordEditorPage(initialKind: kind),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        if (c.projectRooms.isNotEmpty) ...[
+          const SizedBox(height: 20),
+          Text(s.t('rooms'), style: theme.textTheme.titleLarge),
+          const SizedBox(height: 10),
+          for (var i = 0; i < c.projectRooms.length; i++) ...[
+            _RoomCard(
+              room: c.projectRooms[i],
+              color: blockColor(i),
+              actual: roomTotals['${c.projectRooms[i]['name']}']?.committed ?? 0,
+              expenses: roomTotals['${c.projectRooms[i]['name']}']?.expenses ?? 0,
+            ),
+            const SizedBox(height: 10),
+          ],
+        ],
+        if (owed.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          SectionCard(
+            title: s.t('contractorStatement'),
+            child: BarRows(
+              rows: [
+                for (final entry in owed.entries)
+                  (
+                    label: entry.key,
+                    value: entry.value,
+                    valueText: money(entry.value),
+                  ),
               ],
             ),
           ),
-          const SizedBox(height: 18),
-          if (entries.isEmpty)
-            SectionCard(
-              child: EmptyState(
-                title: s.t('homeEmptyTitle'),
-                body: s.t('stageLineBody'),
-                icon: Icons.account_tree_outlined,
-              ),
-            )
-          else
-            for (var i = 0; i < entries.length; i++)
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+        ],
+        const SizedBox(height: 12),
+        NativeAdCard(arabic: c.arabic),
+        SectionCard(
+          title: s.t('paymentsDue'),
+          child: due.isEmpty
+              ? EmptyState(
+                  title: s.t('noDueTitle'),
+                  body: s.t('noDueBody'),
+                  icon: Icons.celebration,
+                )
+              : Column(
                   children: [
-                    SizedBox(
-                      width: 26,
-                      child: Column(
-                        children: [
-                          Container(
-                            width: 14,
-                            height: 14,
-                            margin: const EdgeInsets.only(top: 6),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: c.isDone(entries[i]) ? p.primary : p.paper,
-                              border: Border.all(
-                                color: c.isDone(entries[i]) ? p.primary : p.accent,
-                                width: 2,
-                              ),
-                            ),
-                          ),
-                          if (i != entries.length - 1)
-                            Expanded(
-                              child: Container(width: 2, color: p.line),
-                            ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(bottom: 14),
-                        child: InkWell(
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) => RecordEditorPage(record: entries[i]),
-                            ),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      '${entries[i][c.spec.record.titleField] ?? ''}',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: theme.textTheme.titleMedium,
-                                    ),
-                                  ),
-                                  Text(
-                                    formatAmount(c.amountOf(entries[i]), c.currency),
-                                    style: theme.textTheme.titleMedium?.copyWith(
-                                      color: isPendingChange(entries[i])
-                                          ? p.inkSoft
-                                          : null,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 2),
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      '${entries[i]['contractor'] ?? ''}',
-                                      style: theme.textTheme.bodySmall,
-                                    ),
-                                  ),
-                                  if (isPendingChange(entries[i]))
-                                    Pill(
-                                      text: s.t('pending'),
-                                      tone: PillTone.accent,
-                                    ),
-                                ],
-                              ),
-                            ],
-                          ),
+                    for (final record in due)
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: CircleAvatar(
+                          backgroundColor: blockColor(2),
+                          child: const Icon(Icons.schedule,
+                              color: Colors.white),
+                        ),
+                        title: Text('${record['stage'] ?? ''}',
+                            style: theme.textTheme.titleMedium),
+                        subtitle: Text(
+                          '${record['contractor'] ?? ''} · ${formatDate(parseDate(record['due']) ?? DateTime.now(), c.arabic)}',
+                        ),
+                        trailing: Text(
+                          money(recordAmount(record) - paidPortion(record)),
+                          style: theme.textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w900),
                         ),
                       ),
-                    ),
                   ],
                 ),
-              ),
-          const SizedBox(height: 6),
-          SectionCard(
-            child: Text(s.t('stageLineHint'), style: theme.textTheme.bodyMedium),
+        ),
+        const SizedBox(height: 12),
+        SectionCard(
+          child: InkWell(
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const ChangeOrdersPage()),
+            ),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  backgroundColor: blockColor(4),
+                  child: const Icon(Icons.change_circle, color: Colors.white),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(s.t('changesTitle'),
+                          style: theme.textTheme.titleLarge),
+                      Text(s.t('changesBody'),
+                          style: theme.textTheme.bodyMedium),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right),
+              ],
+            ),
           ),
+        ),
         ],
       ),
     );
   }
 }
 
+class _RoomCard extends StatelessWidget {
+  const _RoomCard({
+    required this.room,
+    required this.color,
+    required this.actual,
+    required this.expenses,
+  });
 
-/// Change orders against the original scope: what the job was sold at, what
-/// has been approved since, what is still hanging, and the running total.
-/// This is the argument at the end of a renovation, so it gets its own page.
+  final Map<String, dynamic> room;
+  final Color color;
+  final num actual;
+  final num expenses;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context);
+    final s = c.strings;
+    final theme = Theme.of(context);
+    final name = '${room['name'] ?? ''}';
+    final budget = room['budget'] is num ? room['budget'] as num : 0;
+    String money(num value) =>
+        formatAmount(value, c.currency, arabic: c.arabic);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color.withValues(alpha: 0.4)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                backgroundColor: color,
+                child: Icon(roomIcon(name), color: Colors.white),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(name,
+                    style: theme.textTheme.titleLarge
+                        ?.copyWith(fontWeight: FontWeight.w900)),
+              ),
+              Text(money(actual),
+                  style: theme.textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w900)),
+            ],
+          ),
+          const SizedBox(height: 8),
+          if (budget > 0) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(
+                value: (actual / budget).clamp(0.0, 1.0).toDouble(),
+                minHeight: 12,
+                backgroundColor: color.withValues(alpha: 0.18),
+                valueColor: AlwaysStoppedAnimation<Color>(color),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              '${s.t('roomBudget')}: ${money(budget)} · ${s.t('budgetLeft')}: ${money(budget - actual)}',
+              style: theme.textTheme.bodyMedium,
+            ),
+          ],
+          if (expenses > 0)
+            Text(
+              '${s.t('expensesTotal')}: ${money(expenses)}',
+              style: theme.textTheme.bodyMedium,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Change orders: approved move the total, pending never do.
 class ChangeOrdersPage extends StatelessWidget {
   const ChangeOrdersPage({super.key});
 
@@ -334,180 +421,82 @@ class ChangeOrdersPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = AppScope.of(context);
     final s = c.strings;
-    final theme = Theme.of(context);
-    final p = Palette.of(c.spec, theme.brightness);
-    final arabic = c.arabic;
-
-    final all = c.sortedRecords;
-    final changes = all.where((r) => '${r['kind'] ?? ''}' == 'change').toList();
-    final base = all
-        .where((r) => '${r['kind'] ?? ''}' != 'change')
-        .fold<num>(0, (sum, r) => sum + c.amountOf(r));
-    final approved = changes
-        .where((r) => r['approved'] == true)
-        .fold<num>(0, (sum, r) => sum + c.amountOf(r));
-    final pending = changes
-        .where((r) => r['approved'] != true)
-        .fold<num>(0, (sum, r) => sum + c.amountOf(r));
-    final running = base + approved;
-
+    final totals = c.totals;
+    String money(num value) =>
+        formatAmount(value, c.currency, arabic: c.arabic);
+    final changes = c.sortedProjectRecords
+        .where((r) => recordKind(r) == 'change')
+        .toList();
     return Scaffold(
       appBar: AppBar(title: Text(s.t('changesTitle'))),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 160),
-        children: [
-          Text(s.t('changesBody'), style: theme.textTheme.bodyMedium),
-          const SizedBox(height: 14),
-          SectionCard(
-            child: Column(
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const RecordEditorPage(initialKind: 'change'),
+          ),
+        ),
+        icon: const Icon(Icons.add),
+        label: Text(s.t('kindChange')),
+      ),
+      body: fabSafeBody(
+        SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+            const HeroArt(motif: 'hammer', height: 140),
+            const SizedBox(height: 14),
+            GridView.count(
+              crossAxisCount: 2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 1.05,
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Figure(
-                        value: formatAmount(base, c.currency),
-                        label: s.t('originalScope'),
-                        size: 22,
-                      ),
-                    ),
-                    Expanded(
-                      child: Figure(
-                        value: formatAmount(approved, c.currency),
-                        label: s.t('approvedChanges'),
-                        size: 22,
-                        color: p.inkSoft,
-                      ),
-                    ),
-                  ],
+                ColorBlock(
+                  color: blockColor(0),
+                  icon: Icons.home_work,
+                  value: money(totals.originalScope),
+                  label: s.t('originalScope'),
                 ),
-                const SizedBox(height: 14),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Figure(
-                        value: formatAmount(pending, c.currency),
-                        label: s.t('pendingChanges'),
-                        size: 22,
-                        color: p.accent,
-                      ),
-                    ),
-                    Expanded(
-                      child: Figure(
-                        value: formatAmount(running, c.currency),
-                        label: s.t('runningTotal'),
-                        size: 22,
-                        color: p.primary,
-                      ),
-                    ),
-                  ],
+                ColorBlock(
+                  color: blockColor(1),
+                  icon: Icons.verified,
+                  value: money(totals.approvedChanges),
+                  label: s.t('approvedChanges'),
+                ),
+                ColorBlock(
+                  color: blockColor(2),
+                  icon: Icons.schedule,
+                  value: money(totals.pendingChanges),
+                  label: s.t('pendingChanges'),
+                ),
+                ColorBlock(
+                  color: blockColor(3),
+                  icon: Icons.summarize,
+                  value: money(totals.committed),
+                  label: s.t('runningTotal'),
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: 14),
-          if (changes.isEmpty)
-            SectionCard(
-              child: EmptyState(
-                title: s.t('noChangesTitle'),
-                body: s.t('noChangesBody'),
-                icon: Icons.swap_horiz,
-              ),
-            )
-          else
-            for (final r in changes) ...[
+            const SizedBox(height: 14),
+            Text(s.t('changesBody'),
+                style: Theme.of(context).textTheme.bodyLarge),
+            const SizedBox(height: 14),
+            if (changes.isEmpty)
               SectionCard(
-                child: InkWell(
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => RecordEditorPage(record: r),
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text('${r[c.spec.record.titleField] ?? ''}',
-                                style: theme.textTheme.titleMedium),
-                          ),
-                          Text(formatAmount(c.amountOf(r), c.currency),
-                              style: theme.textTheme.titleMedium),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                      Row(
-                        children: [
-                          Pill(
-                            text: r['approved'] == true
-                                ? s.t('approved')
-                                : s.t('pending'),
-                            tone: r['approved'] == true
-                                ? PillTone.quiet
-                                : PillTone.accent,
-                          ),
-                          const SizedBox(width: 8),
-                          Text('${r[c.spec.record.groupField] ?? ''}',
-                              style: theme.textTheme.bodySmall),
-                          const Spacer(),
-                          Text(
-                            formatDate(
-                                parseDate(r[c.spec.record.dateField]) ??
-                                    DateTime.now(),
-                                arabic),
-                            style: theme.textTheme.bodySmall,
-                          ),
-                        ],
-                      ),
-                      if ('${r['note'] ?? ''}'.trim().isNotEmpty) ...[
-                        const SizedBox(height: 8),
-                        Text('${r['note']}', style: theme.textTheme.bodySmall),
-                      ],
-                    ],
-                  ),
+                child: EmptyState(
+                  title: s.t('noChangesTitle'),
+                  body: s.t('noChangesBody'),
+                  icon: Icons.change_circle,
                 ),
-              ),
-              const SizedBox(height: 10),
+              )
+            else
+              for (final record in changes) RecordTile(record: record),
             ],
-          const SizedBox(height: 16),
-          if (c.spec.profile != null) ...[
-            SectionCard(
-              child: InkWell(
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => const ProfilePage()),
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(
-                        color: p.primarySoft,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Icon(Icons.engineering_outlined, color: p.primary),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(s.t('childCardTitle'),
-                              style: theme.textTheme.titleMedium),
-                          const SizedBox(height: 2),
-                          Text(s.t('childCardBody'),
-                              style: theme.textTheme.bodySmall),
-                        ],
-                      ),
-                    ),
-                    Icon(Icons.chevron_right, color: p.inkSoft),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-          ],
-        ],
+          ),
+        ),
       ),
     );
   }
