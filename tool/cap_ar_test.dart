@@ -92,7 +92,7 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'أضف مصروف'));
     await tester.pump(const Duration(milliseconds: 600));
     await shot('10_wizard');
-    await tester.tap(find.byTooltip('رجوع').first);
+    await tester.binding.handlePopRoute();
     await tester.pump(const Duration(milliseconds: 400));
     // Rooms behind its card.
     await tester.ensureVisible(find.text('الغرف'));
@@ -100,7 +100,7 @@ void main() {
     await tester.tap(find.text('الغرف'));
     await tester.pump(const Duration(milliseconds: 600));
     await shot('11_rooms');
-    await tester.pageBack();
+    await tester.binding.handlePopRoute();
     await tester.pump(const Duration(milliseconds: 400));
     final nav = controller.spec.nav;
     for (var i = 0; i < nav.length; i++) {
