@@ -33,11 +33,11 @@ void main() {
 
     expect(find.text('You spent so far'), findsOneWidget);
     expect(find.text(r'$45,000'), findsWidgets);
-    expect(find.text('Still to pay'), findsOneWidget);
+    expect(find.text('Still to pay the builders'), findsOneWidget);
     expect(find.text(r'$126,500'), findsWidgets);
     expect(find.text('Left of your budget'), findsOneWidget);
-    expect(find.text('Add an expense'), findsOneWidget);
-    expect(find.text('Add a payment'), findsOneWidget);
+    expect(find.text('Add a new expense'), findsOneWidget);
+    expect(find.text('Paid something? Write it down'), findsOneWidget);
     // Pending extra work is not in still-to-pay.
     expect(controller.totals.owed, 126500);
     expect(controller.totals.pendingChanges, 5000);

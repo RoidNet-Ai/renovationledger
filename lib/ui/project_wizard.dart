@@ -118,6 +118,34 @@ class _ProjectWizardPageState extends State<ProjectWizardPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Text(s.t('setupHint'), style: theme.textTheme.bodyLarge),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final roomName in [
+                    s.t('catKitchen'),
+                    s.t('catBathroom'),
+                    s.t('roomLiving'),
+                    s.t('roomBedroom'),
+                    s.t('catPaint'),
+                    s.t('catFlooring'),
+                  ])
+                    ActionChip(
+                      avatar: Icon(roomIcon(roomName), size: 18),
+                      label: Text(roomName),
+                      onPressed: () {
+                        if (_rooms.any((r) => r['name'] == roomName)) return;
+                        setState(() => _rooms = [
+                              ..._rooms,
+                              {'name': roomName, 'budget': 0},
+                            ]);
+                      },
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
               for (var i = 0; i < _rooms.length; i++)
                 Container(
                   margin: const EdgeInsets.only(bottom: 10),
