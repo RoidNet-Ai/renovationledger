@@ -211,7 +211,7 @@ class SignaturePage extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             mainAxisSpacing: 12,
             crossAxisSpacing: 12,
-            childAspectRatio: 1.05,
+            childAspectRatio: 1.0,
             children: [
               navCard(
                   3, Icons.meeting_room, s.t('homeRooms'), const RoomsPage()),
@@ -450,7 +450,7 @@ class ChangeOrdersPage extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                childAspectRatio: 1.05,
+                childAspectRatio: 1.0,
                 children: [
                   ColorBlock(
                     color: blockColor(0),
