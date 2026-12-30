@@ -225,7 +225,7 @@
     {
      "id": "change",
      "en": "Extra work",
-     "ar": "شغل إضافي"
+     "ar": "عمل إضافي"
     },
     {
      "id": "material",
@@ -269,7 +269,7 @@
    "id": "approved",
    "type": "bool",
    "labelEn": "Approved change",
-   "labelAr": "شغل إضافي وافقت عليه"
+   "labelAr": "عمل إضافي وافقت عليه"
   },
   {
    "id": "room",
@@ -630,25 +630,25 @@
    "stillOwed": "باقي عليك",
    "paidOf": "دفعت {paid} من {total}",
    "stillOwedLine": "باقي عليك {owed}",
-   "reconcile": "الشغل المتفق عليه {original}، والشغل الإضافي {approved}، والمجموع {committed}",
-   "pendingNote": "{pending} شغل إضافي لسا ما وافقت عليه، فهو غير محسوب.",
-   "pendingNoteMany": "{pending} شغل إضافي لسا ما وافقت عليه، فهو غير محسوب في المجموع.",
-   "pendingNoteCount": "عندك شغل إضافي بمبلغ {pending} لسا ما وافقت عليه، فهو غير محسوب.",
-   "stageLineHint": "شاهد الشغل بنفسك قبل ما تدفع.",
+   "reconcile": "الشغل المتفق عليه {original}، والعمل الإضافي {approved}، والمجموع {committed}",
+   "pendingNote": "{pending} عمل إضافي لم توافق عليه بعد، فهو غير محسوب.",
+   "pendingNoteMany": "{pending} عمل إضافي لم توافق عليه بعد، فهو غير محسوب في المجموع.",
+   "pendingNoteCount": "لديك عمل إضافي بمبلغ {pending} لم توافق عليه بعد، فهو غير محسوب.",
+   "stageLineHint": "شاهد الشغل بنفسك قبل أن تدفع.",
    "tabRecords": "مصاريفي",
    "tabTools": "التقارير",
    "tabLibrary": "المكتبة",
    "tabSettings": "الإعدادات",
-   "changes": "الشغل الإضافي",
-   "changesTitle": "الشغل الإضافي",
-   "changesBody": "الشغل الإضافي لا يدخل في مجموعك إلا بعد ما توافق عليه.",
+   "changes": "العمل الإضافي",
+   "changesTitle": "العمل الإضافي",
+   "changesBody": "العمل الإضافي لا يدخل في مجموعك إلا بعد ما توافق عليه.",
    "originalScope": "الشغل المتفق عليه",
-   "approvedChanges": "شغل إضافي وافقت عليه",
-   "pendingChanges": "شغل إضافي لسا ما وافقت عليه",
+   "approvedChanges": "عمل إضافي وافقت عليه",
+   "pendingChanges": "عمل إضافي لم توافق عليه بعد",
    "runningTotal": "المجموع حتى الآن",
    "approved": "وافقت عليه",
-   "pending": "لسا ما وافقت عليه",
-   "noChangesTitle": "لا شغل إضافي بعد",
+   "pending": "لم توافق عليه بعد",
+   "noChangesTitle": "لا عمل إضافي بعد",
    "noChangesBody": "إذا طلب المقاول شغلًا زائدًا، اكتبه هنا ووافق عليه أو ارفضه.",
    "projectCardTitle": "مشروعك في صفحة واحدة",
    "projectCardBody": "العقد والمقاول والدفعات، كلها في مكان واحد.",
@@ -799,7 +799,7 @@
     "due": "2027-01-20",
     "paid": false,
     "approved": false,
-    "note": "لسا أنتظر سعره.",
+    "note": "ما زلت أنتظر سعره.",
     "room": "الحمام"
    }
   ]

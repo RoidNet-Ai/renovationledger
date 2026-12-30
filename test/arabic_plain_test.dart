@@ -88,7 +88,7 @@ void main() {
             reason: '${entry.key} contains "$word": ${entry.value}');
       }
     }
-    const bannedAr2 = ['ملتزم', 'معلّق', 'قيود', 'احتياطي', 'التوقع'];
+    const bannedAr2 = ['ملتزم', 'معلّق', 'قيود', 'احتياطي', 'التوقع', 'لسا', 'فلوس', 'تقدر', 'قبل ما', 'بالغلط'];
     for (final entry in baseStrings['ar']!.entries) {
       for (final word in bannedAr2) {
         expect(entry.value.contains(word), isFalse,

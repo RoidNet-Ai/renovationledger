@@ -58,7 +58,7 @@ Privacy Policy: https://roidnet.com/links/app-privacy.html
 سؤال واحد في كل صفحة. إضافة مصروف أو دفعة أو عرض سعر سهلة،
 حتى وأنت في البيت مع المقاول.
 
-الشغل الإضافي لا يدخل في مجموعك إلا بعد ما توافق عليه، والعروض
+العمل الإضافي لا يدخل في مجموعك إلا بعد ما توافق عليه، والعروض
 للمقارنة فقط. اعرف كم بقي عليك لكل مقاول، وكم صرفت في كل غرفة،
 وقارن بين العروض بهدوء، وتابع المواد والمهام، وصوّر فواتيرك،
 وصدّر ملخصك ملفًا تشاركه مع من تريد.
@@ -73,5 +73,5 @@ Privacy Policy: https://roidnet.com/links/app-privacy.html
 
 
 ## Screenshot headlines (plain, for Omar)
-AR: دفتر ترميم بيتك / اعرف كم صرفت وكم باقي عليك / كل غرفة لها ميزانيتها / لا تدفع مرتين بالغلط / قارن عروض الأسعار قبل ما توافق
+AR: دفتر ترميم بيتك / اعرف كم صرفت وكم باقي عليك / كل غرفة لها ميزانيتها / لا تدفع مرتين بالخطأ / قارن عروض الأسعار قبل أن توافق
 EN: Your home renovation notebook / See what you spent and what you still owe / Every room has its own budget / Never pay twice by mistake / Compare prices before you agree
