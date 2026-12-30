@@ -87,7 +87,7 @@ void main() {
     await shot('00_home');
 
     // Wizard: one question on the page.
-    await tester.scrollUntilVisible(find.widgetWithText(FilledButton, 'Add an expense'), 200);
+    await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -500));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.widgetWithText(FilledButton, 'Add an expense'));
     await tester.pump(const Duration(milliseconds: 600));
