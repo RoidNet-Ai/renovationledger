@@ -124,7 +124,8 @@ class RecordTile extends StatelessWidget {
                     height: 160, width: double.infinity, fit: BoxFit.cover),
               ),
             ],
-            Row(
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 if (kind == 'change' && record['approved'] != true)
                   TextButton.icon(
@@ -151,7 +152,6 @@ class RecordTile extends StatelessWidget {
                         ? s.t('markNotDone')
                         : s.t('markDone')),
                   ),
-                const Spacer(),
                 EditDeleteButtons(
                   onEdit: () => Navigator.of(context).push(
                     MaterialPageRoute(

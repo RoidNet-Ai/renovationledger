@@ -247,7 +247,9 @@ class ProgressRing extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final clamped = fraction.isNaN ? 0.0 : fraction.clamp(0.0, 1.0);
-    return Column(
+    return SizedBox(
+      width: size,
+      child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
@@ -275,8 +277,12 @@ class ProgressRing extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(label,
-            textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
+            textAlign: TextAlign.center,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodyMedium),
       ],
+      ),
     );
   }
 }
