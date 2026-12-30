@@ -89,7 +89,7 @@ void main() {
     // Wizard: one question on the page.
     await tester.ensureVisible(find.text('أضف مصروف'));
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.text('أضف مصروف'));
+    await tester.tap(find.widgetWithText(FilledButton, 'أضف مصروف'));
     await tester.pump(const Duration(milliseconds: 600));
     await shot('10_wizard');
     await tester.tap(find.byTooltip('رجوع').first);
