@@ -1,0 +1,43 @@
+name: Telegram APK caption fix (renovationledger)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Edit caption and verify one renovationledger APK
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install -q telethon
+          python3 - <<'PYEOF'
+          import asyncio, os, sys
+          sys.path.insert(0, '.')
+          async def main():
+              from telethon import TelegramClient
+              from telethon.sessions import StringSession
+              client = TelegramClient(StringSession(os.environ['TELEGRAM_SESSION']), int(os.environ['TELEGRAM_API_ID']), os.environ['TELEGRAM_API_HASH'])
+              await client.connect()
+              chat = os.environ['TELEGRAM_CHAT_ID'].strip()
+              target = int(chat) if chat.lstrip('-').isdigit() else chat
+              try:
+                  entity = await client.get_input_entity(target)
+              except Exception:
+                  await client.get_dialogs()
+                  entity = await client.get_input_entity(target)
+              await client.edit_message(entity, 28470, '🚀 renovationledger v1.1.0+2 — Renovation Budget Ledger — للاختبار')
+              remaining = []
+              async for msg in client.iter_messages(entity, limit=300):
+                  text = msg.message or ''
+                  if msg.document is not None and 'renovationledger' in text and ' v' in text:
+                      remaining.append(msg.id)
+              print('renovationledger APKs remaining:', remaining)
+              await client.disconnect()
+              return 0 if remaining == [28470] else 1
+          raise SystemExit(asyncio.run(main()))
+          PYEOF
