@@ -68,7 +68,7 @@ class _RecordsPageState extends State<RecordsPage> {
             PageHeader(
               kicker: s.t('tabRecords'),
               title: '${c.activeProject?['name'] ?? s.t('tabRecords')}',
-              subtitle: s.t('committedNote'),
+              subtitle: s.t('recordsSub'),
             ),
             const SizedBox(height: 14),
             if (!Billing.isPro.value)

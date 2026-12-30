@@ -67,7 +67,33 @@ void main() {
       expect(baseStrings['en']![key], isNotNull, reason: key);
     }
     expect(baseStrings['ar']!['spentSoFar'], 'صرفت حتى الآن');
-    expect(baseStrings['ar']!['stillToPay'], 'باقي عليك');
+    expect(baseStrings['ar']!['stillToPay'], 'باقي عليك للمقاولين');
     expect(baseStrings['ar']!['tabRecords'], 'مصاريفي');
+  });
+
+  test('purpose is plain in both languages, no accounting jargon', () {
+    expect(baseStrings['ar']!['intro1Title'], 'دفتر ترميم بيتك');
+    expect(baseStrings['en']!['intro1Title'],
+        'Your home renovation notebook');
+    expect(baseStrings['ar']!['purposeLine'],
+        'مصاريف ترميم بيتك في مكان واحد');
+    expect(baseStrings['en']!['purposeLine'],
+        'All your renovation costs in one place');
+    expect(baseStrings['ar']!['kindQ'], 'ماذا دفعت؟');
+    expect(baseStrings['en']!['kindQ'], 'What did you pay for?');
+    const bannedEn = ['committed', 'pending change', 'change order', 'ledger'];
+    for (final entry in baseStrings['en']!.entries) {
+      for (final word in bannedEn) {
+        expect(entry.value.toLowerCase().contains(word), isFalse,
+            reason: '${entry.key} contains "$word": ${entry.value}');
+      }
+    }
+    const bannedAr2 = ['ملتزم', 'معلّق', 'قيود', 'احتياطي', 'التوقع'];
+    for (final entry in baseStrings['ar']!.entries) {
+      for (final word in bannedAr2) {
+        expect(entry.value.contains(word), isFalse,
+            reason: '${entry.key} contains "$word"');
+      }
+    }
   });
 }

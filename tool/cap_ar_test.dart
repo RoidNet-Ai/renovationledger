@@ -89,7 +89,7 @@ void main() {
     // Wizard: one question on the page.
     await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -500));
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.widgetWithText(FilledButton, 'أضف مصروف'));
+    await tester.tap(find.widgetWithText(FilledButton, 'دفعت شيئًا؟ سجّله'));
     await tester.pump(const Duration(milliseconds: 600));
     await shot('10_wizard');
     await tester.binding.handlePopRoute();

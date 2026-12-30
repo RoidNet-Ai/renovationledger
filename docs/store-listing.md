@@ -13,10 +13,13 @@ Keywords (100 chars): renovation,budget,ledger,contractor,payment,quote,change o
 Short description: Know what you spent on your renovation and what is still to pay, in plain words.
 
 Description:
-Renovating? Keep the money clear.
+Your home renovation notebook.
 
-Renovation Budget Ledger shows your budget, every stage payment,
-every quote and extra job in one place, in plain words.
+Write down everything you pay for your renovation. See what you
+spent and what you still owe. No papers, no forgetting.
+
+All your renovation costs in one place, in plain words everyone
+understands.
 
 One question per page. Adding a payment, expense, quote, material or
 task is easy, even on site.
@@ -45,10 +48,12 @@ Privacy Policy: https://roidnet.com/links/app-privacy.html
 الوصف القصير: اعرف كم صرفت على ترميم بيتك وكم بقي عليك، بكلمات بسيطة.
 
 الوصف:
-ترمم بيتك؟ خلي حسابك واضحًا من أول يوم.
+دفتر ترميم بيتك.
 
-اكتب مصاريفك ودفعاتك وعروض المقاولين، واعرف في أي وقت كم صرفت
-حتى الآن، وكم بقي عليك، وكم بقي من ميزانيتك.
+سجّل كل ما تدفعه في الترميم، واعرف كم صرفت وكم باقي عليك،
+بدون أوراق وبدون نسيان.
+
+مصاريف ترميم بيتك في مكان واحد، بكلمات بسيطة يفهمها الجميع.
 
 سؤال واحد في كل صفحة. إضافة مصروف أو دفعة أو عرض سعر سهلة،
 حتى وأنت في البيت مع المقاول.
@@ -65,3 +70,8 @@ Privacy Policy: https://roidnet.com/links/app-privacy.html
 
 شروط الاستخدام: https://roidnet.com/links/app-terms.html
 سياسة الخصوصية: https://roidnet.com/links/app-privacy.html
+
+
+## Screenshot headlines (plain, for Omar)
+AR: دفتر ترميم بيتك / اعرف كم صرفت وكم باقي عليك / كل غرفة لها ميزانيتها / لا تدفع مرتين بالغلط / قارن عروض الأسعار قبل ما توافق
+EN: Your home renovation notebook / See what you spent and what you still owe / Every room has its own budget / Never pay twice by mistake / Compare prices before you agree

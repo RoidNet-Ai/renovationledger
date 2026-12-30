@@ -35,8 +35,8 @@ class SignaturePage extends StatelessWidget {
         .take(3)
         .toList();
 
-    Widget bigNumber(
-        int colorIndex, IconData icon, String label, String value) {
+    Widget bigNumber(int colorIndex, IconData icon, String label,
+        String meaning, String value) {
       final color = blockColor(colorIndex);
       return Container(
         padding: const EdgeInsets.all(18),
@@ -54,9 +54,15 @@ class SignaturePage extends StatelessWidget {
             ),
             const SizedBox(width: 14),
             Expanded(
-              child: Text(label,
-                  style: theme.textTheme.titleLarge
-                      ?.copyWith(fontWeight: FontWeight.w800)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(label,
+                      style: theme.textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w800)),
+                  Text(meaning, style: theme.textTheme.bodyMedium),
+                ],
+              ),
             ),
             Flexible(
               child: FittedBox(
@@ -72,7 +78,8 @@ class SignaturePage extends StatelessWidget {
       );
     }
 
-    Widget navCard(int colorIndex, IconData icon, String label, Widget page) {
+    Widget navCard(int colorIndex, IconData icon, String label,
+        String subtitle, Widget page) {
       final color = blockColor(colorIndex);
       return InkWell(
         borderRadius: BorderRadius.circular(22),
@@ -96,10 +103,15 @@ class SignaturePage extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(label,
-                  maxLines: 2,
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.titleMedium
                       ?.copyWith(fontWeight: FontWeight.w800)),
+              const SizedBox(height: 4),
+              Text(subtitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodyMedium),
             ],
           ),
         ),
@@ -158,12 +170,14 @@ class SignaturePage extends StatelessWidget {
           HeroArt(motif: c.spec.motif, height: 170),
           const SizedBox(height: 16),
           bigNumber(
-              0, Icons.shopping_bag, s.t('spentSoFar'), money(totals.paid)),
+              0, Icons.shopping_bag, s.t('spentSoFar'),
+              s.t('spentMeaning'), money(totals.paid)),
           const SizedBox(height: 12),
-          bigNumber(1, Icons.schedule, s.t('stillToPay'), money(totals.owed)),
+          bigNumber(1, Icons.schedule, s.t('stillToPay'), s.t('owedMeaning'),
+              money(totals.owed)),
           const SizedBox(height: 12),
           bigNumber(2, Icons.savings, s.t('leftOfBudget'),
-              budget > 0 ? money(left) : '—'),
+              s.t('budgetMeaning'), budget > 0 ? money(left) : '—'),
           if (budget <= 0) ...[
             const SizedBox(height: 8),
             Text(s.t('noBudgetYet'), style: theme.textTheme.bodyLarge),
@@ -181,13 +195,9 @@ class SignaturePage extends StatelessWidget {
               textStyle: theme.textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.w900),
             ),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                  builder: (_) =>
-                      const RecordEditorPage(initialKind: 'expense')),
-            ),
-            icon: const Icon(Icons.add),
-            label: Text(s.t('addExpenseBtn')),
+            onPressed: () => addEntryFlow(context),
+            icon: const Icon(Icons.payments),
+            label: Text(s.t('addPaymentBtn')),
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
@@ -199,11 +209,54 @@ class SignaturePage extends StatelessWidget {
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(
                   builder: (_) =>
-                      const RecordEditorPage(initialKind: 'payment')),
+                      const RecordEditorPage(initialKind: 'expense')),
             ),
-            icon: const Icon(Icons.payments),
-            label: Text(s.t('addPaymentBtn')),
+            icon: const Icon(Icons.add),
+            label: Text(s.t('addExpenseBtn')),
           ),
+
+          const SizedBox(height: 16),
+          Builder(builder: (context) {
+            final roomTotals = totalsByRoom(c.projectRecords);
+            String? topRoom;
+            num topSpent = 0;
+            roomTotals.forEach((name, v) {
+              if (v.paid > topSpent) { topSpent = v.paid; topRoom = name; }
+            });
+            final String insight;
+            if (budget > 0 && left < budget * 0.15) {
+              insight = s.t('insightBudget');
+            } else if (due.isNotEmpty) {
+              insight = s.t('insightDue');
+            } else if (topRoom != null) {
+              insight = s.t('insightRoom', {'room': topRoom!});
+            } else {
+              insight = s.t('insightCalm');
+            }
+            final color = blockColor(5);
+            return Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: color.withValues(alpha: 0.4)),
+              ),
+              child: Row(children: [
+                CircleAvatar(backgroundColor: color,
+                    child: const Icon(Icons.lightbulb, color: Colors.white)),
+                const SizedBox(width: 12),
+                Expanded(child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(s.t('insightTitle'),
+                        style: theme.textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w800)),
+                    Text(insight, style: theme.textTheme.bodyLarge),
+                  ],
+                )),
+              ]),
+            );
+          }),
           const SizedBox(height: 20),
           GridView.count(
             crossAxisCount: 2,
@@ -211,16 +264,16 @@ class SignaturePage extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             mainAxisSpacing: 12,
             crossAxisSpacing: 12,
-            childAspectRatio: 1.0,
+            childAspectRatio: 0.78,
             children: [
-              navCard(
-                  3, Icons.meeting_room, s.t('homeRooms'), const RoomsPage()),
+              navCard(3, Icons.meeting_room, s.t('homeRooms'),
+                  s.t('roomsSub'), const RoomsPage()),
               navCard(4, Icons.handyman, s.t('homeBuilders'),
-                  const BuildersPage()),
-              navCard(5, Icons.description, s.t('homeQuotesReports'),
-                  const ToolsPage()),
+                  s.t('buildersSub'), const BuildersPage()),
+              navCard(5, Icons.request_quote, s.t('homeQuotesReports'),
+                  s.t('quotesSub'), const ToolsPage()),
               navCard(0, Icons.add_circle_outline, s.t('homeExtraWork'),
-                  const ChangeOrdersPage()),
+                  s.t('extraSub'), const ChangeOrdersPage()),
             ],
           ),
           if (due.isNotEmpty) ...[
@@ -322,6 +375,12 @@ class RoomsPage extends StatelessWidget {
                           }),
                           style: theme.textTheme.bodyLarge,
                         ),
+                        Text(
+                          s.t('roomPct', {
+                            'pct': '${(spent / budget * 100).round()}',
+                          }),
+                          style: theme.textTheme.bodyMedium,
+                        ),
                       ],
                     ],
                   ),
@@ -349,6 +408,13 @@ class BuildersPage extends StatelessWidget {
         formatAmount(value, c.currency, arabic: c.arabic);
     final owed = owedByContractor(c.projectRecords)
       ..removeWhere((_, value) => value <= 0);
+    final paidTo = <String, num>{};
+    for (final r in c.projectRecords) {
+      if (!isCommitted(r)) continue;
+      final name = '${r['contractor'] ?? ''}'.trim();
+      if (name.isEmpty) continue;
+      paidTo[name] = (paidTo[name] ?? 0) + paidPortion(r);
+    }
     var i = 0;
     return Scaffold(
       appBar: AppBar(title: Text(s.t('homeBuilders'))),
@@ -386,10 +452,20 @@ class BuildersPage extends StatelessWidget {
                       ),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: Text(
-                          s.t('owedToBuilder', {'name': entry.key}),
-                          style: theme.textTheme.titleLarge
-                              ?.copyWith(fontWeight: FontWeight.w800),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(entry.key,
+                                style: theme.textTheme.titleLarge
+                                    ?.copyWith(fontWeight: FontWeight.w800)),
+                            Text(
+                              s.t('builderPaidLeft', {
+                                'paid': money(paidTo[entry.key] ?? 0),
+                                'left': money(entry.value),
+                              }),
+                              style: theme.textTheme.bodyLarge,
+                            ),
+                          ],
                         ),
                       ),
                       Text(money(entry.value),
