@@ -24,4 +24,4 @@ jobs:
           pip install -q telethon
           APK=$(find /tmp/apk -name '*.apk' | head -1)
           mv "$APK" /tmp/renovationledger-1.1.0+2.apk
-          python3 .github/scripts/send_to_telegram.py /tmp/renovationledger-1.1.0+2.apk "renovationledger 1.1.0+2 — Renovation Budget Ledger — للاختبار"
+          python3 .github/scripts/send_to_telegram.py /tmp/renovationledger-1.1.0+2.apk "🚀 renovationledger v1.1.0+2 — Renovation Budget Ledger — للاختبار"
