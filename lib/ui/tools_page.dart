@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/theme.dart';
 import '../core/accounting.dart';
 import '../core/ads/fullscreen_ads.dart';
 import '../core/ads/native_ad_card.dart';
