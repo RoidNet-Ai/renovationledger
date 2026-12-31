@@ -4,7 +4,7 @@ on:
     inputs:
       tag:
         required: true
-        default: v1.1.2-4
+        default: v1.1.3-5
 permissions:
   contents: read
 jobs:
@@ -23,5 +23,5 @@ jobs:
           gh release download "${{ inputs.tag }}" --repo RoidNet-Ai/renovationledger --pattern '*.apk' --dir /tmp/apk
           pip install -q telethon
           APK=$(find /tmp/apk -name '*.apk' | head -1)
-          mv "$APK" /tmp/renovationledger-1.1.2+4.apk
-          python3 .github/scripts/send_to_telegram.py /tmp/renovationledger-1.1.2+4.apk "🚀 renovationledger v1.1.2+4 — Renovation Budget Ledger — للاختبار — Muse"
+          mv "$APK" /tmp/renovationledger-1.1.3+5.apk
+          python3 .github/scripts/send_to_telegram.py /tmp/renovationledger-1.1.3+5.apk "🚀 renovationledger v1.1.3+5 — Renovation Budget Ledger — للاختبار — Muse"
