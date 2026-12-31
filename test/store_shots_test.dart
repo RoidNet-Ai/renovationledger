@@ -111,6 +111,15 @@ Future<AppController> _boot({required bool arabic}) async {
     'intro_seen': true,
     'language': arabic ? 'ar' : 'en',
     'currency': 'USD',
+    'projects': jsonEncode([
+      {
+        'id': 'kitchen-bath',
+        'name': arabic ? 'مشروعي' : 'My project',
+        'budget': 32500,
+        'contingencyPct': 10,
+      }
+    ]),
+    'active_project': 'kitchen-bath',
     'profile': jsonEncode(arabic
         ? {
             'address': 'شقة 4B، شارع النور',
@@ -282,6 +291,41 @@ void main() {
         await tester.pump(const Duration(milliseconds: 500));
         }
       await _shoot(tester, paymentsKey, 'chapter_payments$suffix');
+
+
+      final contractorKey = GlobalKey();
+      await _pumpPage(
+        tester,
+        controller,
+        contractorKey,
+        ChapterPage(
+          chapter: controller.content.chapters.firstWhere((c) => c.id == 'contractor'),
+        ),
+      );
+      final contractorTile = find.byType(ExpansionTile).first;
+      if (contractorTile.evaluate().isNotEmpty) {
+        await tester.tap(contractorTile);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+      }
+      await _shoot(tester, contractorKey, 'chapter_contractor$suffix');
+
+      final handoverKey = GlobalKey();
+      await _pumpPage(
+        tester,
+        controller,
+        handoverKey,
+        ChapterPage(
+          chapter: controller.content.chapters.firstWhere((c) => c.id == 'handover'),
+        ),
+      );
+      final handoverTile = find.byType(ExpansionTile).first;
+      if (handoverTile.evaluate().isNotEmpty) {
+        await tester.tap(handoverTile);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+      }
+      await _shoot(tester, handoverKey, 'chapter_handover$suffix');
 
       final profileKey = GlobalKey();
       await _pumpPage(tester, controller, profileKey, const ProfilePage());
