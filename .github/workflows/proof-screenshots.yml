@@ -6,16 +6,36 @@ permissions:
 jobs:
   shots:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.50.3'
           channel: stable
+          cache: true
+      - uses: browser-actions/setup-chrome@v1
       - run: flutter pub get
-      - run: flutter test tool/cap_ar_test.dart --update-goldens
-      - run: flutter test tool/cap_en_test.dart --update-goldens
+      - name: Capture phone and Play
+        run: |
+          rm -f store/captures/*.png store/captures_play/*.png
+          flutter test test/store_shots_test.dart
+          flutter test --dart-define=CAPTURE_SUBDIR=captures_play --dart-define=SHOT_SIZE=1170x1640 test/store_shots_test.dart
+      - name: Render frames
+        run: |
+          pip install --quiet pillow numpy
+          python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile both
+          find store/screenshots -type f -name '*.png' | sort
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: proof-shots
-          path: tool/shots/
+          name: renovationledger-store-frames
+          path: |
+            store/captures
+            store/captures_play
+            store/screenshots/app-store
+            store/screenshots/google-play
+            store/screenshots/graphics
+            store/screenshots/header
+            store/screenshots/search-ads
+          if-no-files-found: error
