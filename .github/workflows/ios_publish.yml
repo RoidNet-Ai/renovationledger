@@ -19,7 +19,8 @@ name: renovationledger iOS publish (build + upload, no submission)
 # Adapted from the proven nusuk_ios_publish_host.yml. RevenueCat iOS
 # public key is fetched in CI from RevenueCat (proj86d5b6b2) and passed
 # as --dart-define=RC_IOS_KEY; AdMob iOS app/unit ids are the pinned
-# ADMOB_* repo secrets (see admob_pin.yml), passed as dart-defines +
+# ADMOB_* repo secrets (see admob_pin.yml; no AdMob ids are in code),
+# passed as dart-defines +
 # ADMOB_APP_ID_IOS xcconfig. Fails closed if no appl_ key is in the
 # binary, the AdMob id is Google's test id, or no AppIcon exists.
 
@@ -29,11 +30,11 @@ on:
       build_name:
         description: 'CFBundleShortVersionString (ASC version)'
         required: false
-        default: '1.1.0'
+        default: '1.1.2'
       build_number:
         description: 'CFBundleVersion (build number)'
         required: false
-        default: '2'
+        default: '4'
       upload:
         description: 'Upload to ASC/TestFlight after building (false: build + verify only)'
         type: boolean
@@ -212,9 +213,29 @@ jobs:
 
       - run: flutter pub get
 
+      - name: Fetch RevenueCat iOS public key (never printed)
+        env:
+          REVENUECAT_DEV_KEY: ${{ secrets.REVENUECAT_DEV_KEY }}
+        run: |
+          test -n "$REVENUECAT_DEV_KEY" || { echo "::error::REVENUECAT_DEV_KEY secret does not reach this repo"; exit 1; }
+          python3 - <<'PY'
+          import os, requests
+          h = {"Authorization": "Bearer " + os.environ["REVENUECAT_DEV_KEY"]}
+          r = requests.get("https://api.revenuecat.com/v2/projects/proj86d5b6b2/apps", headers=h, timeout=60)
+          assert r.status_code == 200, (r.status_code, r.text[:300])
+          apps = r.json().get("items") or []
+          ios = [a for a in apps if a.get("type") == "app_store" and (a.get("app_store") or {}).get("bundle_id") == "com.roidnet.renovationledger"]
+          assert len(ios) == 1, [(a.get("id"), a.get("type")) for a in apps]
+          key = (ios[0].get("app_store") or {}).get("public_api_key") or ios[0].get("public_api_key") or ""
+          assert key.startswith("appl_"), "RC iOS public key missing"
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write("RC_IOS_KEY=" + key + "\n")
+          print("RC iOS key fetched for", ios[0]["id"], "len", len(key))
+          PY
+          echo "::add-mask::$RC_IOS_KEY" || true
+
       - name: Build iOS app (unsigned; Xcode archives and signs next)
         env:
-          RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
           ADMOB_BANNER_IOS: ${{ secrets.ADMOB_BANNER_IOS }}
           ADMOB_INTERSTITIAL_IOS: ${{ secrets.ADMOB_INTERSTITIAL_IOS }}
           ADMOB_REWARDED_IOS: ${{ secrets.ADMOB_REWARDED_IOS }}
@@ -230,7 +251,8 @@ jobs:
             --dart-define=ADMOB_INTERSTITIAL_IOS="$ADMOB_INTERSTITIAL_IOS" \
             --dart-define=ADMOB_REWARDED_IOS="$ADMOB_REWARDED_IOS" \
             --dart-define=ADMOB_NATIVE_IOS="$ADMOB_NATIVE_IOS" \
-            --dart-define=ADMOB_APPOPEN_IOS="$ADMOB_APPOPEN_IOS"
+            --dart-define=ADMOB_APPOPEN_IOS="$ADMOB_APPOPEN_IOS" \
+            --dart-define=ADMOB_APP_OPEN_IOS="$ADMOB_APPOPEN_IOS"
           # Flutter may pad --build-name in Generated.xcconfig, but the
           # ASC version is exact and the upload matches the build's
           # pre-release version against it. Pin the exact string.
