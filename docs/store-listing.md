@@ -10,6 +10,7 @@ Contact email: info@roidnet.com
 Title: Renovation Budget Ledger
 Subtitle: Budget, payments and quotes
 Keywords (100 chars): renovation,budget,ledger,contractor,payment,quote,change order,expense,materials,home remodel
+Promotional text: Every quote, payment and change order in one place, so you always know what is still to pay.
 Short description: Know what you spent on your renovation and what is still to pay, in plain words.
 
 Description:
@@ -45,6 +46,7 @@ Privacy Policy: https://roidnet.com/links/app-privacy.html
 العنوان: دفتر ميزانية الترميم
 العنوان الفرعي: كم صرفت وكم بقي عليك
 الكلمات المفتاحية: ترميم,ميزانية,دفتر,مقاول,دفعات,عروض أسعار,مصاريف,مواد بناء,تجديد بيت,حساب الترميم
+النص الترويجي: كل عرض ودفعة وشغل إضافي في مكان واحد، لتعرف دائمًا كم بقي عليك.
 الوصف القصير: اعرف كم صرفت على ترميم بيتك وكم بقي عليك، بكلمات بسيطة.
 
 الوصف:
@@ -71,6 +73,18 @@ Privacy Policy: https://roidnet.com/links/app-privacy.html
 شروط الاستخدام: https://roidnet.com/links/app-terms.html
 سياسة الخصوصية: https://roidnet.com/links/app-privacy.html
 
+
+What's New (EN):
+- Budget, stage payments, quotes and change orders in one place
+- Extra work counts only after you approve it
+- See what you still owe each contractor
+- English and Arabic, offline, no account
+
+What's New (AR):
+- الميزانية والدفعات والعروض والشغل الإضافي في مكان واحد
+- الشغل الإضافي لا يُحسب إلا بعد موافقتك
+- اعرف كم بقي عليك لكل مقاول
+- بالعربية والإنجليزية، دون إنترنت وبلا حساب
 
 ## Screenshot headlines (plain, for Omar)
 AR: دفتر ترميم بيتك / اعرف كم صرفت وكم باقي عليك / كل غرفة لها ميزانيتها / لا تدفع مرتين بالخطأ / قارن عروض الأسعار قبل أن توافق
