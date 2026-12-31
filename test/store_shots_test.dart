@@ -25,6 +25,8 @@ import 'package:renovationledger/app.dart';
 import 'package:renovationledger/core/theme.dart';
 import 'package:renovationledger/data/store.dart';
 import 'package:renovationledger/ui/signature_page.dart';
+import 'package:renovationledger/ui/library_page.dart';
+import 'package:renovationledger/ui/profile_page.dart';
 import 'package:renovationledger/ui/tools_page.dart';
 
 /// A kitchen and bathroom job, three months in: the original scope, two
@@ -109,13 +111,41 @@ Future<AppController> _boot({required bool arabic}) async {
     'intro_seen': true,
     'language': arabic ? 'ar' : 'en',
     'currency': 'USD',
+    'profile': jsonEncode(arabic
+        ? {
+            'address': 'شقة 4B، شارع النور',
+            'scope': 'مطبخ وحمام',
+            'contractSum': '32500',
+            'start': '2026-09-15',
+            'finish': '2027-01-20',
+            'permit': 'تصريح 118',
+            'drawings': 'ملف المشروع',
+            'contractor': 'إنشاءات أيدن',
+            'retention': '5%',
+            'stages': 'حسب المراحل',
+            'changes': 'باعتماد مكتوب',
+            'defects': '12 شهرا',
+          }
+        : {
+            'address': 'Flat 4B, Noor Street',
+            'scope': 'Kitchen and bathroom',
+            'contractSum': '32500',
+            'start': '2026-09-15',
+            'finish': '2027-01-20',
+            'permit': 'Permit 118',
+            'drawings': 'Project folder',
+            'contractor': 'Aydin Construction',
+            'retention': '5%',
+            'stages': 'By stage',
+            'changes': 'Written approval',
+            'defects': '12 months',
+          }),
   });
   return AppController.load();
 }
 
 Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
   final path = '${captureDir()}/$name.png';
-  if (File(path).existsSync()) return;
   final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: 3.0);
@@ -217,6 +247,45 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       await _shoot(tester, toolKey, 'tool_remaining$suffix');
+
+
+      final budgetKey = GlobalKey();
+      await _pumpPage(
+          tester,
+          controller,
+          budgetKey,
+          ChapterPage(
+            chapter: controller.content.chapters.firstWhere((c) => c.id == 'budget'),
+          ),
+        );
+      final budgetTile = find.byType(ExpansionTile).first;
+        if (budgetTile.evaluate().isNotEmpty) {
+        await tester.tap(budgetTile);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        }
+      await _shoot(tester, budgetKey, 'chapter_budget$suffix');
+
+      final paymentsKey = GlobalKey();
+      await _pumpPage(
+          tester,
+          controller,
+          paymentsKey,
+          ChapterPage(
+            chapter: controller.content.chapters.firstWhere((c) => c.id == 'payments'),
+          ),
+        );
+      final paymentsTile = find.byType(ExpansionTile).first;
+        if (paymentsTile.evaluate().isNotEmpty) {
+        await tester.tap(paymentsTile);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        }
+      await _shoot(tester, paymentsKey, 'chapter_payments$suffix');
+
+      final profileKey = GlobalKey();
+      await _pumpPage(tester, controller, profileKey, const ProfilePage());
+      await _shoot(tester, profileKey, 'profile$suffix');
 
       // The record editor is not captured: it calls AppScope.of in initState,
       // which throws before it draws (an engine-level defect, reported). A
