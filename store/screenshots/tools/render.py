@@ -73,6 +73,11 @@ def capture_path(name, lang, profile="apple"):
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
     if profile == "play":
         d = cfg.APP.get("captures_dir_play") or d
+    if profile == "ipad":
+        # A tablet capture is its own pass at its own size: a phone capture drawn
+        # into a tablet card is a crop of the phone layout, which is not the app
+        # laid out for a tablet.
+        d = cfg.APP.get("captures_dir_tablet") or d
     return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
 
 
@@ -114,7 +119,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
                                motif=cfg.APP["motif"], profile=profile,
                                phone_h=phone_h,
                                phone_bottom=bottom)
-    size = (1080, 1920) if profile == "play" else (1290, 2796)
+    size = {"play": (1080, 1920), "ipad": (2064, 2752)}.get(profile, (1290, 2796))
     return shot(html, out, size)
 
 
@@ -229,7 +234,7 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
+    ap.add_argument("--profile", default="both", choices=["apple", "play", "ipad", "both"])
     ap.add_argument("--skip-graphics", action="store_true")
     args = ap.parse_args()
     global ROOT
@@ -249,6 +254,11 @@ def main():
             for i, s in enumerate(cfg.PLAY, start=1):
                 frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % i),
                       profile="play")
+                made += 1
+        if args.profile in ("ipad", "both"):
+            for i, s in enumerate(cfg.APPLE, start=1):
+                frame(s, lang, os.path.join(args.out, "ipad", lang, "%02d.png" % i),
+                      profile="ipad")
                 made += 1
         if not args.skip_graphics and args.profile in ("apple", "play", "both"):
             made += graphics(lang, os.path.join(args.out, "graphics"))

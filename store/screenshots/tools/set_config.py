@@ -20,6 +20,10 @@ APP = {
     # which renders to 1379px of card inside the 1405px the Play page has under
     # the card top. A whole screen fits, so no Play frame needs a crop.
     "captures_dir_play": "store/captures_play",
+    # The iPad set is its own capture pass at 2064x2752 with a device pixel ratio
+    # of 2, so the app lays out at 1032 logical points: a tablet layout, not a
+    # phone capture enlarged.
+    "captures_dir_tablet": "store/captures_tablet",
     "captures_commit": "9be7cedd5bf91edf5cb78099368d0a6c4779d0c4",
     "phone_bottom": True,
 }

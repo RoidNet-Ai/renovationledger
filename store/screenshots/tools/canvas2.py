@@ -18,6 +18,15 @@ PROFILES = {
                  sub_gap=56, head_gap=77, phone_inset=48, phone_w=984,
                  phone_scale=984/396.0, dot_radius=14, screen_min=440, floor=980, radius=46, cap_lo=540, cap_hi=800,
                  bottom=1760),
+    # App Store iPad, 13-inch. Its own composition, not the phone one enlarged:
+    # a 3:4 canvas with a 3:4 card, a headline with room across the width, and a
+    # capture shot at tablet size (1032 logical px wide, 2x) rather than a phone
+    # capture scaled up, which is a crop of the phone layout and not a tablet one.
+    "ipad": dict(W=2064, H=2752, brand_top=150, brand_size=46, dot=88, icon=48, inset=152,
+                 head_top=372, steps=(150, 136, 122, 108), sub=58, sub_small=52, sub_w=1560,
+                 sub_gap=70, head_gap=120, phone_inset=232, phone_w=1600,
+                 phone_scale=1600/1032.0, dot_radius=26, screen_min=1180, floor=1900,
+                 radius=44, cap_lo=980, cap_hi=1560, bottom=2610),
 }
 
 

@@ -210,7 +210,12 @@ void main() {
     addTearDown(() => debugDisableShadows = true);
     final parts = const String.fromEnvironment('SHOT_SIZE', defaultValue: '1170x2900').split('x');
     tester.view.physicalSize = Size(double.parse(parts[0]), double.parse(parts[1]));
-    tester.view.devicePixelRatio = 3.0;
+    // The ratio is a define because the tablet pass needs one: a 2064 px capture
+    // at 3.0 is a 688 logical-point screen, which is a phone layout in a bigger
+    // window, not the iPad layout. The default keeps every existing pass byte
+    // identical.
+    tester.view.devicePixelRatio =
+        double.parse(const String.fromEnvironment('SHOT_DPR', defaultValue: '3.0'));
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 

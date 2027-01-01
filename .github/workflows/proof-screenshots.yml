@@ -16,11 +16,14 @@ jobs:
           cache: true
       - uses: browser-actions/setup-chrome@v1
       - run: flutter pub get
-      - name: Capture phone and Play
+      - name: Capture phone, Play and tablet
         run: |
-          rm -f store/captures/*.png store/captures_play/*.png
+          rm -f store/captures/*.png store/captures_play/*.png store/captures_tablet/*.png
           flutter test test/store_shots_test.dart
           flutter test --dart-define=CAPTURE_SUBDIR=captures_play --dart-define=SHOT_SIZE=1170x1640 test/store_shots_test.dart
+          # The tablet pass is its own size AND its own pixel ratio: 2064 px at 3.0
+          # is a 688-point screen, which lays out the phone UI in a bigger window.
+          flutter test --dart-define=CAPTURE_SUBDIR=captures_tablet --dart-define=SHOT_SIZE=2064x2752 --dart-define=SHOT_DPR=2.0 test/store_shots_test.dart
       - name: Render frames
         run: |
           pip install --quiet pillow numpy
@@ -33,8 +36,10 @@ jobs:
           path: |
             store/captures
             store/captures_play
+            store/captures_tablet
             store/screenshots/app-store
             store/screenshots/google-play
+            store/screenshots/ipad
             store/screenshots/graphics
             store/screenshots/header
             store/screenshots/search-ads
