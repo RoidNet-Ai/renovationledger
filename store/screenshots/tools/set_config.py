@@ -20,7 +20,7 @@ APP = {
     # which renders to 1379px of card inside the 1405px the Play page has under
     # the card top. A whole screen fits, so no Play frame needs a crop.
     "captures_dir_play": "store/captures_play",
-    "captures_commit": "a3a1e1fa41ce1a33e2b2f98cbd63e4fe1ff8a485",
+    "captures_commit": "PENDING",
     "phone_bottom": True,
 }
 
@@ -29,7 +29,7 @@ APPLE = [
     # 420 lands in the blank band above the stage card, so the app's own name
     # and kicker are not printed twice on one frame. Bottoms measured at
     # b53a1b6: each ends in a gap, in this app's own rows.
-    ("tab_signature", (420, 420),
+    ("tab_signature", (360, 358),
      "The whole job on one line: three months of payments in order",
      "المشروع كله على خط واحد: ثلاثة أشهر من الدفعات بالترتيب",
      None, (2590, 2698)),
