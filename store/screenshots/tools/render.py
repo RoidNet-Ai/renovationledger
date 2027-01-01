@@ -96,6 +96,11 @@ def frame(shot_cfg, lang, out, profile="apple"):
         bottom = cfg.APP.get("phone_bottom")
     if isinstance(offset, (tuple, list)):
         offset = offset[0] if lang == "en" else offset[1]
+    # The tablet set has its own offsets, measured on the tablet captures: the
+    # Apple numbers were solved against a phone capture whose app bar sits where
+    # a tablet's page title does, and reusing them cut the chapter titles.
+    if profile == "ipad":
+        offset = getattr(cfg, "OFFSETS_IPAD", {}).get(capture, offset)
     src = capture_path(capture, lang, profile)
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)

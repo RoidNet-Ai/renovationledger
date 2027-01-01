@@ -29,6 +29,24 @@ APP = {
 }
 
 # capture, offset (en, ar), caption en, caption ar
+# iPad crop offsets, in capture rows of the tablet captures.
+#
+# The Apple offsets cannot be reused here. They were solved against a 1170 px
+# phone capture whose app bar and section chrome sit where a tablet's page
+# heading does, so the same number cut into the first card and shipped the
+# chapter title sliced across the card's top edge in five frames (04, 06, 07,
+# 08, 10 in both languages; Musa's review of the iPad set, issue #64).
+#
+# The tablet capture starts on a section label and the page's own heading
+# ("HOME / My project", "REPORTS / Reports", "Choosing the contractor"), never
+# on the app's name, so there is nothing to skip: every iPad frame is cut from
+# row 0 and shows its heading whole.
+OFFSETS_IPAD = {name: 0 for name in (
+    "tab_signature", "changes", "tab_library", "chapter_contractor",
+    "tab_tools", "tool_remaining", "chapter_budget", "chapter_payments",
+    "profile", "chapter_handover",
+)}
+
 APPLE = [
     # 420 lands in the blank band above the stage card, so the app's own name
     # and kicker are not printed twice on one frame. Bottoms measured at

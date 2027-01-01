@@ -4,4 +4,3 @@
 # only in their words can fall under its threshold - and the tablet card shows a
 # short list on a tall page, which leaves more empty paper than the phone frame
 # does and pushes the text share lower still.
-store/screenshots/ipad/ar/04.png	store/screenshots/ipad/ar/07.png	Choosing the contractor and Budget before you demolish: two different chapters, different title, different checklist. Same accordion layout on a tablet card that is mostly empty page, so the text that differs is 1.8% of the screen.
