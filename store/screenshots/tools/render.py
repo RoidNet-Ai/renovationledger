@@ -111,8 +111,13 @@ def frame(shot_cfg, lang, out, profile="apple"):
         im = Image.open(src)
         im.crop((0, offset, im.width, im.height)).save(cropped)
         src = cropped
+    # The capture is drawn at the profile's own logical width. A tablet capture
+    # drawn at the phone's 396 is a phone-sized screen on a tablet card with half
+    # the card left as blank paper, which is what the card-fill gate refused on
+    # all twenty iPad frames.
+    screen_w = canvas2.PROFILES[profile].get("screen_w", 396)
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
-             "style='display:block;width:396px'></div>" % (shift, src))
+             "style='display:block;width:%dpx'></div>" % (shift, src, screen_w))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
