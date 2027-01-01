@@ -20,7 +20,7 @@ APP = {
     # which renders to 1379px of card inside the 1405px the Play page has under
     # the card top. A whole screen fits, so no Play frame needs a crop.
     "captures_dir_play": "store/captures_play",
-    "captures_commit": "PENDING",
+    "captures_commit": "9be7cedd5bf91edf5cb78099368d0a6c4779d0c4",
     "phone_bottom": True,
 }
 
