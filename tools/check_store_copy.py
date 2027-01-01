@@ -6,13 +6,15 @@ from sheet_config import CONFIG  # noqa: E402
 
 root = os.path.join(os.path.dirname(__file__), "..", "store", "screenshots")
 missing = []
-for loc, headlines in CONFIG["frames"].items():
+for loc, frames in CONFIG["frames"].items():
     html = ""
     for path in glob.glob(os.path.join(root, "**", loc, "*.html"), recursive=True):
         html += open(path, encoding="utf-8").read()
-    for h in headlines:
-        if h not in html:
-            missing.append((loc, h))
+    for frame in frames:
+        for line in frame["lines"]:
+            for text, _accent in line:
+                if text not in html:
+                    missing.append((loc, text))
 if missing:
     print("MISSING", missing)
     sys.exit(1)
