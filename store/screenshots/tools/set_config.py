@@ -24,7 +24,7 @@ APP = {
     # of 2, so the app lays out at 1032 logical points: a tablet layout, not a
     # phone capture enlarged.
     "captures_dir_tablet": "store/captures_tablet",
-    "captures_commit": "9be7cedd5bf91edf5cb78099368d0a6c4779d0c4",
+    "captures_commit": "61c1cb151998e0529db197f49960108007e6a78e",
     "phone_bottom": True,
 }
 
